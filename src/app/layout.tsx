@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Inter, JetBrains_Mono } from 'next/font/google';
+import { Footer } from '../lib/ui/components/Footer';
 import './globals.css';
 import { AnalyticsProvider } from './components/AnalyticsProvider';
 import { Header } from '../lib/ui/components/Header';
@@ -141,60 +142,7 @@ export default function RootLayout({
             {children}
           </main>
       
-      {/* Production Footer */}
-      <footer className="bg-muted border-t mt-20">
-        <div className="container mx-auto px-4 py-12">
-          <div className="grid md:grid-cols-4 gap-8">
-            <div>
-              <h3 className="font-bold mb-4">Regex Library</h3>
-              <ul className="space-y-2 text-sm">
-                <li><a href="/patterns" className="text-muted-foreground hover:text-foreground">Browse Patterns</a></li>
-                <li><a href="/categories" className="text-muted-foreground hover:text-foreground">Categories</a></li>
-                <li><a href="/languages" className="text-muted-foreground hover:text-foreground">Languages</a></li>
-                <li><a href="/dashboard" className="text-muted-foreground hover:text-foreground">Your Dashboard</a></li>
-                <li><a href="/contributors" className="text-muted-foreground hover:text-foreground">Contributors</a></li>
-              </ul>
-            </div>
-            <div>
-              <h3 className="font-bold mb-4">DevTools Network</h3>
-              <ul className="space-y-2 text-sm">
-                <li><a href="https://cli-vault.pages.dev" className="text-muted-foreground hover:text-foreground">CLI Vault</a></li>
-                <li><a href="https://error-graph.pages.dev" className="text-muted-foreground hover:text-foreground">Error Graph</a></li>
-                <li><a href="https://api-compass.pages.dev" className="text-muted-foreground hover:text-foreground">API Compass</a></li>
-                <li><a href="https://sql-query-hub.pages.dev" className="text-muted-foreground hover:text-foreground">SQL Query Hub</a></li>
-              </ul>
-            </div>
-            <div>
-              <h3 className="font-bold mb-4">Resources</h3>
-              <ul className="space-y-2 text-sm">
-                <li><a href="/quality" className="text-muted-foreground hover:text-foreground">Quality & Validation</a></li>
-                <li><a href="/guides" className="text-muted-foreground hover:text-foreground">Guides</a></li>
-                <li><a href="/api" className="text-muted-foreground hover:text-foreground">API Documentation</a></li>
-                <li><a href="/changelog" className="text-muted-foreground hover:text-foreground">Changelog</a></li>
-                <li><a href="/status" className="text-muted-foreground hover:text-foreground">Status Page</a></li>
-              </ul>
-            </div>
-            <div>
-              <h3 className="font-bold mb-4">Community</h3>
-              <ul className="space-y-2 text-sm">
-                <li><a href="/discord" className="text-muted-foreground hover:text-foreground">Discord (12k members)</a></li>
-                <li><a href="/github" className="text-muted-foreground hover:text-foreground">GitHub</a></li>
-                <li><a href="/newsletter" className="text-muted-foreground hover:text-foreground">Newsletter</a></li>
-                <li><a href="/contribute" className="text-muted-foreground hover:text-foreground">Contribute</a></li>
-              </ul>
-            </div>
-          </div>
-          
-          <div className="border-t mt-8 pt-8 flex justify-between items-center text-sm text-muted-foreground">
-            <div>© 2024 DevTools Network. Used by 47k+ developers worldwide.</div>
-            <div className="flex gap-4">
-              <a href="/privacy">Privacy</a>
-              <a href="/terms">Terms</a>
-              <a href="/security">Security</a>
-            </div>
-          </div>
-        </div>
-      </footer>
+      <Footer currentSite="regexlibrary" />
         </div>
     </body>
     </html>

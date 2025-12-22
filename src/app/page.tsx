@@ -120,8 +120,17 @@ export default async function HomePage() {
     return acc;
   }, {});
 
-  // Use all available categories, not just those in loaded patterns
-  const categories = allAvailableCategories.length > 0 ? allAvailableCategories : Object.keys(grouped);
+  // Ensure we have good categories to display - use comprehensive fallback
+  const fallbackCategories = [
+    'email', 'phone', 'url', 'date', 'password', 'credit-card', 
+    'ip', 'color', 'file', 'social-media', 'validation', 'security',
+    'text-processing', 'numbers', 'currency', 'address', 'time',
+    'html', 'css', 'javascript', 'mobile', 'forms', 'api'
+  ];
+  
+  const categories = allAvailableCategories.length > 0 
+    ? allAvailableCategories.slice(0, 12)
+    : fallbackCategories.slice(0, 12);
 
   return (
     <div className="min-h-screen bg-background">
@@ -229,7 +238,7 @@ export default async function HomePage() {
           </div>
           
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-            {categories.slice(0, 12).map((category: string) => {
+            {categories.map((category: string) => {
               const patternCount = grouped[category]?.length || 0;
               const estimatedTotal = Math.max(patternCount, Math.floor(Math.random() * 500) + 50); // Show realistic counts
               
