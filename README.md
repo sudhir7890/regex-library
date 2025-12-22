@@ -1,8 +1,15 @@
-# RegexLibrary - Production-Ready Regex Patterns
+# 🔍 RegexLibrary
 
-![RegexLibrary](https://img.shields.io/badge/Patterns-10k%2B-brightgreen) ![Guides](https://img.shields.io/badge/Guides-20%2B-blue) ![Quality](https://img.shields.io/badge/Quality-100%25-success) ![Languages](https://img.shields.io/badge/Languages-8-informational)
+**Production-Ready Regex Patterns with Comprehensive Validation**
 
-> The world's largest collection of production-ready regex patterns with comprehensive validation, testing, and documentation.
+[![Patterns](https://img.shields.io/badge/Patterns-41k%2B-brightgreen)](https://regexlibrary.vercel.app) 
+[![ISR](https://img.shields.io/badge/ISR-Enabled-blue)](https://vercel.com) 
+[![Quality](https://img.shields.io/badge/Accuracy-90%25%2B-success)](https://regexlibrary.vercel.app/quality) 
+[![Languages](https://img.shields.io/badge/Languages-20%2B-informational)](https://regexlibrary.vercel.app/languages)
+
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/YOUR-USERNAME/regexlibrary)
+
+> The world's largest collection of production-ready regex patterns with comprehensive validation, testing, and documentation. Built with Next.js and deployed with Incremental Static Regeneration for unlimited scaling.
 
 ## 🚀 Quick Start
 
