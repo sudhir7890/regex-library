@@ -16,8 +16,8 @@ export function AnalyticsProvider({ children }: { children: React.ReactNode }) {
     // Set up global error tracking
     const handleError = (event: ErrorEvent) => {
       // Track errors as events for debugging
-      if (typeof window !== 'undefined' && window.gtag) {
-        window.gtag('event', 'exception', {
+      if (typeof window !== 'undefined' && (window as any).gtag) {
+        (window as any).gtag('event', 'exception', {
           description: event.message,
           fatal: false,
           page_path: pathname

@@ -222,7 +222,7 @@ export default function ChangelogPage() {
                   <div className="w-4 h-4 bg-primary rounded-full" />
                   <div className="flex items-center gap-3">
                     <h2 className="text-2xl font-bold">v{entry.version}</h2>
-                    <span className="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium bg-gray-100 text-gray-800" variant={getVersionBadgeVariant(entry.type) as any}>
+                    <span className="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium bg-gray-100 text-gray-800">
                       {entry.type}
                     </span>
                   </div>

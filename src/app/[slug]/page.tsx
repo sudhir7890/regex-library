@@ -133,7 +133,7 @@ export async function generateStaticParams() {
       const bViews = b.analytics?.views || 0;
       return bViews - aViews;
     })
-    .slice(0, 1000) // Pre-render top 1000 most popular patterns
+    .slice(0, 10) // Pre-render only top 10 patterns to stay under timeout
     .map((pattern: any) => ({
       slug: pattern.slug,
     }));

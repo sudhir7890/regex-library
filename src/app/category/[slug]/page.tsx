@@ -87,9 +87,11 @@ function getCategoryDescription(category: string): string {
 
 export default async function CategoryPage({ params }: CategoryPageProps) {
   const allPatterns = getAllPatterns();
-  const categoryPatterns = allPatterns.filter((pattern: any) => 
-    (pattern.category || 'general') === params.slug
-  );
+  const categoryPatterns = allPatterns
+    .filter((pattern: any) => 
+      (pattern.category || 'general') === params.slug
+    )
+    .slice(0, 50); // Limit to 50 patterns per category page to avoid oversized pages
 
   if (categoryPatterns.length === 0) {
     notFound();

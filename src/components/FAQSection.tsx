@@ -119,7 +119,7 @@ export function FAQSection({ faqData, patternTitle }: FAQSectionProps) {
           <div className="px-6 py-4 border-b border-gray-200">
             <div className="flex items-center space-x-3">
               <HelpCircle className="w-6 h-6 text-blue-600" />
-              <h3 className="text-lg font-semibold" id="faq-heading" className="text-lg font-semibold">
+              <h3 id="faq-heading" className="text-lg font-semibold">
                 Frequently Asked Questions
               </h3>
             </div>

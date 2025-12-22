@@ -94,9 +94,11 @@ function getTagDescription(tag: string): string {
 
 export default async function TagPage({ params }: TagPageProps) {
   const allPatterns = getAllPatterns();
-  const tagPatterns = allPatterns.filter((pattern: any) => 
-    Array.isArray(pattern.tags) && pattern.tags.includes(params.slug)
-  );
+  const tagPatterns = allPatterns
+    .filter((pattern: any) => 
+      Array.isArray(pattern.tags) && pattern.tags.includes(params.slug)
+    )
+    .slice(0, 50); // Limit to 50 patterns per tag page to avoid oversized pages
 
   if (tagPatterns.length === 0) {
     notFound();

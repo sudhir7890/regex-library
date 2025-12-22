@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Inter, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 import { AnalyticsProvider } from './components/AnalyticsProvider';
+import { Header } from '../lib/ui/components/Header';
 
 const inter = Inter({ 
   subsets: ['latin'],
@@ -97,8 +98,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
       <body className="font-sans antialiased bg-background text-foreground">
-        <AnalyticsProvider>
-          <ToastProvider>
+        <div>
           {/* Network Navigation */}
           <div className="bg-muted border-b">
             <div className="container mx-auto px-4">
@@ -118,16 +118,10 @@ export default function RootLayout({
             </div>
           </div>
 
-          <Header 
-            siteName="RegexLibrary"
-            tagline="Battle-tested regex patterns"
-          />
+          <Header siteName="RegexLibrary" tagline="Battle-tested regex patterns" />
           <main className="min-h-screen">
             {children}
           </main>
-          <Footer 
-            currentSite="regex-library"
-          />
       
       {/* Production Footer */}
       <footer className="bg-muted border-t mt-20">
@@ -183,8 +177,7 @@ export default function RootLayout({
           </div>
         </div>
       </footer>
-          </ToastProvider>
-        </AnalyticsProvider>
+        </div>
     </body>
     </html>
   );

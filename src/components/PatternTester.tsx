@@ -1,376 +1,263 @@
 'use client';
 
-import { useState, useCallback, useEffect } from 'react';
-import { Textarea } from './Textarea';
-import {
-  Play,
-  CheckCircle2,
-  XCircle,
-  Info,
-  Copy,
-  Save,
-  RefreshCw,
-  TestTube,
-  Lightbulb
-} from 'lucide-react';
-import { regexAnalytics } from '../lib/analytics';
+import { useState, useEffect } from 'react';
+import { Play, Copy, RefreshCw, CheckCircle, XCircle, AlertTriangle } from 'lucide-react';
 
 interface PatternTesterProps {
-  initialPattern?: string;
-  patternSlug?: string;
-  testCases?: {
-    passing: string[];
-    failing: string[];
-  };
+  defaultPattern?: string;
+  defaultFlags?: string;
+  className?: string;
 }
 
 interface TestResult {
   input: string;
-  matches: boolean;
-  match?: RegExpMatchArray | null;
+  matches: RegExpMatchArray | null;
   error?: string;
-  expected?: boolean;
+  isMatch: boolean;
 }
 
 export function PatternTester({ 
-  initialPattern = '', 
-  patternSlug,
-  testCases 
+  defaultPattern = '', 
+  defaultFlags = 'g',
+  className = '' 
 }: PatternTesterProps) {
-  // Clean up pattern - remove forward slashes and extract flags
-  const cleanPattern = (rawPattern: string) => {
-    if (rawPattern.startsWith('/') && rawPattern.lastIndexOf('/') > 0) {
-      const lastSlash = rawPattern.lastIndexOf('/');
-      const pattern = rawPattern.substring(1, lastSlash);
-      const flags = rawPattern.substring(lastSlash + 1);
-      return { pattern, flags };
-    }
-    return { pattern: rawPattern, flags: 'g' };
-  };
-
-  const { pattern: cleanedPattern, flags: extractedFlags } = cleanPattern(initialPattern);
-  const [pattern, setPattern] = useState(cleanedPattern);
-  const [flags, setFlags] = useState(extractedFlags || 'g');
+  const [pattern, setPattern] = useState(defaultPattern);
+  const [flags, setFlags] = useState(defaultFlags);
   const [testInput, setTestInput] = useState('');
-  const [bulkInput, setBulkInput] = useState('');
   const [results, setResults] = useState<TestResult[]>([]);
   const [isValid, setIsValid] = useState(true);
   const [error, setError] = useState('');
-  const [activeTab, setActiveTab] = useState('single');
 
-  const validatePattern = useCallback((patternStr: string, flagStr: string) => {
+  const testPattern = () => {
+    if (!pattern) {
+      setError('Please enter a pattern');
+      return;
+    }
+
+    if (!testInput) {
+      setError('Please enter test input');
+      return;
+    }
+
     try {
-      new RegExp(patternStr, flagStr);
+      const regex = new RegExp(pattern, flags);
+      const inputs = testInput.split('\n').filter(line => line.trim());
+      
+      const newResults: TestResult[] = inputs.map(input => {
+        try {
+          const matches = input.match(regex);
+          return {
+            input: input.trim(),
+            matches,
+            isMatch: matches !== null,
+          };
+        } catch (err) {
+          return {
+            input: input.trim(),
+            matches: null,
+            isMatch: false,
+            error: err instanceof Error ? err.message : 'Unknown error'
+          };
+        }
+      });
+
+      setResults(newResults);
       setIsValid(true);
       setError('');
-      return true;
     } catch (err) {
+      setError(err instanceof Error ? err.message : 'Invalid regex pattern');
       setIsValid(false);
-      setError(err instanceof Error ? err.message : 'Invalid pattern');
-      return false;
+      setResults([]);
     }
-  }, []);
+  };
+
+  const copyPattern = () => {
+    navigator.clipboard.writeText(`/${pattern}/${flags}`);
+  };
+
+  const clearAll = () => {
+    setPattern('');
+    setFlags('g');
+    setTestInput('');
+    setResults([]);
+    setError('');
+    setIsValid(true);
+  };
+
+  const sampleInputs = [
+    'test@example.com',
+    'invalid-email',
+    'user.name+tag@domain.co.uk',
+    'not_an_email_address'
+  ];
+
+  const addSampleInput = (input: string) => {
+    setTestInput(prev => prev ? `${prev}\n${input}` : input);
+  };
 
   useEffect(() => {
-    if (pattern) {
-      validatePattern(pattern, flags);
+    if (pattern && testInput) {
+      const timeoutId = setTimeout(testPattern, 500);
+      return () => clearTimeout(timeoutId);
     }
-  }, [pattern, flags, validatePattern]);
-
-  const runSingleTest = () => {
-    if (!pattern || !testInput) return;
-    
-    if (!validatePattern(pattern, flags)) return;
-    
-    try {
-      const regex = new RegExp(pattern, flags);
-      const matches = regex.test(testInput);
-      const match = testInput.match(regex);
-      
-      const result: TestResult = {
-        input: testInput,
-        matches,
-        match: match
-      };
-      
-      setResults([result]);
-      
-      // Track testing activity
-      if (patternSlug) {
-        regexAnalytics.trackTest(patternSlug);
-      }
-    } catch (err) {
-      setResults([{
-        input: testInput,
-        matches: false,
-        error: err instanceof Error ? err.message : 'Test failed'
-      }]);
-    }
-  };
-
-  const runBulkTest = () => {
-    if (!pattern || !bulkInput.trim()) return;
-    
-    if (!validatePattern(pattern, flags)) return;
-    
-    const inputs = bulkInput.split('\n').filter(line => line.trim());
-    const testResults: TestResult[] = [];
-    
-    try {
-      const regex = new RegExp(pattern, flags);
-      
-      inputs.forEach(input => {
-        try {
-          const matches = regex.test(input);
-          const match = input.match(regex);
-          
-          testResults.push({
-            input: input.trim(),
-            matches,
-            match
-          });
-        } catch (err) {
-          testResults.push({
-            input: input.trim(),
-            matches: false,
-            error: err instanceof Error ? err.message : 'Test failed'
-          });
-        }
-      });
-      
-      setResults(testResults);
-      
-      // Track testing activity
-      if (patternSlug) {
-        regexAnalytics.trackTest(patternSlug);
-      }
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Pattern execution failed');
-    }
-  };
-
-  const runPredefinedTests = () => {
-    if (!testCases || !pattern) return;
-    
-    if (!validatePattern(pattern, flags)) return;
-    
-    const allTests = [
-      ...testCases.passing.map(input => ({ input, expected: true })),
-      ...testCases.failing.map(input => ({ input, expected: false }))
-    ];
-    
-    const testResults: TestResult[] = [];
-    
-    try {
-      const regex = new RegExp(pattern, flags);
-      
-      allTests.forEach(({ input, expected }) => {
-        try {
-          const matches = regex.test(input);
-          const match = input.match(regex);
-          
-          testResults.push({
-            input,
-            matches,
-            match,
-            expected
-          });
-        } catch (err) {
-          testResults.push({
-            input,
-            matches: false,
-            expected,
-            error: err instanceof Error ? err.message : 'Test failed'
-          });
-        }
-      });
-      
-      setResults(testResults);
-      setActiveTab('predefined');
-      
-      // Track testing activity
-      if (patternSlug) {
-        regexAnalytics.trackTest(patternSlug);
-      }
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Pattern execution failed');
-    }
-  };
-
-  const copyPattern = async () => {
-    try {
-      const fullPattern = `/${pattern}/${flags}`;
-      await navigator.clipboard.writeText(fullPattern);
-      
-      if (patternSlug) {
-        regexAnalytics.trackCopy(patternSlug);
-      }
-    } catch (err) {
-      console.error('Failed to copy pattern:', err);
-    }
-  };
-
-  const clearResults = () => {
-    setResults([]);
-    setTestInput('');
-    setBulkInput('');
-  };
-
-  const getSuccessRate = () => {
-    if (results.length === 0) return 0;
-    const correctResults = results.filter(result => {
-      if (result.expected !== undefined) {
-        return result.matches === result.expected;
-      }
-      return result.matches && !result.error;
-    });
-    return Math.round((correctResults.length / results.length) * 100);
-  };
+  }, [pattern, flags, testInput]);
 
   return (
-    <div className="space-y-6">
+    <div className={`space-y-6 ${className}`}>
       {/* Pattern Input */}
       <div className="bg-white border border-gray-200 rounded-lg shadow-sm">
         <div className="px-6 py-4 border-b border-gray-200">
-          <h3 className="text-lg font-semibold flex items-center gap-2">
-            <TestTube className="w-5 h-5 text-green-600" />
-            Regex Pattern Tester
-          </h3>
+          <h3 className="text-lg font-semibold">Regex Pattern</h3>
+        </div>
         <div className="p-6 space-y-4">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-            <div className="md:col-span-3">
-              <label className="block text-sm font-medium mb-2">Pattern</label>
-              <Input
-                value={pattern}
-                onChange={(e) => setPattern(e.target.value)}
-                placeholder="Enter your regex pattern..."
-                className={`font-mono ${!isValid ? 'border-red-300 bg-red-50' : 'border-green-300'}`}
-              />
+          <div className="flex items-center gap-4">
+            <div className="flex-1">
+              <label className="block text-sm font-medium text-gray-700 mb-2">
+                Pattern
+              </label>
+              <div className="relative">
+                <span className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500">/</span>
+                <input
+                  type="text"
+                  value={pattern}
+                  onChange={(e) => setPattern(e.target.value)}
+                  placeholder="Enter your regex pattern"
+                  className={`w-full pl-6 pr-12 py-3 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent ${
+                    !isValid ? 'border-red-300' : 'border-gray-300'
+                  }`}
+                />
+                <span className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-500">/{flags}</span>
+              </div>
             </div>
-            <div>
-              <label className="block text-sm font-medium mb-2">Flags</label>
-              <Input
+            
+            <div className="w-24">
+              <label className="block text-sm font-medium text-gray-700 mb-2">
+                Flags
+              </label>
+              <input
+                type="text"
                 value={flags}
                 onChange={(e) => setFlags(e.target.value)}
-                placeholder="g, i, m..."
-                className="font-mono"
-                maxLength={10}
+                placeholder="gim"
+                className="w-full px-3 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
               />
             </div>
+          </div>
 
           {error && (
-            <div className="flex items-center gap-2 p-3 bg-red-50 border border-red-200 rounded">
-              <XCircle className="w-5 h-5 text-red-600" />
-              <span className="text-red-800 text-sm">{error}</span>
+            <div className="flex items-center gap-2 text-red-600 text-sm">
+              <AlertTriangle className="h-4 w-4" />
+              {error}
+            </div>
           )}
 
-          {pattern && isValid && (
-            <div className="flex items-center gap-2 p-3 bg-green-50 border border-green-200 rounded">
-              <CheckCircle2 className="w-5 h-5 text-green-600" />
-              <span className="text-green-800 text-sm">Pattern is valid</span>
-              <code className="ml-auto font-mono text-sm bg-muted px-2 py-1 rounded border text-foreground">
-                /{pattern}/{flags}
-              </code>
-              <button className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700" size="sm" onClick={copyPattern}>
-                <Copy className="w-3 h-3" />
-              </button>
-          )}
+          <div className="flex items-center gap-3">
+            <button
+              onClick={testPattern}
+              disabled={!pattern || !testInput}
+              className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 disabled:bg-gray-400 transition-colors"
+            >
+              <Play className="h-4 w-4" />
+              Test
+            </button>
+            
+            <button
+              onClick={copyPattern}
+              disabled={!pattern}
+              className="flex items-center gap-2 px-4 py-2 border border-gray-300 text-gray-700 rounded-md hover:bg-gray-50 disabled:text-gray-400 transition-colors"
+            >
+              <Copy className="h-4 w-4" />
+              Copy
+            </button>
+            
+            <button
+              onClick={clearAll}
+              className="flex items-center gap-2 px-4 py-2 border border-gray-300 text-gray-700 rounded-md hover:bg-gray-50 transition-colors"
+            >
+              <RefreshCw className="h-4 w-4" />
+              Clear
+            </button>
+          </div>
         </div>
+      </div>
 
-      {/* Testing Tabs */}
-      <div className="space-y-4"><!-- Tabs component removed for Vercel deployment --></div>
+      {/* Test Input */}
+      <div className="bg-white border border-gray-200 rounded-lg shadow-sm">
+        <div className="px-6 py-4 border-b border-gray-200">
+          <h3 className="text-lg font-semibold">Test Input</h3>
+          <p className="text-sm text-gray-600 mt-1">Enter text to test (one per line)</p>
+        </div>
+        <div className="p-6 space-y-4">
+          <textarea
+            value={testInput}
+            onChange={(e) => setTestInput(e.target.value)}
+            placeholder="Enter test strings, one per line..."
+            rows={6}
+            className="w-full px-3 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none"
+          />
+          
+          <div className="flex flex-wrap gap-2">
+            <span className="text-sm text-gray-600">Quick samples:</span>
+            {sampleInputs.map((input, index) => (
+              <button
+                key={index}
+                onClick={() => addSampleInput(input)}
+                className="text-xs px-2 py-1 bg-gray-100 text-gray-700 rounded hover:bg-gray-200 transition-colors"
+              >
+                {input}
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
 
       {/* Results */}
       {results.length > 0 && (
         <div className="bg-white border border-gray-200 rounded-lg shadow-sm">
           <div className="px-6 py-4 border-b border-gray-200">
-            <div className="flex items-center justify-between">
-              <h3 className="text-lg font-semibold flex items-center gap-2">
-                <CheckCircle2 className="w-5 h-5 text-green-600" />
-                Test Results
-                {activeTab === 'predefined' && (
-                  <span className="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium bg-gray-100 text-gray-800 ml-2">
-                    Success Rate: {getSuccessRate()}%
-                  </span>
-                )}
-              </h3>
-              <div className="flex gap-2">
-                <button className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700" size="sm" onClick={clearResults}>
-                  <RefreshCw className="w-3 h-3 mr-1" />
-                  Clear
-                </button>
-            </div>
+            <h3 className="text-lg font-semibold">Results</h3>
+            <p className="text-sm text-gray-600 mt-1">
+              {results.filter(r => r.isMatch).length} of {results.length} inputs matched
+            </p>
+          </div>
           <div className="p-6">
-            <div className="space-y-2 max-h-96 overflow-y-auto">
+            <div className="space-y-3">
               {results.map((result, index) => (
-                <div
-                  key={index}
-                  className={`p-3 rounded border ${
-                    result.error 
-                      ? 'bg-red-50 border-red-200'
-                      : result.expected !== undefined
-                        ? (result.matches === result.expected ? 'bg-green-50 border-green-200' : 'bg-red-50 border-red-200')
-                        : result.matches 
-                          ? 'bg-green-50 border-green-200'
-                          : 'bg-muted border-gray-200'
-                  }`}
-                >
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2 flex-1 min-w-0">
-                      {result.error ? (
-                        <XCircle className="w-4 h-4 text-red-600 flex-shrink-0" />
-                      ) : result.expected !== undefined ? (
-                        result.matches === result.expected ? (
-                          <CheckCircle2 className="w-4 h-4 text-green-600 flex-shrink-0" />
-                        ) : (
-                          <XCircle className="w-4 h-4 text-red-600 flex-shrink-0" />
-                        )
-                      ) : result.matches ? (
-                        <CheckCircle2 className="w-4 h-4 text-green-600 flex-shrink-0" />
-                      ) : (
-                        <XCircle className="w-4 h-4 text-gray-400 flex-shrink-0" />
-                      )}
-                      <code className="font-mono text-sm truncate">{result.input}</code>
-                    <div className="flex items-center gap-2 flex-shrink-0">
-                      {result.expected !== undefined && (
-                        <span className="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium bg-gray-100 text-gray-800 text-xs">
-                          Expected: {result.expected ? 'Match' : 'No Match'}
-                        </span>
-                      )}
-                      <span className="text-xs inline-flex items-center px-2 py-1 rounded-md text-xs font-medium bg-gray-100 text-gray-800" variant={result.matches ? 'default' : 'secondary'}>
-                        {result.matches ? 'Match' : 'No Match'}
-                      </span>
+                <div key={index} className="flex items-start gap-3 p-3 border border-gray-200 rounded-lg">
+                  <div className="flex-shrink-0 mt-0.5">
+                    {result.error ? (
+                      <AlertTriangle className="h-4 w-4 text-yellow-500" />
+                    ) : result.isMatch ? (
+                      <CheckCircle className="h-4 w-4 text-green-500" />
+                    ) : (
+                      <XCircle className="h-4 w-4 text-red-500" />
+                    )}
                   </div>
                   
-                  {result.error && (
-                    <p className="text-red-600 text-xs mt-2">Error: {result.error}</p>
-                  )}
-                  
-                  {result.match && result.match.length > 0 && (
-                    <div className="mt-2 text-xs">
-                      <span className="text-muted-foreground">Matches: </span>
-                      <code className="bg-muted px-2 py-1 rounded border text-foreground">
-                        {JSON.stringify(result.match)}
-                      </code>
-                  )}
+                  <div className="flex-1 min-w-0">
+                    <div className="font-mono text-sm break-all">
+                      {result.input}
+                    </div>
+                    
+                    {result.error ? (
+                      <div className="text-yellow-600 text-xs mt-1">
+                        Error: {result.error}
+                      </div>
+                    ) : result.matches ? (
+                      <div className="text-green-600 text-xs mt-1">
+                        Matches: {result.matches.join(', ')}
+                      </div>
+                    ) : (
+                      <div className="text-red-600 text-xs mt-1">
+                        No match
+                      </div>
+                    )}
+                  </div>
                 </div>
               ))}
             </div>
-            
-            {results.length > 0 && (
-              <div className="mt-4 p-3 bg-blue-50 border border-blue-200 rounded">
-                <div className="flex items-start gap-2">
-                  <Lightbulb className="w-4 h-4 text-blue-600 mt-0.5 flex-shrink-0" />
-                  <div className="text-sm text-blue-800">
-                    <p className="font-medium">Tips:</p>
-                    <ul className="mt-1 space-y-1 text-xs">
-                      <li>• Green results indicate successful matches</li>
-                      <li>• Use different flags (g, i, m) to change matching behavior</li>
-                      <li>• Test edge cases to ensure your pattern works correctly</li>
-                  </div>
-              </div>
-            )}
           </div>
+        </div>
       )}
     </div>
   );

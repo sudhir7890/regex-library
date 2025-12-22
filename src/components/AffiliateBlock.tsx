@@ -1,68 +1,50 @@
-'use client';
-
-import { useState } from 'react';
-import { ExternalLink, X, Star, Check } from 'lucide-react';
-import type { AffiliateProgram } from '../../config/affiliates';
-
 interface AffiliateBlockProps {
-  program: AffiliateProgram;
-  url: string;
+  title: string;
+  description: string;
+  link: string;
+  partner: string;
   className?: string;
 }
 
-export function AffiliateBlock({ program, url, className = '' }: AffiliateBlockProps) {
-  const [isDismissed, setIsDismissed] = useState(false);
-
-  if (isDismissed || !url) {
-    return null;
-  }
-
+export function AffiliateBlock({
+  title,
+  description,
+  link,
+  partner,
+  className = ''
+}: AffiliateBlockProps) {
   return (
     <div className={`bg-gradient-to-br from-blue-50 to-purple-50 border border-blue-200 rounded-lg ${className}`}>
       <div className="p-6 pb-3">
         <div className="flex items-start justify-between">
           <div className="flex items-center gap-2">
-            <Star className="w-4 h-4 text-blue-600" />
-            <span className="text-sm font-medium text-blue-900">Recommended Tool</span>
-            <span className="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium bg-white border border-gray-300 text-gray-700">Sponsored</span>
-          <button
-            onClick={() => setIsDismissed(true)}
-            className="text-gray-500 hover:text-gray-700 p-1 -mt-1 -mr-1"
-            aria-label="Dismiss"
-          >
-            <X className="w-4 h-4" />
-          </button>
+            <span className="text-lg">💼</span>
+            <div>
+              <h3 className="font-semibold text-gray-900">{title}</h3>
+              <p className="text-sm text-gray-600 mt-1">{description}</p>
+            </div>
+          </div>
+          <span className="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium bg-blue-100 text-blue-800">
+            Partner
+          </span>
+        </div>
       </div>
       
-      <div className="px-6 pb-6 pt-0">
-        <div className="space-y-3">
-          {/* Program Header */}
-          <div>
-            <h4 className="font-semibold text-blue-900 mb-1">{program.label}</h4>
-            <p className="text-sm text-blue-800 leading-relaxed">
-              {program.description}
-            </p>
-
-          {/* Benefits */}
-          {program.benefits && program.benefits.length > 0 && (
-            <div className="space-y-1">
-              {program.benefits.slice(0, 3).map((benefit, index) => (
-                <div key={index} className="flex items-center gap-2 text-xs text-blue-800">
-                  <Check className="w-3 h-3 text-blue-600 flex-shrink-0" />
-                  <span>{benefit}</span>
-              ))}
-            </div>
-          )}
-
-          {/* CTA Button */}
-          <div className="pt-2">
-            <a className="inline-flex items-center gap-2 bg-blue-600 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-blue-700 transition-colors w-full justify-center" href={url}
-              target="_blank"
-              rel="noopener noreferrer sponsored">
-              <span>{program.cta}</span>
-              <ExternalLink className="w-3 h-3" />
-            </a>
+      <div className="px-6 pb-6">
+        <a
+          href={link}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-md hover:bg-blue-700 transition-colors"
+        >
+          Learn More
+          <span className="ml-2">→</span>
+        </a>
+        
+        <div className="mt-3 text-xs text-gray-500">
+          Partnership with {partner}
         </div>
+      </div>
     </div>
   );
 }

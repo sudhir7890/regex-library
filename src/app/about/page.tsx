@@ -197,7 +197,7 @@ export default function AboutPage() {
               
               <div className="flex flex-wrap justify-center gap-3 mb-6">
                 {['API Compass', 'Error Graph', 'CLI Vault', 'Config Vault', 'SQL Query Hub'].map((tool) => (
-                  <span className="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium bg-gray-100 text-gray-800" key={tool} className="px-3 py-1">
+                  <span key={tool} className="inline-flex items-center px-3 py-1 rounded-md text-xs font-medium bg-gray-100 text-gray-800">
                     {tool}
                   </span>
                 ))}

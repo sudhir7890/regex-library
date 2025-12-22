@@ -4,19 +4,61 @@
  * Real-time engagement tracking for regex patterns with localStorage persistence
  */
 
-import { createRegexLibraryTracker } from '@devtools/analytics';
-
-// Environment variables for GA4 tracking
-const GA4_TRACKING_ID = process.env.NEXT_PUBLIC_GA4_TRACKING_ID || 'G-XXXXXXXXXX';
-const IS_DEVELOPMENT = process.env.NODE_ENV === 'development';
-
-// Initialize RegexLibrary tracker
-const ga4Analytics = createRegexLibraryTracker(GA4_TRACKING_ID, IS_DEVELOPMENT);
-
-// Initialize analytics when available (client-side only)
-if (typeof window !== 'undefined') {
-  ga4Analytics.initialize();
-}
+// Mock GA4 Analytics tracker for deployment
+const ga4Analytics = {
+  initialize: () => {},
+  trackContentInteraction: (action: string, contentId: string, contentType: string, customParams?: any) => {
+    if (typeof window !== 'undefined' && (window as any).gtag) {
+      (window as any).gtag('event', action, {
+        event_category: contentType,
+        event_label: contentId,
+        ...customParams
+      });
+    }
+  },
+  trackPatternTest: (patternId: string, testType: string, success: boolean, executionTime?: number) => {
+    if (typeof window !== 'undefined' && (window as any).gtag) {
+      (window as any).gtag('event', 'pattern_test', {
+        event_category: 'pattern',
+        event_label: patternId,
+        custom_parameter_1: testType,
+        custom_parameter_2: success ? 'success' : 'failure',
+        custom_parameter_3: executionTime
+      });
+    }
+  },
+  trackPageView: (page: string, title?: string, customParams?: any) => {
+    if (typeof window !== 'undefined' && (window as any).gtag) {
+      (window as any).gtag('config', process.env.NEXT_PUBLIC_GA4_TRACKING_ID || 'G-XXXXXXXXXX', {
+        page_title: title,
+        page_location: page,
+        ...customParams
+      });
+    }
+  },
+  trackSearch: (searchTerm: string, resultCount: number, filters?: any) => {
+    if (typeof window !== 'undefined' && (window as any).gtag) {
+      (window as any).gtag('event', 'search', {
+        search_term: searchTerm,
+        search_results: resultCount,
+        ...filters
+      });
+    }
+  },
+  trackMilestone: (milestone: string, value: number) => {
+    if (typeof window !== 'undefined' && (window as any).gtag) {
+      (window as any).gtag('event', 'milestone_reached', {
+        milestone_type: milestone,
+        milestone_value: value
+      });
+    }
+  },
+  trackEngagement: (metrics: any) => {
+    if (typeof window !== 'undefined' && (window as any).gtag) {
+      (window as any).gtag('event', 'user_engagement', metrics);
+    }
+  }
+};
 
 export interface PatternAnalytics {
   views: number;

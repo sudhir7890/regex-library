@@ -8,9 +8,6 @@ const nextConfig = {
     swcMinify: true,
     poweredByHeader: false,
     
-    // Transpile shared UI package
-    transpilePackages: ['@devtools/ui'],
-    
     // Enable image optimization for Vercel
     images: { 
       remotePatterns: [
@@ -27,7 +24,7 @@ const nextConfig = {
     
     // Experimental features for performance
     experimental: {
-      optimizePackageImports: ['@devtools/ui', 'lucide-react'],
+      optimizePackageImports: ['lucide-react'],
     },
     
     // Bundle analysis (run with ANALYZE=true npm run build)
