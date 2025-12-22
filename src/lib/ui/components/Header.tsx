@@ -6,7 +6,7 @@ import { useEffect, useState } from 'react';
 import { SearchDialog } from './SearchDialog';
 
 export function Header({ siteName, tagline }: { siteName: string; tagline: string }) {
-  const [theme, setTheme] = useState<'light' | 'dark'>('light');
+  const [theme, setTheme] = useState<'light' | 'dark'>('dark'); // Default to dark mode
   const [mounted, setMounted] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
 
@@ -14,7 +14,8 @@ export function Header({ siteName, tagline }: { siteName: string; tagline: strin
     setMounted(true);
     const stored = localStorage.getItem('theme') as 'light' | 'dark' | null;
     const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    const initial = stored || (prefersDark ? 'dark' : 'light');
+    // Prefer stored theme, then system preference, then default to dark
+    const initial = stored || (prefersDark ? 'dark' : 'dark');
     setTheme(initial);
     document.documentElement.classList.toggle('dark', initial === 'dark');
   }, []);
