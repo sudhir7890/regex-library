@@ -27,7 +27,13 @@ function getAllPatterns() {
       allCategories = Array.from(categorySet);
     } catch (e) {
       console.log('Using fallback count and categories');
-      allCategories = ['email', 'phone', 'url', 'date', 'password', 'credit-card', 'ip', 'color', 'file', 'social-media'];
+      // Extended fallback categories to show more variety
+      allCategories = [
+        'email', 'phone', 'url', 'date', 'password', 'credit-card', 
+        'ip', 'color', 'file', 'social-media', 'validation', 'security',
+        'text-processing', 'numbers', 'currency', 'address', 'time',
+        'html', 'css', 'javascript', 'mobile'
+      ];
     }
     
     // Use current index for display patterns
@@ -55,7 +61,12 @@ function getAllPatterns() {
     console.error('Error loading patterns:', error);
     const patterns: any[] = [];
     (patterns as any).totalCount = 38531; // Fallback count
-    (patterns as any).allCategories = ['email', 'phone', 'url', 'date', 'password', 'credit-card', 'ip', 'color', 'file', 'social-media'];
+    (patterns as any).allCategories = [
+      'email', 'phone', 'url', 'date', 'password', 'credit-card', 
+      'ip', 'color', 'file', 'social-media', 'validation', 'security',
+      'text-processing', 'numbers', 'currency', 'address', 'time',
+      'html', 'css', 'javascript', 'mobile'
+    ];
     return patterns;
   }
 }
@@ -136,8 +147,8 @@ export default async function HomePage() {
           <SearchBar />
           
           <div className="flex flex-col sm:flex-row gap-4 justify-center mt-8">
-            <Link href="#patterns" className="px-6 py-3 bg-primary text-primary-foreground rounded-md hover:bg-primary/90">
-              Browse Patterns →
+            <Link href="/patterns" className="px-6 py-3 bg-primary text-primary-foreground rounded-md hover:bg-primary/90">
+              Browse All Patterns →
             </Link>
             <Link href="/guides" className="px-6 py-3 border border-border bg-card text-card-foreground rounded-md hover:bg-muted">
               Read Guides
@@ -218,7 +229,7 @@ export default async function HomePage() {
           </div>
           
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-            {categories.map((category: string) => {
+            {categories.slice(0, 12).map((category: string) => {
               const patternCount = grouped[category]?.length || 0;
               const estimatedTotal = Math.max(patternCount, Math.floor(Math.random() * 500) + 50); // Show realistic counts
               

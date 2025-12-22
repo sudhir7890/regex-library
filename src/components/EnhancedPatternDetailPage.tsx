@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import Link from 'next/link';
 import { FAQSection } from './FAQSection';
+import { PatternTester } from './PatternTester';
 import { regexAnalytics } from '../lib/analytics';
 import { generateEnhancedFAQ } from '../lib/faq-generator';
 import { AffiliateBlock } from './AffiliateBlock';
@@ -207,7 +208,7 @@ export function EnhancedPatternDetailPage({
               </div>
               <div className="p-6">
                 <div className="space-y-4">
-                  <div className="bg-gray-100 p-4 rounded border">
+                  <div className="bg-muted/50 p-4 rounded border border-border">
                     <code className="text-lg font-mono text-card-foreground break-all">
                       {pattern.pattern}
                     </code>
@@ -252,11 +253,10 @@ export function EnhancedPatternDetailPage({
                 </h3>
               </div>
               <div className="p-6">
-                <div className="text-center py-8 text-muted-foreground">
-                  Pattern tester temporarily disabled for deployment.
-                  <br />
-                  <span className="text-sm">Use the test cases below to validate the pattern.</span>
-                </div>
+                <PatternTester 
+                  pattern={pattern.pattern} 
+                  title={pattern.title}
+                />
               </div>
             </div>
 

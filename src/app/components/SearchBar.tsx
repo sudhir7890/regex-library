@@ -18,65 +18,10 @@ export function SearchBar() {
   const [selectedIndex, setSelectedIndex] = useState(0);
   const containerRef = useRef<HTMLDivElement>(null);
 
-  // Sample search data
-  const searchData: SearchResult[] = [
-    {
-      type: 'pattern',
-      title: 'Email Validation Strict',
-      description: 'RFC 5322 compliant email validation',
-      url: '/email-validation-strict'
-    },
-    {
-      type: 'pattern',
-      title: 'Credit Card Number',
-      description: 'Validate credit card numbers',
-      url: '/credit-card'
-    },
-    {
-      type: 'pattern',
-      title: 'Phone Number US',
-      description: 'US phone number validation',
-      url: '/phone-number-us'
-    },
-    {
-      type: 'pattern',
-      title: 'Date Format',
-      description: 'Date validation MM/DD/YYYY',
-      url: '/date-format'
-    },
-    {
-      type: 'pattern',
-      title: 'ZIP Code',
-      description: 'US ZIP code validation',
-      url: '/zip-code'
-    },
-    {
-      type: 'category',
-      title: 'Email Patterns',
-      description: 'Email validation patterns',
-      url: '/category/email'
-    },
-    {
-      type: 'category',
-      title: 'Validation Patterns',
-      description: 'Input validation patterns',
-      url: '/category/validation'
-    },
-    {
-      type: 'tag',
-      title: '#email',
-      description: 'Email related patterns',
-      url: '/tags/email'
-    },
-    {
-      type: 'tag',
-      title: '#validation',
-      description: 'Validation patterns',
-      url: '/tags/validation'
-    }
-  ];
+  // Dynamic search - fetch from API
+  const [searchData, setSearchData] = useState<SearchResult[]>([]);
 
-  // Search functionality
+  // Search functionality with API
   useEffect(() => {
     if (!query.trim()) {
       setResults([]);
@@ -84,14 +29,30 @@ export function SearchBar() {
       return;
     }
 
-    const filtered = searchData.filter(item => {
-      const searchText = `${item.title} ${item.description}`.toLowerCase();
-      return searchText.includes(query.toLowerCase());
-    });
+    const searchTimeout = setTimeout(async () => {
+      try {
+        const response = await fetch(`/api/search?q=${encodeURIComponent(query)}&limit=8`);
+        if (response.ok) {
+          const data = await response.json();
+          const apiResults: SearchResult[] = data.results?.map((item: any) => ({
+            type: 'pattern',
+            title: item.title || 'Untitled Pattern',
+            description: item.description || 'No description available',
+            url: `/${item.slug}`
+          })) || [];
+          
+          setResults(apiResults);
+          setIsOpen(apiResults.length > 0);
+          setSelectedIndex(0);
+        }
+      } catch (error) {
+        console.error('Search error:', error);
+        setResults([]);
+        setIsOpen(false);
+      }
+    }, 300);
 
-    setResults(filtered);
-    setIsOpen(filtered.length > 0);
-    setSelectedIndex(0);
+    return () => clearTimeout(searchTimeout);
   }, [query]);
 
   // Keyboard navigation
@@ -112,6 +73,9 @@ export function SearchBar() {
           e.preventDefault();
           if (results[selectedIndex]) {
             window.location.href = results[selectedIndex].url;
+          } else if (query.trim()) {
+            // If no specific result selected, go to search page
+            window.location.href = `/search?q=${encodeURIComponent(query.trim())}`;
           }
           break;
         case 'Escape':
