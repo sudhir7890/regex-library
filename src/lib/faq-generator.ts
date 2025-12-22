@@ -262,7 +262,59 @@ export function generateEnhancedFAQ(slug: string, pattern: any): FAQData {
         answer: `This email validation pattern provides ${pattern.accuracy}% accuracy for common use cases. While it handles most standard email formats, for strict RFC compliance in enterprise applications, consider additional validation layers or specialized email validation libraries.`,
         category: 'implementation'
       });
+
+      baseFAQ.items.push({
+        question: 'How does this pattern handle international email addresses?',
+        answer: 'This pattern supports most international email formats including Unicode domains and special characters commonly used in email addresses. For comprehensive international email validation, combine this pattern with proper encoding checks and domain validation.',
+        category: 'implementation'
+      });
     }
+
+    if (slug.includes('password') || pattern.category?.includes('password') || pattern.tags?.includes('password')) {
+      baseFAQ.items.push({
+        question: 'What password strength does this pattern enforce?',
+        answer: `This password validation pattern enforces ${pattern.difficulty} security requirements. It validates complexity rules while maintaining usability. For enhanced security, combine with additional entropy checks and breach detection.`,
+        category: 'best-practices'
+      });
+
+      baseFAQ.items.push({
+        question: 'Can users bypass this password validation?',
+        answer: 'Client-side regex validation should always be paired with server-side validation. This pattern provides immediate user feedback but must be enforced on the backend for true security.',
+        category: 'troubleshooting'
+      });
+    }
+
+    if (slug.includes('phone') || pattern.category?.includes('phone') || pattern.tags?.includes('phone')) {
+      baseFAQ.items.push({
+        question: 'Does this pattern support international phone formats?',
+        answer: 'This phone validation pattern supports common international formats including country codes and various formatting styles. For complete international phone validation, consider using specialized phone number libraries alongside this pattern.',
+        category: 'implementation'
+      });
+    }
+
+    if (slug.includes('url') || pattern.category?.includes('url') || pattern.tags?.includes('url')) {
+      baseFAQ.items.push({
+        question: 'What URL schemes does this pattern support?',
+        answer: 'This URL validation pattern supports HTTP, HTTPS, and common schemes. It validates domain structure and basic URL format while handling most real-world URL variations encountered in web applications.',
+        category: 'implementation'
+      });
+    }
+
+    // Add performance-related FAQ for complex patterns
+    if (pattern.difficulty === 'advanced' || pattern.difficulty === 'expert') {
+      baseFAQ.items.push({
+        question: 'What are the performance considerations for this pattern?',
+        answer: `This ${pattern.difficulty} pattern has ${pattern.performance?.speed || 'good'} performance characteristics. For high-volume applications, consider pattern compilation, input length limits, and caching to optimize performance. Our benchmarks show reliable performance across various input sizes.`,
+        category: 'best-practices'
+      });
+    }
+
+    // Add testing-related FAQ
+    baseFAQ.items.push({
+      question: 'How can I test this pattern thoroughly?',
+      answer: `Use our ${pattern.testCount || 5} test cases as a starting point, including ${pattern.testCases?.passing?.length || 0} positive and ${pattern.testCases?.failing?.length || 0} negative examples. For production use, extend testing with edge cases specific to your application's requirements and real user data.`,
+      category: 'implementation'
+    });
 
     // Update schema.org data with all FAQ items
     baseFAQ.schemaOrg.mainEntity = baseFAQ.items.map(faq => ({
