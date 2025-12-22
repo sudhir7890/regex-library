@@ -1,0 +1,98 @@
+{
+  "slug": "instagram-username-check-gaming",
+  "title": "Instagram Username Check Php - Gaming",
+  "description": "instagram username check php for production applications Gaming industry implementation with compliance considerations. Technical guidance only - consult experts for production compliance.",
+  "metaDescription": "Instagram Username Check Php pattern for developers. Production-ready regex with examples and test cases.",
+  "pattern": "/^@?[A-Za-z0-9_]{1,15}$/",
+  "language": "php",
+  "difficulty": "advanced",
+  "useCase": "form-validation",
+  "category": "social",
+  "tags": [
+    "social",
+    "validation",
+    "regex",
+    "pattern",
+    "gaming",
+    "industry",
+    "variant"
+  ],
+  "accuracy": 65,
+  "testCount": 4946,
+  "rating": 4.714923994935333,
+  "createdAt": "2025-12-10T06:34:18.238Z",
+  "updatedAt": "2025-12-10T06:34:18.238Z",
+  "lastUpdated": "2025-12-10T06:34:18.238Z",
+  "explanation": "This regex pattern validates instagram username check php. Commonly used by developers for input validation and form checking.",
+  "codeExamples": {
+    "javascript": "// instagram username check php - JavaScript\nconst regex = /^@?[A-Za-z0-9_]{1,15}$/;\n\nfunction validate(input) {\n  if (!input || typeof input !== 'string') return false;\n  return regex.test(input.trim());\n}\n\n// Usage examples\nconsole.log(validate('@username')); // true\nconsole.log(validate('@')); // false",
+    "python": "# instagram username check php - Python\nimport re\n\npattern = r\"^@?[A-Za-z0-9_]{1,15}$\"\nregex = re.compile(pattern)\n\ndef validate(input_str):\n    if not input_str or not isinstance(input_str, str):\n        return False\n    return bool(regex.match(input_str.strip()))\n\n# Usage examples\nprint(validate('@username'))  # True\nprint(validate('@'))  # False",
+    "php": "<?php\n// instagram username check php - PHP\nfunction validate($input) {\n    if (!is_string($input) || empty(trim($input))) {\n        return false;\n    }\n    \n    $pattern = '/^@?[A-Za-z0-9_]{1,15}$/';\n    return preg_match($pattern, trim($input)) === 1;\n}\n\n// Usage examples\nvar_dump(validate('@username')); // bool(true)\nvar_dump(validate('@')); // bool(false)\n?>"
+  },
+  "testCases": {
+    "passing": [
+      "@username",
+      "validuser",
+      "valid-input-1",
+      "valid-input-2",
+      "valid-input-3"
+    ],
+    "failing": [
+      "@",
+      "toolongusername",
+      "invalid-input-1",
+      "invalid-input-2",
+      "invalid-input-3"
+    ]
+  },
+  "performance": {
+    "speed": "medium",
+    "memoryUsage": "low",
+    "complexity": "O(n)"
+  },
+  "analytics": {
+    "views": 49102,
+    "likes": 112,
+    "bookmarks": 98,
+    "shares": 52
+  },
+  "relatedPatterns": [],
+  "keywords": [
+    "instagram username check php",
+    "social regex",
+    "instagram username check php pattern",
+    "validate instagram",
+    "regex pattern",
+    "php regex",
+    "validation pattern",
+    "regular expression",
+    "social validation",
+    "social pattern",
+    "pattern pattern"
+  ],
+  "semanticKeywords": [
+    "instagram username check php",
+    "how to instagram username check php",
+    "instagram username check php javascript",
+    "regex for instagram"
+  ],
+  "isVerified": false,
+  "validationErrors": [
+    "Passing test failed: \"valid-input-1\" should match but doesn't",
+    "Passing test failed: \"valid-input-2\" should match but doesn't",
+    "Passing test failed: \"valid-input-3\" should match but doesn't",
+    "Failing test failed: \"toolongusername\" should not match but does"
+  ],
+  "industry": "gaming",
+  "satelliteType": "industry-variant",
+  "basePattern": "instagram-username-check-php",
+  "generatedAt": "2025-12-21T18:55:15.436Z",
+  "qualityLevel": "standard",
+  "seo": {
+    "metaTitle": "Instagram Username Check Php Gaming - Regex Pattern",
+    "metaDescription": "Professional gaming regex pattern for social. Production-ready implementation with best practices.",
+    "focusKeyword": "social regex gaming",
+    "canonicalPattern": "instagram-username-check-php"
+  },
+  "implementation": "Industry-specific guidance for gaming sector. Requires expert review for production compliance."
+}

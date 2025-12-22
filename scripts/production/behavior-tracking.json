@@ -1,0 +1,52 @@
+{
+  "heatmaps": {
+    "enabled": true,
+    "provider": "hotjar",
+    "sampleRate": 0.05,
+    "triggers": [
+      "pattern_view",
+      "search_page",
+      "guide_read"
+    ]
+  },
+  "sessionRecording": {
+    "enabled": false,
+    "sampleRate": 0.01,
+    "excludePatterns": [
+      "/admin",
+      "/api"
+    ]
+  },
+  "userJourney": {
+    "trackConversion": true,
+    "funnels": [
+      {
+        "name": "Pattern Discovery",
+        "steps": [
+          "homepage_visit",
+          "search_action",
+          "pattern_view",
+          "test_interaction"
+        ]
+      },
+      {
+        "name": "Affiliate Conversion",
+        "steps": [
+          "pattern_view",
+          "affiliate_impression",
+          "affiliate_click",
+          "conversion"
+        ]
+      },
+      {
+        "name": "Guide Engagement",
+        "steps": [
+          "guides_page",
+          "guide_view",
+          "guide_completion",
+          "related_pattern_view"
+        ]
+      }
+    ]
+  }
+}

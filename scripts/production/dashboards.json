@@ -1,0 +1,120 @@
+{
+  "executive": {
+    "title": "RegexLibrary Executive Dashboard",
+    "widgets": [
+      {
+        "type": "metric",
+        "title": "Monthly Revenue",
+        "query": "sum(affiliate_revenue)",
+        "target": 5000
+      },
+      {
+        "type": "metric",
+        "title": "Monthly Users",
+        "query": "count(unique_users)",
+        "target": 50000
+      },
+      {
+        "type": "metric",
+        "title": "Conversion Rate",
+        "query": "conversions/clicks*100",
+        "target": 3.5
+      },
+      {
+        "type": "line",
+        "title": "Revenue Trend",
+        "period": "30d"
+      },
+      {
+        "type": "bar",
+        "title": "Top Patterns",
+        "limit": 10
+      },
+      {
+        "type": "pie",
+        "title": "Affiliate Performance"
+      }
+    ],
+    "refreshInterval": 300
+  },
+  "technical": {
+    "title": "RegexLibrary Technical Dashboard",
+    "widgets": [
+      {
+        "type": "metric",
+        "title": "Response Time (P95)",
+        "query": "p95(response_time)",
+        "target": 2000
+      },
+      {
+        "type": "metric",
+        "title": "Error Rate",
+        "query": "errors/requests*100",
+        "target": 0.1
+      },
+      {
+        "type": "metric",
+        "title": "Availability",
+        "query": "uptime_percentage",
+        "target": 99.9
+      },
+      {
+        "type": "line",
+        "title": "Core Web Vitals",
+        "metrics": [
+          "FCP",
+          "LCP",
+          "FID",
+          "CLS"
+        ]
+      },
+      {
+        "type": "bar",
+        "title": "Error Distribution"
+      },
+      {
+        "type": "logs",
+        "title": "Recent Errors",
+        "filter": "level:error"
+      }
+    ],
+    "refreshInterval": 60
+  },
+  "marketing": {
+    "title": "RegexLibrary Marketing Dashboard",
+    "widgets": [
+      {
+        "type": "metric",
+        "title": "Pattern Views",
+        "query": "sum(pattern_views)",
+        "target": 100000
+      },
+      {
+        "type": "metric",
+        "title": "Search CTR",
+        "query": "clicks/impressions*100",
+        "target": 8
+      },
+      {
+        "type": "metric",
+        "title": "Guide Engagement",
+        "query": "avg(reading_time)",
+        "target": 180
+      },
+      {
+        "type": "pie",
+        "title": "Traffic Sources"
+      },
+      {
+        "type": "bar",
+        "title": "Popular Searches",
+        "limit": 20
+      },
+      {
+        "type": "funnel",
+        "title": "User Journey"
+      }
+    ],
+    "refreshInterval": 300
+  }
+}

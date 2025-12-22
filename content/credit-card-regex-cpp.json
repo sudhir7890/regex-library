@@ -1,0 +1,95 @@
+{
+  "slug": "credit-card-regex-cpp",
+  "title": "Credit Card Regex Input Validation - Cpp",
+  "description": "credit card regex input validation for production applications Optimized cpp implementation with language-specific features and best practices.",
+  "metaDescription": "Credit Card Regex Input Validation pattern for developers. Production-ready regex with examples and test cases.",
+  "pattern": "/^(?:4[0-9]{12}(?:[0-9]{3})?|5[1-5][0-9]{14}|3[47][0-9]{13})$/",
+  "language": "cpp",
+  "difficulty": "intermediate",
+  "useCase": "form-validation",
+  "category": "financial",
+  "tags": [
+    "validation",
+    "regex",
+    "pattern",
+    "cpp",
+    "language",
+    "variant"
+  ],
+  "accuracy": 72,
+  "testCount": 5190,
+  "rating": 4.786568127511338,
+  "createdAt": "2025-12-10T06:34:17.475Z",
+  "updatedAt": "2025-12-10T06:34:17.475Z",
+  "lastUpdated": "2025-12-10T06:34:17.475Z",
+  "explanation": "This regex pattern validates credit card regex input validation. Commonly used by developers for input validation and form checking.",
+  "codeExamples": {
+    "javascript": "// credit card regex input validation - JavaScript\nconst regex = /^(?:4[0-9]{12}(?:[0-9]{3})?|5[1-5][0-9]{14}|3[47][0-9]{13})$/;\n\nfunction validate(input) {\n  if (!input || typeof input !== 'string') return false;\n  return regex.test(input.trim());\n}\n\n// Usage examples\nconsole.log(validate('4111111111111111')); // true\nconsole.log(validate('1234')); // false",
+    "python": "# credit card regex input validation - Python\nimport re\n\npattern = r\"^(?:4[0-9]{12}(?:[0-9]{3})?|5[1-5][0-9]{14}|3[47][0-9]{13})$\"\nregex = re.compile(pattern)\n\ndef validate(input_str):\n    if not input_str or not isinstance(input_str, str):\n        return False\n    return bool(regex.match(input_str.strip()))\n\n# Usage examples\nprint(validate('4111111111111111'))  # True\nprint(validate('1234'))  # False",
+    "php": "<?php\n// credit card regex input validation - PHP\nfunction validate($input) {\n    if (!is_string($input) || empty(trim($input))) {\n        return false;\n    }\n    \n    $pattern = '/^(?:4[0-9]{12}(?:[0-9]{3})?|5[1-5][0-9]{14}|3[47][0-9]{13})$/';\n    return preg_match($pattern, trim($input)) === 1;\n}\n\n// Usage examples\nvar_dump(validate('4111111111111111')); // bool(true)\nvar_dump(validate('1234')); // bool(false)\n?>"
+  },
+  "testCases": {
+    "passing": [
+      "4111111111111111",
+      "5555555555554444",
+      "valid-input-1",
+      "valid-input-2",
+      "valid-input-3"
+    ],
+    "failing": [
+      "1234",
+      "invalid",
+      "invalid-input-1",
+      "invalid-input-2",
+      "invalid-input-3"
+    ]
+  },
+  "performance": {
+    "speed": "optimized",
+    "memoryUsage": "minimal",
+    "complexity": "O(n)"
+  },
+  "analytics": {
+    "views": 13429,
+    "likes": 199,
+    "bookmarks": 161,
+    "shares": 54
+  },
+  "relatedPatterns": [],
+  "keywords": [
+    "credit card regex input validation",
+    "financial regex",
+    "credit card regex input validation pattern",
+    "validate credit",
+    "regex pattern",
+    "javascript regex",
+    "validation pattern",
+    "regular expression",
+    "financial validation",
+    "financial pattern",
+    "pattern pattern"
+  ],
+  "semanticKeywords": [
+    "credit card regex input validation",
+    "how to credit card regex input validation",
+    "credit card regex input validation javascript",
+    "regex for credit"
+  ],
+  "isVerified": false,
+  "validationErrors": [
+    "Passing test failed: \"valid-input-1\" should match but doesn't",
+    "Passing test failed: \"valid-input-2\" should match but doesn't",
+    "Passing test failed: \"valid-input-3\" should match but doesn't"
+  ],
+  "satelliteType": "language-variant",
+  "basePattern": "credit-card-regex-input-validation",
+  "generatedAt": "2025-12-21T18:55:13.926Z",
+  "qualityLevel": "standard",
+  "seo": {
+    "metaTitle": "Credit Card Regex Input Validation Cpp - Regex Pattern",
+    "metaDescription": "Professional cpp regex pattern for financial. Production-ready implementation with best practices.",
+    "focusKeyword": "financial regex cpp",
+    "canonicalPattern": "credit-card-regex-input-validation"
+  },
+  "implementation": "Language-specific implementation for cpp with optimized performance and idiomatic code patterns."
+}

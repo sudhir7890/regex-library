@@ -1,0 +1,59 @@
+{
+  "provider": "cloudflare",
+  "zones": {
+    "static": "static.regexlibrary.com",
+    "api": "api.regexlibrary.com",
+    "cdn": "cdn.regexlibrary.com"
+  },
+  "caching": {
+    "staticAssets": {
+      "maxAge": 31536000,
+      "staleWhileRevalidate": 86400,
+      "patterns": [
+        "*.js",
+        "*.css",
+        "*.png",
+        "*.jpg",
+        "*.svg",
+        "*.woff2"
+      ]
+    },
+    "htmlPages": {
+      "maxAge": 3600,
+      "staleWhileRevalidate": 300,
+      "patterns": [
+        "*.html"
+      ]
+    },
+    "apiResponses": {
+      "maxAge": 300,
+      "staleWhileRevalidate": 60,
+      "patterns": [
+        "/api/*"
+      ]
+    }
+  },
+  "compression": {
+    "gzip": true,
+    "brotli": true,
+    "level": 9
+  },
+  "security": {
+    "ssl": "strict",
+    "hsts": true,
+    "contentTypeOptions": "nosniff",
+    "frameOptions": "deny"
+  },
+  "optimization": {
+    "minify": {
+      "html": true,
+      "css": true,
+      "js": true
+    },
+    "imageOptimization": {
+      "webp": true,
+      "quality": 85,
+      "progressive": true
+    }
+  }
+}

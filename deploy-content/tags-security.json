@@ -1,0 +1,7 @@
+{
+  "title": "#security",
+  "patterns": [
+    "email-validation-strict"
+  ],
+  "description": "All regex patterns tagged with security"
+}

@@ -1,0 +1,11 @@
+{
+  "title": "Rfc5322 Patterns",
+  "description": "Comprehensive collection of rfc5322 regex patterns",
+  "patterns": [
+    "email-validation-strict"
+  ],
+  "seo": {
+    "title": "rfc5322 Regex Patterns - Complete Collection",
+    "description": "Professional rfc5322 regex patterns with examples, test cases, and implementation guides."
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "fonts": [
+    "<link rel=\"preload\" href=\"/fonts/inter-var.woff2\" as=\"font\" type=\"font/woff2\" crossorigin>",
+    "<link rel=\"preload\" href=\"/fonts/jetbrains-mono.woff2\" as=\"font\" type=\"font/woff2\" crossorigin>"
+  ],
+  "criticalCSS": [
+    "<link rel=\"preload\" href=\"/_next/static/css/critical.css\" as=\"style\">",
+    "<link rel=\"preload\" href=\"/_next/static/css/app.css\" as=\"style\">"
+  ],
+  "criticalJS": [
+    "<link rel=\"modulepreload\" href=\"/_next/static/chunks/main.js\">",
+    "<link rel=\"modulepreload\" href=\"/_next/static/chunks/vendor.js\">"
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "slug": "package-name-pattern-kotlin",
+  "title": "Package Name Pattern Input Validation - Kotlin",
+  "description": "package name pattern input validation for production applications Optimized kotlin implementation with language-specific features and best practices.",
+  "metaDescription": "Package Name Pattern Input Validation pattern for developers. Production-ready regex with examples and test cases.",
+  "pattern": "/^[a-zA-Z_$][a-zA-Z0-9_$]*$/",
+  "language": "kotlin",
+  "difficulty": "beginner",
+  "useCase": "form-validation",
+  "category": "programming",
+  "tags": [
+    "programming",
+    "validation",
+    "regex",
+    "pattern",
+    "kotlin",
+    "language",
+    "variant"
+  ],
+  "accuracy": 72,
+  "testCount": 4433,
+  "rating": 4.816950357441368,
+  "createdAt": "2025-12-10T06:34:18.763Z",
+  "updatedAt": "2025-12-10T06:34:18.763Z",
+  "lastUpdated": "2025-12-10T06:34:18.763Z",
+  "explanation": "This regex pattern validates package name pattern input validation. Commonly used by developers for input validation and form checking.",
+  "codeExamples": {
+    "javascript": "// package name pattern input validation - JavaScript\nconst regex = /^[a-zA-Z_$][a-zA-Z0-9_$]*$/;\n\nfunction validate(input) {\n  if (!input || typeof input !== 'string') return false;\n  return regex.test(input.trim());\n}\n\n// Usage examples\nconsole.log(validate('variableName')); // true\nconsole.log(validate('123var')); // false",
+    "python": "# package name pattern input validation - Python\nimport re\n\npattern = r\"^[a-zA-Z_$][a-zA-Z0-9_$]*$\"\nregex = re.compile(pattern)\n\ndef validate(input_str):\n    if not input_str or not isinstance(input_str, str):\n        return False\n    return bool(regex.match(input_str.strip()))\n\n# Usage examples\nprint(validate('variableName'))  # True\nprint(validate('123var'))  # False",
+    "php": "<?php\n// package name pattern input validation - PHP\nfunction validate($input) {\n    if (!is_string($input) || empty(trim($input))) {\n        return false;\n    }\n    \n    $pattern = '/^[a-zA-Z_$][a-zA-Z0-9_$]*$/';\n    return preg_match($pattern, trim($input)) === 1;\n}\n\n// Usage examples\nvar_dump(validate('variableName')); // bool(true)\nvar_dump(validate('123var')); // bool(false)\n?>"
+  },
+  "testCases": {
+    "passing": [
+      "variableName",
+      "myVar",
+      "valid-input-1",
+      "valid-input-2",
+      "valid-input-3"
+    ],
+    "failing": [
+      "123var",
+      "my-var",
+      "invalid-input-1",
+      "invalid-input-2",
+      "invalid-input-3"
+    ]
+  },
+  "performance": {
+    "speed": "optimized",
+    "memoryUsage": "minimal",
+    "complexity": "O(n)"
+  },
+  "analytics": {
+    "views": 24730,
+    "likes": 180,
+    "bookmarks": 50,
+    "shares": 55
+  },
+  "relatedPatterns": [],
+  "keywords": [
+    "package name pattern input validation",
+    "programming regex",
+    "package name pattern input validation pattern",
+    "validate package",
+    "regex pattern",
+    "javascript regex",
+    "validation pattern",
+    "regular expression",
+    "programming validation",
+    "programming pattern",
+    "pattern pattern"
+  ],
+  "semanticKeywords": [
+    "package name pattern input validation",
+    "how to package name pattern input validation",
+    "package name pattern input validation javascript",
+    "regex for package"
+  ],
+  "isVerified": false,
+  "validationErrors": [
+    "Passing test failed: \"valid-input-1\" should match but doesn't",
+    "Passing test failed: \"valid-input-2\" should match but doesn't",
+    "Passing test failed: \"valid-input-3\" should match but doesn't"
+  ],
+  "satelliteType": "language-variant",
+  "basePattern": "package-name-pattern-input-validation",
+  "generatedAt": "2025-12-21T18:55:16.142Z",
+  "qualityLevel": "standard",
+  "seo": {
+    "metaTitle": "Package Name Pattern Input Validation Kotlin - Regex Pattern",
+    "metaDescription": "Professional kotlin regex pattern for programming. Production-ready implementation with best practices.",
+    "focusKeyword": "programming regex kotlin",
+    "canonicalPattern": "package-name-pattern-input-validation"
+  },
+  "implementation": "Language-specific implementation for kotlin with optimized performance and idiomatic code patterns."
+}

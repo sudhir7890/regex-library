@@ -1,0 +1,63 @@
+{
+  "slug": "zip-code-pattern-php",
+  "title": "Zip Code Pattern Php",
+  "description": "zip code pattern php for production applications",
+  "metaDescription": "Zip Code Pattern Php pattern for developers. Production-ready regex with examples and test cases.",
+  "pattern": "/^\\d{5}(-\\d{4})?$/",
+  "language": "php",
+  "difficulty": "beginner",
+  "useCase": "form-validation",
+  "category": "geographic",
+  "tags": [
+    "geographic",
+    "validation",
+    "regex",
+    "pattern"
+  ],
+  "accuracy": 99,
+  "testCount": 4008,
+  "rating": 4.693285399132955,
+  "createdAt": "2025-12-10T06:34:18.497Z",
+  "updatedAt": "2025-12-10T06:34:18.497Z",
+  "lastUpdated": "2025-12-10T06:34:18.497Z",
+  "explanation": "This regex pattern validates zip code pattern php. Commonly used by developers for input validation and form checking.",
+  "codeExamples": {
+    "javascript": "// zip code pattern php - JavaScript\nconst regex = /^\\d{5}(-\\d{4})?$/;\n\nfunction validate(input) {\n  if (!input || typeof input !== 'string') return false;\n  return regex.test(input.trim());\n}\n\n// Usage examples\nconsole.log(validate('12345')); // true\nconsole.log(validate('1234')); // false",
+    "python": "# zip code pattern php - Python\nimport re\n\npattern = r\"^\\d{5}(-\\d{4})?$\"\nregex = re.compile(pattern)\n\ndef validate(input_str):\n    if not input_str or not isinstance(input_str, str):\n        return False\n    return bool(regex.match(input_str.strip()))\n\n# Usage examples\nprint(validate('12345'))  # True\nprint(validate('1234'))  # False",
+    "php": "<?php\n// zip code pattern php - PHP\nfunction validate($input) {\n    if (!is_string($input) || empty(trim($input))) {\n        return false;\n    }\n    \n    $pattern = '/^\\d{5}(-\\d{4})?$/';\n    return preg_match($pattern, trim($input)) === 1;\n}\n\n// Usage examples\nvar_dump(validate('12345')); // bool(true)\nvar_dump(validate('1234')); // bool(false)\n?>"
+  },
+  "testCases": {
+    "passing": [
+      "12345",
+      "12345-6789"
+    ],
+    "failing": [
+      "1234",
+      "invalid"
+    ]
+  },
+  "performance": {
+    "speed": "medium",
+    "memoryUsage": "efficient",
+    "complexity": "O(n)"
+  },
+  "analytics": {
+    "views": 12228,
+    "likes": 118,
+    "bookmarks": 152,
+    "shares": 93
+  },
+  "relatedPatterns": [],
+  "keywords": [
+    "zip code pattern php",
+    "geographic regex",
+    "zip code pattern php pattern",
+    "validate zip"
+  ],
+  "semanticKeywords": [
+    "zip code pattern php",
+    "how to zip code pattern php",
+    "zip code pattern php javascript",
+    "regex for zip"
+  ]
+}

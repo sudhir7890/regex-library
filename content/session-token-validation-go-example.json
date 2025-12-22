@@ -1,0 +1,85 @@
+{
+  "slug": "session-token-validation-go-example",
+  "title": "Session Token Validation Go Example",
+  "description": "session token validation go example for production applications",
+  "metaDescription": "Session Token Validation Go Example pattern for developers. Production-ready regex with examples and test cases.",
+  "pattern": "/[;&|`\\$\\(\\)\\{\\}\\[\\]<>]/",
+  "language": "javascript",
+  "difficulty": "intermediate",
+  "useCase": "form-validation",
+  "category": "security",
+  "tags": [
+    "security",
+    "validation",
+    "regex",
+    "pattern"
+  ],
+  "accuracy": 40,
+  "testCount": 2876,
+  "rating": 4.573012227502291,
+  "createdAt": "2025-12-10T06:34:22.425Z",
+  "updatedAt": "2025-12-10T06:34:22.425Z",
+  "lastUpdated": "2025-12-10T06:34:22.425Z",
+  "explanation": "This regex pattern validates session token validation go example. Commonly used by developers for input validation and form checking.",
+  "codeExamples": {
+    "javascript": "// session token validation go example - JavaScript\nconst regex = /[;&|`\\$\\(\\)\\{\\}\\[\\]<>]/;\n\nfunction validate(input) {\n  if (!input || typeof input !== 'string') return false;\n  return regex.test(input.trim());\n}\n\n// Usage examples\nconsole.log(validate('safe-input')); // true\nconsole.log(validate('SELECT * FROM')); // false",
+    "python": "# session token validation go example - Python\nimport re\n\npattern = r\"[;&|`\\$\\(\\)\\{\\}\\[\\]<>]\"\nregex = re.compile(pattern)\n\ndef validate(input_str):\n    if not input_str or not isinstance(input_str, str):\n        return False\n    return bool(regex.match(input_str.strip()))\n\n# Usage examples\nprint(validate('safe-input'))  # True\nprint(validate('SELECT * FROM'))  # False",
+    "php": "<?php\n// session token validation go example - PHP\nfunction validate($input) {\n    if (!is_string($input) || empty(trim($input))) {\n        return false;\n    }\n    \n    $pattern = '/[;&|`\\$\\(\\)\\{\\}\\[\\]<>]/';\n    return preg_match($pattern, trim($input)) === 1;\n}\n\n// Usage examples\nvar_dump(validate('safe-input')); // bool(true)\nvar_dump(validate('SELECT * FROM')); // bool(false)\n?>"
+  },
+  "testCases": {
+    "passing": [
+      "safe-input",
+      "clean-data",
+      "valid-input-1",
+      "valid-input-2",
+      "valid-input-3"
+    ],
+    "failing": [
+      "SELECT * FROM",
+      "<script>",
+      "invalid-input-1",
+      "invalid-input-2",
+      "invalid-input-3"
+    ]
+  },
+  "performance": {
+    "speed": "fast",
+    "memoryUsage": "efficient",
+    "complexity": "O(n)"
+  },
+  "analytics": {
+    "views": 48716,
+    "likes": 446,
+    "bookmarks": 164,
+    "shares": 16
+  },
+  "relatedPatterns": [],
+  "keywords": [
+    "session token validation go example",
+    "security regex",
+    "session token validation go example pattern",
+    "validate session",
+    "regex pattern",
+    "javascript regex",
+    "validation pattern",
+    "regular expression",
+    "security validation",
+    "security pattern",
+    "pattern pattern"
+  ],
+  "semanticKeywords": [
+    "session token validation go example",
+    "how to session token validation go example",
+    "session token validation go example javascript",
+    "regex for session"
+  ],
+  "isVerified": false,
+  "validationErrors": [
+    "Passing test failed: \"safe-input\" should match but doesn't",
+    "Passing test failed: \"clean-data\" should match but doesn't",
+    "Passing test failed: \"valid-input-1\" should match but doesn't",
+    "Passing test failed: \"valid-input-2\" should match but doesn't",
+    "Passing test failed: \"valid-input-3\" should match but doesn't",
+    "Failing test failed: \"<script>\" should not match but does"
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "slug": "cell-phone-check-perl",
+  "title": "Cell Phone Check Javascript - Perl",
+  "description": "cell phone check javascript for production applications Optimized perl implementation with language-specific features and best practices.",
+  "metaDescription": "Cell Phone Check Javascript pattern for developers. Production-ready regex with examples and test cases.",
+  "pattern": "/^\\+?1?[-\\.\\s]?\\(?[0-9]{3}\\)?[-\\.\\s]?[0-9]{3}[-\\.\\s]?[0-9]{4}$/",
+  "language": "perl",
+  "difficulty": "advanced",
+  "useCase": "form-validation",
+  "category": "phone",
+  "tags": [
+    "phone",
+    "validation",
+    "regex",
+    "pattern",
+    "perl",
+    "language",
+    "variant"
+  ],
+  "accuracy": 100,
+  "testCount": 3913,
+  "rating": 4.51285757849128,
+  "createdAt": "2025-12-10T06:34:17.140Z",
+  "updatedAt": "2025-12-10T06:34:17.140Z",
+  "lastUpdated": "2025-12-10T06:34:17.140Z",
+  "explanation": "This regex pattern validates cell phone check javascript. Commonly used by developers for input validation and form checking.",
+  "codeExamples": {
+    "javascript": "// cell phone check javascript - JavaScript\nconst regex = /^\\+?1?[-\\.\\s]?\\(?[0-9]{3}\\)?[-\\.\\s]?[0-9]{3}[-\\.\\s]?[0-9]{4}$/;\n\nfunction validate(input) {\n  if (!input || typeof input !== 'string') return false;\n  return regex.test(input.trim());\n}\n\n// Usage examples\nconsole.log(validate('555-123-4567')); // true\nconsole.log(validate('123')); // false",
+    "python": "# cell phone check javascript - Python\nimport re\n\npattern = r\"^\\+?1?[-\\.\\s]?\\(?[0-9]{3}\\)?[-\\.\\s]?[0-9]{3}[-\\.\\s]?[0-9]{4}$\"\nregex = re.compile(pattern)\n\ndef validate(input_str):\n    if not input_str or not isinstance(input_str, str):\n        return False\n    return bool(regex.match(input_str.strip()))\n\n# Usage examples\nprint(validate('555-123-4567'))  # True\nprint(validate('123'))  # False",
+    "php": "<?php\n// cell phone check javascript - PHP\nfunction validate($input) {\n    if (!is_string($input) || empty(trim($input))) {\n        return false;\n    }\n    \n    $pattern = '/^\\+?1?[-\\.\\s]?\\(?[0-9]{3}\\)?[-\\.\\s]?[0-9]{3}[-\\.\\s]?[0-9]{4}$/';\n    return preg_match($pattern, trim($input)) === 1;\n}\n\n// Usage examples\nvar_dump(validate('555-123-4567')); // bool(true)\nvar_dump(validate('123')); // bool(false)\n?>"
+  },
+  "testCases": {
+    "passing": [
+      "555-123-4567",
+      "(555) 123-4567",
+      "+1-555-123-4567",
+      "555.123.4567"
+    ],
+    "failing": [
+      "123",
+      "not-phone",
+      "555",
+      "123-45-6789",
+      "not-a-phone",
+      "+1-555-123-456"
+    ]
+  },
+  "performance": {
+    "speed": "medium",
+    "memoryUsage": "minimal",
+    "complexity": "O(n)"
+  },
+  "analytics": {
+    "views": 46778,
+    "likes": 118,
+    "bookmarks": 62,
+    "shares": 53
+  },
+  "relatedPatterns": [],
+  "keywords": [
+    "cell phone check javascript",
+    "phone regex",
+    "cell phone check javascript pattern",
+    "validate cell",
+    "regex pattern",
+    "javascript regex",
+    "validation pattern",
+    "regular expression",
+    "phone validation",
+    "phone pattern",
+    "pattern pattern"
+  ],
+  "semanticKeywords": [
+    "cell phone check javascript",
+    "how to cell phone check javascript",
+    "cell phone check javascript javascript",
+    "regex for cell"
+  ],
+  "isVerified": true,
+  "validationErrors": [],
+  "satelliteType": "language-variant",
+  "basePattern": "cell-phone-check-javascript",
+  "generatedAt": "2025-12-21T18:55:13.627Z",
+  "qualityLevel": "standard",
+  "seo": {
+    "metaTitle": "Cell Phone Check Javascript Perl - Regex Pattern",
+    "metaDescription": "Professional perl regex pattern for phone. Production-ready implementation with best practices.",
+    "focusKeyword": "phone regex perl",
+    "canonicalPattern": "cell-phone-check-javascript"
+  },
+  "implementation": "Language-specific implementation for perl with optimized performance and idiomatic code patterns."
+}

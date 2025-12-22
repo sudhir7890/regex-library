@@ -1,0 +1,14 @@
+{
+  "enabled": true,
+  "framework": "nextjs",
+  "features": {
+    "webVitals": true,
+    "speed": true,
+    "audiences": true,
+    "retention": true
+  },
+  "sampling": {
+    "rate": 1,
+    "includeBots": false
+  }
+}

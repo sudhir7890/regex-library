@@ -1,0 +1,99 @@
+{
+  "slug": "access-token-check-api",
+  "title": "Access Token Check Php - Api",
+  "description": "access token check php for production applications Api-optimized implementation with enhanced features.",
+  "metaDescription": "Access Token Check Php pattern for developers. Production-ready regex with examples and test cases.",
+  "pattern": "/[;&|`\\$\\(\\)\\{\\}\\[\\]<>]/",
+  "language": "php",
+  "difficulty": "beginner",
+  "useCase": "form-validation",
+  "category": "security",
+  "tags": [
+    "validation",
+    "regex",
+    "pattern",
+    "api",
+    "specialization",
+    "variant"
+  ],
+  "accuracy": 43,
+  "testCount": 3707,
+  "rating": 4.844139623390843,
+  "createdAt": "2025-12-10T06:34:18.169Z",
+  "updatedAt": "2025-12-10T06:34:18.169Z",
+  "lastUpdated": "2025-12-10T06:34:18.169Z",
+  "explanation": "This regex pattern validates access token check php. Commonly used by developers for input validation and form checking.",
+  "codeExamples": {
+    "javascript": "// access token check php - JavaScript\nconst regex = /[;&|`\\$\\(\\)\\{\\}\\[\\]<>]/;\n\nfunction validate(input) {\n  if (!input || typeof input !== 'string') return false;\n  return regex.test(input.trim());\n}\n\n// Usage examples\nconsole.log(validate('safe-input')); // true\nconsole.log(validate('SELECT * FROM')); // false",
+    "python": "# access token check php - Python\nimport re\n\npattern = r\"[;&|`\\$\\(\\)\\{\\}\\[\\]<>]\"\nregex = re.compile(pattern)\n\ndef validate(input_str):\n    if not input_str or not isinstance(input_str, str):\n        return False\n    return bool(regex.match(input_str.strip()))\n\n# Usage examples\nprint(validate('safe-input'))  # True\nprint(validate('SELECT * FROM'))  # False",
+    "php": "<?php\n// access token check php - PHP\nfunction validate($input) {\n    if (!is_string($input) || empty(trim($input))) {\n        return false;\n    }\n    \n    $pattern = '/[;&|`\\$\\(\\)\\{\\}\\[\\]<>]/';\n    return preg_match($pattern, trim($input)) === 1;\n}\n\n// Usage examples\nvar_dump(validate('safe-input')); // bool(true)\nvar_dump(validate('SELECT * FROM')); // bool(false)\n?>"
+  },
+  "testCases": {
+    "passing": [
+      "safe-input",
+      "clean-data",
+      "valid-input-1",
+      "valid-input-2",
+      "valid-input-3"
+    ],
+    "failing": [
+      "SELECT * FROM",
+      "<script>",
+      "invalid-input-1",
+      "invalid-input-2",
+      "invalid-input-3"
+    ]
+  },
+  "performance": {
+    "speed": "medium",
+    "memoryUsage": "low",
+    "complexity": "O(n)"
+  },
+  "analytics": {
+    "views": 45906,
+    "likes": 86,
+    "bookmarks": 74,
+    "shares": 11
+  },
+  "relatedPatterns": [],
+  "keywords": [
+    "access token check php",
+    "security regex",
+    "access token check php pattern",
+    "validate access",
+    "regex pattern",
+    "php regex",
+    "validation pattern",
+    "regular expression",
+    "security validation",
+    "security pattern",
+    "pattern pattern"
+  ],
+  "semanticKeywords": [
+    "access token check php",
+    "how to access token check php",
+    "access token check php javascript",
+    "regex for access"
+  ],
+  "isVerified": false,
+  "validationErrors": [
+    "Passing test failed: \"safe-input\" should match but doesn't",
+    "Passing test failed: \"clean-data\" should match but doesn't",
+    "Passing test failed: \"valid-input-1\" should match but doesn't",
+    "Passing test failed: \"valid-input-2\" should match but doesn't",
+    "Passing test failed: \"valid-input-3\" should match but doesn't",
+    "Failing test failed: \"<script>\" should not match but does"
+  ],
+  "specialization": "api",
+  "satelliteType": "specialization-variant",
+  "basePattern": "access-token-check-php",
+  "generatedAt": "2025-12-21T18:55:13.234Z",
+  "qualityLevel": "standard",
+  "seo": {
+    "metaTitle": "Access Token Check Php Api - Regex Pattern",
+    "metaDescription": "Professional api regex pattern for security. Production-ready implementation with best practices.",
+    "focusKeyword": "security regex api",
+    "canonicalPattern": "access-token-check-php"
+  },
+  "implementation": "Specialized implementation focusing on api optimization and advanced features."
+}

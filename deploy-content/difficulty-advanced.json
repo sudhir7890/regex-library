@@ -1,0 +1,6 @@
+{
+  "title": "Advanced Regex Patterns",
+  "patterns": [
+    "email-validation-strict"
+  ]
+}

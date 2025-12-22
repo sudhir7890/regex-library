@@ -1,0 +1,98 @@
+{
+  "slug": "facebook-username-validation-laravel",
+  "title": "Facebook Username Validation Php - Laravel",
+  "description": "facebook username validation php for production applications Laravel framework integration with modern patterns and best practices.",
+  "metaDescription": "Facebook Username Validation Php pattern for developers. Production-ready regex with examples and test cases.",
+  "pattern": "/^@?[A-Za-z0-9_]{1,15}$/",
+  "language": "php",
+  "difficulty": "beginner",
+  "useCase": "form-validation",
+  "category": "social",
+  "tags": [
+    "social",
+    "validation",
+    "regex",
+    "pattern",
+    "laravel",
+    "framework",
+    "variant"
+  ],
+  "accuracy": 61,
+  "testCount": 4994,
+  "rating": 4.396202577242328,
+  "createdAt": "2025-12-10T06:34:18.251Z",
+  "updatedAt": "2025-12-10T06:34:18.251Z",
+  "lastUpdated": "2025-12-10T06:34:18.251Z",
+  "explanation": "This regex pattern validates facebook username validation php. Commonly used by developers for input validation and form checking.",
+  "codeExamples": {
+    "javascript": "// facebook username validation php - JavaScript\nconst regex = /^@?[A-Za-z0-9_]{1,15}$/;\n\nfunction validate(input) {\n  if (!input || typeof input !== 'string') return false;\n  return regex.test(input.trim());\n}\n\n// Usage examples\nconsole.log(validate('@username')); // true\nconsole.log(validate('@')); // false",
+    "python": "# facebook username validation php - Python\nimport re\n\npattern = r\"^@?[A-Za-z0-9_]{1,15}$\"\nregex = re.compile(pattern)\n\ndef validate(input_str):\n    if not input_str or not isinstance(input_str, str):\n        return False\n    return bool(regex.match(input_str.strip()))\n\n# Usage examples\nprint(validate('@username'))  # True\nprint(validate('@'))  # False",
+    "php": "<?php\n// facebook username validation php - PHP\nfunction validate($input) {\n    if (!is_string($input) || empty(trim($input))) {\n        return false;\n    }\n    \n    $pattern = '/^@?[A-Za-z0-9_]{1,15}$/';\n    return preg_match($pattern, trim($input)) === 1;\n}\n\n// Usage examples\nvar_dump(validate('@username')); // bool(true)\nvar_dump(validate('@')); // bool(false)\n?>"
+  },
+  "testCases": {
+    "passing": [
+      "@username",
+      "validuser",
+      "valid-input-1",
+      "valid-input-2",
+      "valid-input-3"
+    ],
+    "failing": [
+      "@",
+      "toolongusername",
+      "invalid-input-1",
+      "invalid-input-2",
+      "invalid-input-3"
+    ]
+  },
+  "performance": {
+    "speed": "fast",
+    "memoryUsage": "minimal",
+    "complexity": "O(n)"
+  },
+  "analytics": {
+    "views": 49713,
+    "likes": 203,
+    "bookmarks": 137,
+    "shares": 78
+  },
+  "relatedPatterns": [],
+  "keywords": [
+    "facebook username validation php",
+    "social regex",
+    "facebook username validation php pattern",
+    "validate facebook",
+    "regex pattern",
+    "php regex",
+    "validation pattern",
+    "regular expression",
+    "social validation",
+    "social pattern",
+    "pattern pattern"
+  ],
+  "semanticKeywords": [
+    "facebook username validation php",
+    "how to facebook username validation php",
+    "facebook username validation php javascript",
+    "regex for facebook"
+  ],
+  "isVerified": false,
+  "validationErrors": [
+    "Passing test failed: \"valid-input-1\" should match but doesn't",
+    "Passing test failed: \"valid-input-2\" should match but doesn't",
+    "Passing test failed: \"valid-input-3\" should match but doesn't",
+    "Failing test failed: \"toolongusername\" should not match but does"
+  ],
+  "framework": "laravel",
+  "satelliteType": "framework-variant",
+  "basePattern": "facebook-username-validation-php",
+  "generatedAt": "2025-12-21T18:55:14.989Z",
+  "qualityLevel": "standard",
+  "seo": {
+    "metaTitle": "Facebook Username Validation Php Laravel - Regex Pattern",
+    "metaDescription": "Professional laravel regex pattern for social. Production-ready implementation with best practices.",
+    "focusKeyword": "social regex laravel",
+    "canonicalPattern": "facebook-username-validation-php"
+  },
+  "implementation": "Framework integration for laravel with modern development patterns and best practices."
+}

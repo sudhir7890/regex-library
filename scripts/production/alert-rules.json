@@ -1,0 +1,36 @@
+[
+  {
+    "name": "High Error Rate",
+    "condition": "error_rate > 1%",
+    "severity": "warning",
+    "notification": [
+      "email",
+      "slack"
+    ]
+  },
+  {
+    "name": "Revenue Drop",
+    "condition": "daily_revenue < 80% of 7_day_average",
+    "severity": "critical",
+    "notification": [
+      "email",
+      "slack"
+    ]
+  },
+  {
+    "name": "Performance Degradation",
+    "condition": "response_time_p95 > 3000ms",
+    "severity": "warning",
+    "notification": [
+      "slack"
+    ]
+  },
+  {
+    "name": "Conversion Rate Drop",
+    "condition": "conversion_rate < 2%",
+    "severity": "warning",
+    "notification": [
+      "email"
+    ]
+  }
+]

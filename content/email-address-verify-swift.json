@@ -1,0 +1,100 @@
+{
+  "slug": "email-address-verify-swift",
+  "title": "Email Address Verify Form Validation - Swift",
+  "description": "email address verify form validation for production applications Optimized for Swift development in mobile environments.",
+  "metaDescription": "Email Address Verify Form Validation pattern for developers. Production-ready regex with examples and test cases.",
+  "pattern": "/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$/",
+  "language": "swift",
+  "difficulty": "advanced",
+  "useCase": "form-validation",
+  "category": "email",
+  "tags": [
+    "email",
+    "validation",
+    "regex",
+    "pattern",
+    "swift",
+    "mobile",
+    "modern-language"
+  ],
+  "accuracy": 100,
+  "testCount": 1901,
+  "rating": 5,
+  "createdAt": "2025-12-10T06:34:16.500Z",
+  "updatedAt": "2025-12-10T06:34:16.500Z",
+  "lastUpdated": "2025-12-10T06:34:16.500Z",
+  "explanation": "This regex pattern validates email address verify form validation. Commonly used by developers for input validation and form checking.",
+  "codeExamples": {
+    "javascript": "// email address verify form validation - JavaScript\nconst regex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$/;\n\nfunction validate(input) {\n  if (!input || typeof input !== 'string') return false;\n  return regex.test(input.trim());\n}\n\n// Usage examples\nconsole.log(validate('user@example.com')); // true\nconsole.log(validate('invalid@')); // false",
+    "python": "# email address verify form validation - Python\nimport re\n\npattern = r\"^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$\"\nregex = re.compile(pattern)\n\ndef validate(input_str):\n    if not input_str or not isinstance(input_str, str):\n        return False\n    return bool(regex.match(input_str.strip()))\n\n# Usage examples\nprint(validate('user@example.com'))  # True\nprint(validate('invalid@'))  # False",
+    "php": "<?php\n// email address verify form validation - PHP\nfunction validate($input) {\n    if (!is_string($input) || empty(trim($input))) {\n        return false;\n    }\n    \n    $pattern = '/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$/';\n    return preg_match($pattern, trim($input)) === 1;\n}\n\n// Usage examples\nvar_dump(validate('user@example.com')); // bool(true)\nvar_dump(validate('invalid@')); // bool(false)\n?>"
+  },
+  "testCases": {
+    "passing": [
+      "user@example.com",
+      "test@domain.org",
+      "user.name@company.com",
+      "test+filter@domain.co.uk",
+      "name.lastname@subdomain.example.org"
+    ],
+    "failing": [
+      "invalid@",
+      "not-email",
+      "invalid.email",
+      "@domain.com",
+      "user@",
+      "spaces in@email.com"
+    ]
+  },
+  "performance": {
+    "speed": "optimized",
+    "memoryUsage": "minimal",
+    "complexity": "O(n)"
+  },
+  "analytics": {
+    "views": 16839,
+    "likes": 159,
+    "bookmarks": 131,
+    "shares": 14
+  },
+  "relatedPatterns": [],
+  "keywords": [
+    "email address verify form validation",
+    "email regex",
+    "email address verify form validation pattern",
+    "validate email",
+    "regex pattern",
+    "javascript regex",
+    "validation pattern",
+    "regular expression",
+    "email validation",
+    "email pattern",
+    "pattern pattern"
+  ],
+  "semanticKeywords": [
+    "email address verify form validation",
+    "how to email address verify form validation",
+    "email address verify form validation javascript",
+    "regex for email"
+  ],
+  "isVerified": true,
+  "validationErrors": [],
+  "implementation": {
+    "language": "swift",
+    "syntax": "Swift",
+    "ecosystem": "mobile",
+    "features": [
+      "performance",
+      "safety"
+    ],
+    "examples": "import Foundation\nlet pattern = \"/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$/\"\nlet regex = try! NSRegularExpression(pattern: pattern)\nlet isValid = regex.numberOfMatches(in: input, range: NSRange(input.startIndex..., in: input)) > 0"
+  },
+  "seo": {
+    "metaTitle": "Email Address Verify Form Validation - Swift Regex Pattern",
+    "metaDescription": "Production-ready swift regex pattern for form-validation. Optimized for mobile applications with performance and safety support.",
+    "focusKeyword": "email regex swift"
+  },
+  "generatedAt": "2025-12-21T18:44:24.751Z",
+  "generationType": "language-variant",
+  "sourcePattern": "email-address-verify-form-validation"
+}

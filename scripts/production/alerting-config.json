@@ -1,0 +1,70 @@
+{
+  "channels": {
+    "email": {
+      "enabled": true,
+      "recipients": [
+        "alerts@regexlibrary.com",
+        "dev@regexlibrary.com"
+      ],
+      "threshold": {
+        "errorRate": 0.01,
+        "responseTime": 5000,
+        "availability": 0.995
+      }
+    },
+    "slack": {
+      "enabled": true,
+      "webhook": "https://hooks.slack.com/services/YOUR/SLACK/WEBHOOK",
+      "channels": [
+        "#alerts",
+        "#regex-library"
+      ],
+      "mentionUsers": [
+        "@dev-team"
+      ]
+    },
+    "pagerduty": {
+      "enabled": false,
+      "serviceKey": "your-pagerduty-service-key",
+      "escalationPolicy": "regex-library-escalation"
+    }
+  },
+  "rules": [
+    {
+      "name": "High Error Rate",
+      "condition": "error_rate > 0.01",
+      "severity": "warning",
+      "channels": [
+        "email",
+        "slack"
+      ]
+    },
+    {
+      "name": "Critical Error Rate",
+      "condition": "error_rate > 0.05",
+      "severity": "critical",
+      "channels": [
+        "email",
+        "slack",
+        "pagerduty"
+      ]
+    },
+    {
+      "name": "Slow Response Time",
+      "condition": "response_time_p95 > 3000",
+      "severity": "warning",
+      "channels": [
+        "slack"
+      ]
+    },
+    {
+      "name": "Pattern Search Failures",
+      "condition": "pattern_search_errors > 10/hour",
+      "severity": "warning",
+      "channels": [
+        "email",
+        "slack"
+      ]
+    }
+  ]
+}

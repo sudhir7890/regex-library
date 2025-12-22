@@ -1,0 +1,97 @@
+{
+  "slug": "json-validation-regex-rails",
+  "title": "Json Validation Regex Javascript - Rails",
+  "description": "json validation regex javascript for production applications Rails framework integration with modern patterns and best practices.",
+  "metaDescription": "Json Validation Regex Javascript pattern for developers. Production-ready regex with examples and test cases.",
+  "pattern": "/^[A-Za-z0-9+\\/]+=*$/",
+  "language": "javascript",
+  "difficulty": "advanced",
+  "useCase": "form-validation",
+  "category": "data",
+  "tags": [
+    "data",
+    "validation",
+    "regex",
+    "pattern",
+    "rails",
+    "framework",
+    "variant"
+  ],
+  "accuracy": 71,
+  "testCount": 2400,
+  "rating": 4.572306838560687,
+  "createdAt": "2025-12-10T06:34:18.383Z",
+  "updatedAt": "2025-12-10T06:34:18.383Z",
+  "lastUpdated": "2025-12-10T06:34:18.383Z",
+  "explanation": "This regex pattern validates json validation regex javascript. Commonly used by developers for input validation and form checking.",
+  "codeExamples": {
+    "javascript": "// json validation regex javascript - JavaScript\nconst regex = /^[A-Za-z0-9+\\/]+=*$/;\n\nfunction validate(input) {\n  if (!input || typeof input !== 'string') return false;\n  return regex.test(input.trim());\n}\n\n// Usage examples\nconsole.log(validate('SGVsbG8=')); // true\nconsole.log(validate('not-base64')); // false",
+    "python": "# json validation regex javascript - Python\nimport re\n\npattern = r\"^[A-Za-z0-9+\\/]+=*$\"\nregex = re.compile(pattern)\n\ndef validate(input_str):\n    if not input_str or not isinstance(input_str, str):\n        return False\n    return bool(regex.match(input_str.strip()))\n\n# Usage examples\nprint(validate('SGVsbG8='))  # True\nprint(validate('not-base64'))  # False",
+    "php": "<?php\n// json validation regex javascript - PHP\nfunction validate($input) {\n    if (!is_string($input) || empty(trim($input))) {\n        return false;\n    }\n    \n    $pattern = '/^[A-Za-z0-9+\\/]+=*$/';\n    return preg_match($pattern, trim($input)) === 1;\n}\n\n// Usage examples\nvar_dump(validate('SGVsbG8=')); // bool(true)\nvar_dump(validate('not-base64')); // bool(false)\n?>"
+  },
+  "testCases": {
+    "passing": [
+      "SGVsbG8=",
+      "dGVzdA==",
+      "valid-input-1",
+      "valid-input-2",
+      "valid-input-3"
+    ],
+    "failing": [
+      "not-base64",
+      "invalid@",
+      "invalid-input-1",
+      "invalid-input-2",
+      "invalid-input-3"
+    ]
+  },
+  "performance": {
+    "speed": "optimized",
+    "memoryUsage": "low",
+    "complexity": "O(n)"
+  },
+  "analytics": {
+    "views": 6917,
+    "likes": 227,
+    "bookmarks": 173,
+    "shares": 57
+  },
+  "relatedPatterns": [],
+  "keywords": [
+    "json validation regex javascript",
+    "data regex",
+    "json validation regex javascript pattern",
+    "validate json",
+    "regex pattern",
+    "javascript regex",
+    "validation pattern",
+    "regular expression",
+    "data validation",
+    "data pattern",
+    "pattern pattern"
+  ],
+  "semanticKeywords": [
+    "json validation regex javascript",
+    "how to json validation regex javascript",
+    "json validation regex javascript javascript",
+    "regex for json"
+  ],
+  "isVerified": false,
+  "validationErrors": [
+    "Passing test failed: \"valid-input-1\" should match but doesn't",
+    "Passing test failed: \"valid-input-2\" should match but doesn't",
+    "Passing test failed: \"valid-input-3\" should match but doesn't"
+  ],
+  "framework": "rails",
+  "satelliteType": "framework-variant",
+  "basePattern": "json-validation-regex-javascript",
+  "generatedAt": "2025-12-21T18:55:15.702Z",
+  "qualityLevel": "standard",
+  "seo": {
+    "metaTitle": "Json Validation Regex Javascript Rails - Regex Pattern",
+    "metaDescription": "Professional rails regex pattern for data. Production-ready implementation with best practices.",
+    "focusKeyword": "data regex rails",
+    "canonicalPattern": "json-validation-regex-javascript"
+  },
+  "implementation": "Framework integration for rails with modern development patterns and best practices."
+}

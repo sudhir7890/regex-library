@@ -1,0 +1,24 @@
+{
+  "patterns": [
+    {
+      "urlPattern": "/(.*\\.(js|css|png|jpg|jpeg|gif|svg|woff|woff2))",
+      "handler": "CacheFirst",
+      "options": {
+        "cacheName": "static-assets",
+        "expiration": {
+          "maxAgeSeconds": 31536000
+        }
+      }
+    },
+    {
+      "urlPattern": "/(.*/)?",
+      "handler": "StaleWhileRevalidate",
+      "options": {
+        "cacheName": "pages",
+        "expiration": {
+          "maxAgeSeconds": 86400
+        }
+      }
+    }
+  ]
+}

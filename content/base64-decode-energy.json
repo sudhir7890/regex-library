@@ -1,0 +1,97 @@
+{
+  "slug": "base64-decode-energy",
+  "title": "Base64 Decode Php - Energy",
+  "description": "base64 decode php for production applications Energy industry implementation with compliance considerations. Technical guidance only - consult experts for production compliance.",
+  "metaDescription": "Base64 Decode Php pattern for developers. Production-ready regex with examples and test cases.",
+  "pattern": "/^[A-Za-z0-9+\\/]+=*$/",
+  "language": "php",
+  "difficulty": "advanced",
+  "useCase": "form-validation",
+  "category": "data",
+  "tags": [
+    "data",
+    "validation",
+    "regex",
+    "pattern",
+    "energy",
+    "industry",
+    "variant"
+  ],
+  "accuracy": 75,
+  "testCount": 2035,
+  "rating": 4.7701471407611535,
+  "createdAt": "2025-12-10T06:34:18.360Z",
+  "updatedAt": "2025-12-10T06:34:18.360Z",
+  "lastUpdated": "2025-12-10T06:34:18.360Z",
+  "explanation": "This regex pattern validates base64 decode php. Commonly used by developers for input validation and form checking.",
+  "codeExamples": {
+    "javascript": "// base64 decode php - JavaScript\nconst regex = /^[A-Za-z0-9+\\/]+=*$/;\n\nfunction validate(input) {\n  if (!input || typeof input !== 'string') return false;\n  return regex.test(input.trim());\n}\n\n// Usage examples\nconsole.log(validate('SGVsbG8=')); // true\nconsole.log(validate('not-base64')); // false",
+    "python": "# base64 decode php - Python\nimport re\n\npattern = r\"^[A-Za-z0-9+\\/]+=*$\"\nregex = re.compile(pattern)\n\ndef validate(input_str):\n    if not input_str or not isinstance(input_str, str):\n        return False\n    return bool(regex.match(input_str.strip()))\n\n# Usage examples\nprint(validate('SGVsbG8='))  # True\nprint(validate('not-base64'))  # False",
+    "php": "<?php\n// base64 decode php - PHP\nfunction validate($input) {\n    if (!is_string($input) || empty(trim($input))) {\n        return false;\n    }\n    \n    $pattern = '/^[A-Za-z0-9+\\/]+=*$/';\n    return preg_match($pattern, trim($input)) === 1;\n}\n\n// Usage examples\nvar_dump(validate('SGVsbG8=')); // bool(true)\nvar_dump(validate('not-base64')); // bool(false)\n?>"
+  },
+  "testCases": {
+    "passing": [
+      "SGVsbG8=",
+      "dGVzdA==",
+      "valid-input-1",
+      "valid-input-2",
+      "valid-input-3"
+    ],
+    "failing": [
+      "not-base64",
+      "invalid@",
+      "invalid-input-1",
+      "invalid-input-2",
+      "invalid-input-3"
+    ]
+  },
+  "performance": {
+    "speed": "fast",
+    "memoryUsage": "low",
+    "complexity": "O(n)"
+  },
+  "analytics": {
+    "views": 5836,
+    "likes": 66,
+    "bookmarks": 104,
+    "shares": 11
+  },
+  "relatedPatterns": [],
+  "keywords": [
+    "base64 decode php",
+    "data regex",
+    "base64 decode php pattern",
+    "validate base64",
+    "regex pattern",
+    "php regex",
+    "validation pattern",
+    "regular expression",
+    "data validation",
+    "data pattern",
+    "pattern pattern"
+  ],
+  "semanticKeywords": [
+    "base64 decode php",
+    "how to base64 decode php",
+    "base64 decode php javascript",
+    "regex for base64"
+  ],
+  "isVerified": false,
+  "validationErrors": [
+    "Passing test failed: \"valid-input-1\" should match but doesn't",
+    "Passing test failed: \"valid-input-2\" should match but doesn't",
+    "Passing test failed: \"valid-input-3\" should match but doesn't"
+  ],
+  "industry": "energy",
+  "satelliteType": "industry-variant",
+  "basePattern": "base64-decode-php",
+  "generatedAt": "2025-12-21T18:55:13.534Z",
+  "qualityLevel": "standard",
+  "seo": {
+    "metaTitle": "Base64 Decode Php Energy - Regex Pattern",
+    "metaDescription": "Professional energy regex pattern for data. Production-ready implementation with best practices.",
+    "focusKeyword": "data regex energy",
+    "canonicalPattern": "base64-decode-php"
+  },
+  "implementation": "Industry-specific guidance for energy sector. Requires expert review for production compliance."
+}

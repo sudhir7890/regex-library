@@ -1,0 +1,6 @@
+{
+  "title": "Form Validation Patterns",
+  "patterns": [
+    "email-validation-strict"
+  ]
+}

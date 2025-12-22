@@ -1,0 +1,83 @@
+{
+  "slug": "instagram-username-pattern-php",
+  "title": "Instagram Username Pattern Php",
+  "description": "instagram username pattern php for production applications",
+  "metaDescription": "Instagram Username Pattern Php pattern for developers. Production-ready regex with examples and test cases.",
+  "pattern": "/^@?[A-Za-z0-9_]{1,15}$/",
+  "language": "php",
+  "difficulty": "intermediate",
+  "useCase": "form-validation",
+  "category": "social",
+  "tags": [
+    "social",
+    "validation",
+    "regex",
+    "pattern"
+  ],
+  "accuracy": 60,
+  "testCount": 4190,
+  "rating": 4.214622650383821,
+  "createdAt": "2025-12-10T06:34:18.242Z",
+  "updatedAt": "2025-12-10T06:34:18.242Z",
+  "lastUpdated": "2025-12-10T06:34:18.242Z",
+  "explanation": "This regex pattern validates instagram username pattern php. Commonly used by developers for input validation and form checking.",
+  "codeExamples": {
+    "javascript": "// instagram username pattern php - JavaScript\nconst regex = /^@?[A-Za-z0-9_]{1,15}$/;\n\nfunction validate(input) {\n  if (!input || typeof input !== 'string') return false;\n  return regex.test(input.trim());\n}\n\n// Usage examples\nconsole.log(validate('@username')); // true\nconsole.log(validate('@')); // false",
+    "python": "# instagram username pattern php - Python\nimport re\n\npattern = r\"^@?[A-Za-z0-9_]{1,15}$\"\nregex = re.compile(pattern)\n\ndef validate(input_str):\n    if not input_str or not isinstance(input_str, str):\n        return False\n    return bool(regex.match(input_str.strip()))\n\n# Usage examples\nprint(validate('@username'))  # True\nprint(validate('@'))  # False",
+    "php": "<?php\n// instagram username pattern php - PHP\nfunction validate($input) {\n    if (!is_string($input) || empty(trim($input))) {\n        return false;\n    }\n    \n    $pattern = '/^@?[A-Za-z0-9_]{1,15}$/';\n    return preg_match($pattern, trim($input)) === 1;\n}\n\n// Usage examples\nvar_dump(validate('@username')); // bool(true)\nvar_dump(validate('@')); // bool(false)\n?>"
+  },
+  "testCases": {
+    "passing": [
+      "@username",
+      "validuser",
+      "valid-input-1",
+      "valid-input-2",
+      "valid-input-3"
+    ],
+    "failing": [
+      "@",
+      "toolongusername",
+      "invalid-input-1",
+      "invalid-input-2",
+      "invalid-input-3"
+    ]
+  },
+  "performance": {
+    "speed": "medium",
+    "memoryUsage": "efficient",
+    "complexity": "O(n)"
+  },
+  "analytics": {
+    "views": 49290,
+    "likes": 140,
+    "bookmarks": 110,
+    "shares": 60
+  },
+  "relatedPatterns": [],
+  "keywords": [
+    "instagram username pattern php",
+    "social regex",
+    "instagram username pattern php pattern",
+    "validate instagram",
+    "regex pattern",
+    "php regex",
+    "validation pattern",
+    "regular expression",
+    "social validation",
+    "social pattern",
+    "pattern pattern"
+  ],
+  "semanticKeywords": [
+    "instagram username pattern php",
+    "how to instagram username pattern php",
+    "instagram username pattern php javascript",
+    "regex for instagram"
+  ],
+  "isVerified": false,
+  "validationErrors": [
+    "Passing test failed: \"valid-input-1\" should match but doesn't",
+    "Passing test failed: \"valid-input-2\" should match but doesn't",
+    "Passing test failed: \"valid-input-3\" should match but doesn't",
+    "Failing test failed: \"toolongusername\" should not match but does"
+  ]
+}

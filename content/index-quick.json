@@ -1,0 +1,22 @@
+{
+  "items": [
+    {
+      "type": "pattern",
+      "slug": "access-token-check-accessibility",
+      "title": "Access Token Check Input Validation - Accessibility",
+      "url": "/access-token-check-accessibility"
+    },
+    {
+      "type": "pattern",
+      "slug": "access-token-check-clojure", 
+      "title": "Access Token Check Input Validation - Clojure",
+      "url": "/access-token-check-clojure"
+    },
+    {
+      "type": "pattern",
+      "slug": "access-token-check-cpp",
+      "title": "Access Token Check Input Validation - Cpp", 
+      "url": "/access-token-check-cpp"
+    }
+  ]
+}

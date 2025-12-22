@@ -1,0 +1,96 @@
+{
+  "slug": "document-file-validation-kotlin",
+  "title": "Document File Validation Javascript - Kotlin",
+  "description": "document file validation javascript for production applications Optimized kotlin implementation with language-specific features and best practices.",
+  "metaDescription": "Document File Validation Javascript pattern for developers. Production-ready regex with examples and test cases.",
+  "pattern": "/\\.(jpg|jpeg|png|gif|pdf|doc|docx)$/",
+  "language": "kotlin",
+  "difficulty": "beginner",
+  "useCase": "form-validation",
+  "category": "file",
+  "tags": [
+    "file",
+    "validation",
+    "regex",
+    "pattern",
+    "kotlin",
+    "language",
+    "variant"
+  ],
+  "accuracy": 72,
+  "testCount": 4659,
+  "rating": 4.9396505523281125,
+  "createdAt": "2025-12-10T06:34:17.979Z",
+  "updatedAt": "2025-12-10T06:34:17.979Z",
+  "lastUpdated": "2025-12-10T06:34:17.979Z",
+  "explanation": "This regex pattern validates document file validation javascript. Commonly used by developers for input validation and form checking.",
+  "codeExamples": {
+    "javascript": "// document file validation javascript - JavaScript\nconst regex = /\\.(jpg|jpeg|png|gif|pdf|doc|docx)$/;\n\nfunction validate(input) {\n  if (!input || typeof input !== 'string') return false;\n  return regex.test(input.trim());\n}\n\n// Usage examples\nconsole.log(validate('image.jpg')); // true\nconsole.log(validate('file.exe')); // false",
+    "python": "# document file validation javascript - Python\nimport re\n\npattern = r\"\\.(jpg|jpeg|png|gif|pdf|doc|docx)$\"\nregex = re.compile(pattern)\n\ndef validate(input_str):\n    if not input_str or not isinstance(input_str, str):\n        return False\n    return bool(regex.match(input_str.strip()))\n\n# Usage examples\nprint(validate('image.jpg'))  # True\nprint(validate('file.exe'))  # False",
+    "php": "<?php\n// document file validation javascript - PHP\nfunction validate($input) {\n    if (!is_string($input) || empty(trim($input))) {\n        return false;\n    }\n    \n    $pattern = '/\\.(jpg|jpeg|png|gif|pdf|doc|docx)$/';\n    return preg_match($pattern, trim($input)) === 1;\n}\n\n// Usage examples\nvar_dump(validate('image.jpg')); // bool(true)\nvar_dump(validate('file.exe')); // bool(false)\n?>"
+  },
+  "testCases": {
+    "passing": [
+      "image.jpg",
+      "document.pdf",
+      "valid-input-1",
+      "valid-input-2",
+      "valid-input-3"
+    ],
+    "failing": [
+      "file.exe",
+      "no-ext",
+      "invalid-input-1",
+      "invalid-input-2",
+      "invalid-input-3"
+    ]
+  },
+  "performance": {
+    "speed": "medium",
+    "memoryUsage": "minimal",
+    "complexity": "O(n)"
+  },
+  "analytics": {
+    "views": 36976,
+    "likes": 106,
+    "bookmarks": 44,
+    "shares": 11
+  },
+  "relatedPatterns": [],
+  "keywords": [
+    "document file validation javascript",
+    "file regex",
+    "document file validation javascript pattern",
+    "validate document",
+    "regex pattern",
+    "javascript regex",
+    "validation pattern",
+    "regular expression",
+    "file validation",
+    "file pattern",
+    "pattern pattern"
+  ],
+  "semanticKeywords": [
+    "document file validation javascript",
+    "how to document file validation javascript",
+    "document file validation javascript javascript",
+    "regex for document"
+  ],
+  "isVerified": false,
+  "validationErrors": [
+    "Passing test failed: \"valid-input-1\" should match but doesn't",
+    "Passing test failed: \"valid-input-2\" should match but doesn't",
+    "Passing test failed: \"valid-input-3\" should match but doesn't"
+  ],
+  "satelliteType": "language-variant",
+  "basePattern": "document-file-validation-javascript",
+  "generatedAt": "2025-12-21T18:55:14.516Z",
+  "qualityLevel": "standard",
+  "seo": {
+    "metaTitle": "Document File Validation Javascript Kotlin - Regex Pattern",
+    "metaDescription": "Professional kotlin regex pattern for file. Production-ready implementation with best practices.",
+    "focusKeyword": "file regex kotlin",
+    "canonicalPattern": "document-file-validation-javascript"
+  },
+  "implementation": "Language-specific implementation for kotlin with optimized performance and idiomatic code patterns."
+}

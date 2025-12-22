@@ -1,0 +1,27 @@
+{
+  "endpoints": [
+    {
+      "url": "/",
+      "expectedStatus": 200,
+      "timeout": 5000
+    },
+    {
+      "url": "/api/health",
+      "expectedStatus": 200,
+      "timeout": 3000
+    },
+    {
+      "url": "/sitemap.xml",
+      "expectedStatus": 200,
+      "timeout": 2000
+    }
+  ],
+  "frequency": 60,
+  "alertOnFailure": true,
+  "retryAttempts": 3,
+  "locations": [
+    "us-east-1",
+    "eu-west-1",
+    "ap-southeast-1"
+  ]
+}

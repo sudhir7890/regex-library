@@ -1,0 +1,20 @@
+{
+  "title": "Email Validation Regex Cheat Sheet",
+  "patterns": [
+    {
+      "name": "Basic Email",
+      "pattern": "/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/",
+      "use": "Quick validation"
+    },
+    {
+      "name": "Strict Email",
+      "pattern": "/^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*$/",
+      "use": "Production validation"
+    }
+  ],
+  "description": "Email Validation Regex Cheat Sheet pattern for production applications",
+  "language": "javascript",
+  "difficulty": "intermediate",
+  "pattern": "/^.*$/",
+  "metaDescription": "Email Validation Regex Cheat Sheet pattern for developers. Production-ready regex with examples and test cases."
+}

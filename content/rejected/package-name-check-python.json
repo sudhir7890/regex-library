@@ -1,0 +1,63 @@
+{
+  "slug": "package-name-check-python",
+  "title": "Package Name Check Python",
+  "description": "package name check python for production applications",
+  "metaDescription": "Package Name Check Python pattern for developers. Production-ready regex with examples and test cases.",
+  "pattern": "/^[a-zA-Z_$][a-zA-Z0-9_$]*$/",
+  "language": "python",
+  "difficulty": "beginner",
+  "useCase": "form-validation",
+  "category": "programming",
+  "tags": [
+    "programming",
+    "validation",
+    "regex",
+    "pattern"
+  ],
+  "accuracy": 92,
+  "testCount": 3911,
+  "rating": 4.641045068265545,
+  "createdAt": "2025-12-10T06:34:18.756Z",
+  "updatedAt": "2025-12-10T06:34:18.756Z",
+  "lastUpdated": "2025-12-10T06:34:18.756Z",
+  "explanation": "This regex pattern validates package name check python. Commonly used by developers for input validation and form checking.",
+  "codeExamples": {
+    "javascript": "// package name check python - JavaScript\nconst regex = /^[a-zA-Z_$][a-zA-Z0-9_$]*$/;\n\nfunction validate(input) {\n  if (!input || typeof input !== 'string') return false;\n  return regex.test(input.trim());\n}\n\n// Usage examples\nconsole.log(validate('variableName')); // true\nconsole.log(validate('123var')); // false",
+    "python": "# package name check python - Python\nimport re\n\npattern = r\"^[a-zA-Z_$][a-zA-Z0-9_$]*$\"\nregex = re.compile(pattern)\n\ndef validate(input_str):\n    if not input_str or not isinstance(input_str, str):\n        return False\n    return bool(regex.match(input_str.strip()))\n\n# Usage examples\nprint(validate('variableName'))  # True\nprint(validate('123var'))  # False",
+    "php": "<?php\n// package name check python - PHP\nfunction validate($input) {\n    if (!is_string($input) || empty(trim($input))) {\n        return false;\n    }\n    \n    $pattern = '/^[a-zA-Z_$][a-zA-Z0-9_$]*$/';\n    return preg_match($pattern, trim($input)) === 1;\n}\n\n// Usage examples\nvar_dump(validate('variableName')); // bool(true)\nvar_dump(validate('123var')); // bool(false)\n?>"
+  },
+  "testCases": {
+    "passing": [
+      "variableName",
+      "myVar"
+    ],
+    "failing": [
+      "123var",
+      "my-var"
+    ]
+  },
+  "performance": {
+    "speed": "fast",
+    "memoryUsage": "low",
+    "complexity": "O(n)"
+  },
+  "analytics": {
+    "views": 24401,
+    "likes": 131,
+    "bookmarks": 29,
+    "shares": 41
+  },
+  "relatedPatterns": [],
+  "keywords": [
+    "package name check python",
+    "programming regex",
+    "package name check python pattern",
+    "validate package"
+  ],
+  "semanticKeywords": [
+    "package name check python",
+    "how to package name check python",
+    "package name check python javascript",
+    "regex for package"
+  ]
+}

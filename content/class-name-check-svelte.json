@@ -1,0 +1,97 @@
+{
+  "slug": "class-name-check-svelte",
+  "title": "Class Name Check Php - Svelte",
+  "description": "class name check php for production applications Svelte framework integration with modern patterns and best practices.",
+  "metaDescription": "Class Name Check Php pattern for developers. Production-ready regex with examples and test cases.",
+  "pattern": "/^[a-zA-Z_$][a-zA-Z0-9_$]*$/",
+  "language": "php",
+  "difficulty": "advanced",
+  "useCase": "form-validation",
+  "category": "programming",
+  "tags": [
+    "programming",
+    "validation",
+    "regex",
+    "pattern",
+    "svelte",
+    "framework",
+    "variant"
+  ],
+  "accuracy": 71,
+  "testCount": 2601,
+  "rating": 4.664251664063829,
+  "createdAt": "2025-12-10T06:34:18.659Z",
+  "updatedAt": "2025-12-10T06:34:18.659Z",
+  "lastUpdated": "2025-12-10T06:34:18.659Z",
+  "explanation": "This regex pattern validates class name check php. Commonly used by developers for input validation and form checking.",
+  "codeExamples": {
+    "javascript": "// class name check php - JavaScript\nconst regex = /^[a-zA-Z_$][a-zA-Z0-9_$]*$/;\n\nfunction validate(input) {\n  if (!input || typeof input !== 'string') return false;\n  return regex.test(input.trim());\n}\n\n// Usage examples\nconsole.log(validate('variableName')); // true\nconsole.log(validate('123var')); // false",
+    "python": "# class name check php - Python\nimport re\n\npattern = r\"^[a-zA-Z_$][a-zA-Z0-9_$]*$\"\nregex = re.compile(pattern)\n\ndef validate(input_str):\n    if not input_str or not isinstance(input_str, str):\n        return False\n    return bool(regex.match(input_str.strip()))\n\n# Usage examples\nprint(validate('variableName'))  # True\nprint(validate('123var'))  # False",
+    "php": "<?php\n// class name check php - PHP\nfunction validate($input) {\n    if (!is_string($input) || empty(trim($input))) {\n        return false;\n    }\n    \n    $pattern = '/^[a-zA-Z_$][a-zA-Z0-9_$]*$/';\n    return preg_match($pattern, trim($input)) === 1;\n}\n\n// Usage examples\nvar_dump(validate('variableName')); // bool(true)\nvar_dump(validate('123var')); // bool(false)\n?>"
+  },
+  "testCases": {
+    "passing": [
+      "variableName",
+      "myVar",
+      "valid-input-1",
+      "valid-input-2",
+      "valid-input-3"
+    ],
+    "failing": [
+      "123var",
+      "my-var",
+      "invalid-input-1",
+      "invalid-input-2",
+      "invalid-input-3"
+    ]
+  },
+  "performance": {
+    "speed": "medium",
+    "memoryUsage": "efficient",
+    "complexity": "O(n)"
+  },
+  "analytics": {
+    "views": 19842,
+    "likes": 352,
+    "bookmarks": 98,
+    "shares": 37
+  },
+  "relatedPatterns": [],
+  "keywords": [
+    "class name check php",
+    "programming regex",
+    "class name check php pattern",
+    "validate class",
+    "regex pattern",
+    "php regex",
+    "validation pattern",
+    "regular expression",
+    "programming validation",
+    "programming pattern",
+    "pattern pattern"
+  ],
+  "semanticKeywords": [
+    "class name check php",
+    "how to class name check php",
+    "class name check php javascript",
+    "regex for class"
+  ],
+  "isVerified": false,
+  "validationErrors": [
+    "Passing test failed: \"valid-input-1\" should match but doesn't",
+    "Passing test failed: \"valid-input-2\" should match but doesn't",
+    "Passing test failed: \"valid-input-3\" should match but doesn't"
+  ],
+  "framework": "svelte",
+  "satelliteType": "framework-variant",
+  "basePattern": "class-name-check-php",
+  "generatedAt": "2025-12-21T18:55:13.651Z",
+  "qualityLevel": "standard",
+  "seo": {
+    "metaTitle": "Class Name Check Php Svelte - Regex Pattern",
+    "metaDescription": "Professional svelte regex pattern for programming. Production-ready implementation with best practices.",
+    "focusKeyword": "programming regex svelte",
+    "canonicalPattern": "class-name-check-php"
+  },
+  "implementation": "Framework integration for svelte with modern development patterns and best practices."
+}

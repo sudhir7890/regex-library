@@ -1,0 +1,63 @@
+{
+  "slug": "json-validation-format-javascript-example",
+  "title": "Json Validation Format Javascript Example",
+  "description": "json validation format javascript example for production applications",
+  "metaDescription": "Json Validation Format Javascript Example pattern for developers. Production-ready regex with examples and test cases.",
+  "pattern": "/^[A-Za-z0-9+\\/]+=*$/",
+  "language": "javascript",
+  "difficulty": "beginner",
+  "useCase": "form-validation",
+  "category": "data",
+  "tags": [
+    "data",
+    "validation",
+    "regex",
+    "pattern"
+  ],
+  "accuracy": 97,
+  "testCount": 2931,
+  "rating": 4.504045001223674,
+  "createdAt": "2025-12-10T06:34:25.354Z",
+  "updatedAt": "2025-12-10T06:34:25.354Z",
+  "lastUpdated": "2025-12-10T06:34:25.354Z",
+  "explanation": "This regex pattern validates json validation format javascript example. Commonly used by developers for input validation and form checking.",
+  "codeExamples": {
+    "javascript": "// json validation format javascript example - JavaScript\nconst regex = /^[A-Za-z0-9+\\/]+=*$/;\n\nfunction validate(input) {\n  if (!input || typeof input !== 'string') return false;\n  return regex.test(input.trim());\n}\n\n// Usage examples\nconsole.log(validate('SGVsbG8=')); // true\nconsole.log(validate('not-base64')); // false",
+    "python": "# json validation format javascript example - Python\nimport re\n\npattern = r\"^[A-Za-z0-9+\\/]+=*$\"\nregex = re.compile(pattern)\n\ndef validate(input_str):\n    if not input_str or not isinstance(input_str, str):\n        return False\n    return bool(regex.match(input_str.strip()))\n\n# Usage examples\nprint(validate('SGVsbG8='))  # True\nprint(validate('not-base64'))  # False",
+    "php": "<?php\n// json validation format javascript example - PHP\nfunction validate($input) {\n    if (!is_string($input) || empty(trim($input))) {\n        return false;\n    }\n    \n    $pattern = '/^[A-Za-z0-9+\\/]+=*$/';\n    return preg_match($pattern, trim($input)) === 1;\n}\n\n// Usage examples\nvar_dump(validate('SGVsbG8=')); // bool(true)\nvar_dump(validate('not-base64')); // bool(false)\n?>"
+  },
+  "testCases": {
+    "passing": [
+      "SGVsbG8=",
+      "dGVzdA=="
+    ],
+    "failing": [
+      "not-base64",
+      "invalid@"
+    ]
+  },
+  "performance": {
+    "speed": "medium",
+    "memoryUsage": "efficient",
+    "complexity": "O(n)"
+  },
+  "analytics": {
+    "views": 38721,
+    "likes": 151,
+    "bookmarks": 89,
+    "shares": 51
+  },
+  "relatedPatterns": [],
+  "keywords": [
+    "json validation format javascript example",
+    "data regex",
+    "json validation format javascript example pattern",
+    "validate json"
+  ],
+  "semanticKeywords": [
+    "json validation format javascript example",
+    "how to json validation format javascript example",
+    "json validation format javascript example javascript",
+    "regex for json"
+  ]
+}

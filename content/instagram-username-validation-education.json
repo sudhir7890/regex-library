@@ -1,0 +1,98 @@
+{
+  "slug": "instagram-username-validation-education",
+  "title": "Instagram Username Validation Php - Education",
+  "description": "instagram username validation php for production applications Education industry implementation with compliance considerations. Technical guidance only - consult experts for production compliance.",
+  "metaDescription": "Instagram Username Validation Php pattern for developers. Production-ready regex with examples and test cases.",
+  "pattern": "/^@?[A-Za-z0-9_]{1,15}$/",
+  "language": "php",
+  "difficulty": "beginner",
+  "useCase": "form-validation",
+  "category": "social",
+  "tags": [
+    "social",
+    "validation",
+    "regex",
+    "pattern",
+    "education",
+    "industry",
+    "variant"
+  ],
+  "accuracy": 65,
+  "testCount": 4762,
+  "rating": 4.91297508183128,
+  "createdAt": "2025-12-10T06:34:18.229Z",
+  "updatedAt": "2025-12-10T06:34:18.229Z",
+  "lastUpdated": "2025-12-10T06:34:18.229Z",
+  "explanation": "This regex pattern validates instagram username validation php. Commonly used by developers for input validation and form checking.",
+  "codeExamples": {
+    "javascript": "// instagram username validation php - JavaScript\nconst regex = /^@?[A-Za-z0-9_]{1,15}$/;\n\nfunction validate(input) {\n  if (!input || typeof input !== 'string') return false;\n  return regex.test(input.trim());\n}\n\n// Usage examples\nconsole.log(validate('@username')); // true\nconsole.log(validate('@')); // false",
+    "python": "# instagram username validation php - Python\nimport re\n\npattern = r\"^@?[A-Za-z0-9_]{1,15}$\"\nregex = re.compile(pattern)\n\ndef validate(input_str):\n    if not input_str or not isinstance(input_str, str):\n        return False\n    return bool(regex.match(input_str.strip()))\n\n# Usage examples\nprint(validate('@username'))  # True\nprint(validate('@'))  # False",
+    "php": "<?php\n// instagram username validation php - PHP\nfunction validate($input) {\n    if (!is_string($input) || empty(trim($input))) {\n        return false;\n    }\n    \n    $pattern = '/^@?[A-Za-z0-9_]{1,15}$/';\n    return preg_match($pattern, trim($input)) === 1;\n}\n\n// Usage examples\nvar_dump(validate('@username')); // bool(true)\nvar_dump(validate('@')); // bool(false)\n?>"
+  },
+  "testCases": {
+    "passing": [
+      "@username",
+      "validuser",
+      "valid-input-1",
+      "valid-input-2",
+      "valid-input-3"
+    ],
+    "failing": [
+      "@",
+      "toolongusername",
+      "invalid-input-1",
+      "invalid-input-2",
+      "invalid-input-3"
+    ]
+  },
+  "performance": {
+    "speed": "fast",
+    "memoryUsage": "efficient",
+    "complexity": "O(n)"
+  },
+  "analytics": {
+    "views": 48679,
+    "likes": 499,
+    "bookmarks": 71,
+    "shares": 34
+  },
+  "relatedPatterns": [],
+  "keywords": [
+    "instagram username validation php",
+    "social regex",
+    "instagram username validation php pattern",
+    "validate instagram",
+    "regex pattern",
+    "php regex",
+    "validation pattern",
+    "regular expression",
+    "social validation",
+    "social pattern",
+    "pattern pattern"
+  ],
+  "semanticKeywords": [
+    "instagram username validation php",
+    "how to instagram username validation php",
+    "instagram username validation php javascript",
+    "regex for instagram"
+  ],
+  "isVerified": false,
+  "validationErrors": [
+    "Passing test failed: \"valid-input-1\" should match but doesn't",
+    "Passing test failed: \"valid-input-2\" should match but doesn't",
+    "Passing test failed: \"valid-input-3\" should match but doesn't",
+    "Failing test failed: \"toolongusername\" should not match but does"
+  ],
+  "industry": "education",
+  "satelliteType": "industry-variant",
+  "basePattern": "instagram-username-validation-php",
+  "generatedAt": "2025-12-21T18:55:15.455Z",
+  "qualityLevel": "standard",
+  "seo": {
+    "metaTitle": "Instagram Username Validation Php Education - Regex Pattern",
+    "metaDescription": "Professional education regex pattern for social. Production-ready implementation with best practices.",
+    "focusKeyword": "social regex education",
+    "canonicalPattern": "instagram-username-validation-php"
+  },
+  "implementation": "Industry-specific guidance for education sector. Requires expert review for production compliance."
+}

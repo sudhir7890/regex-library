@@ -1,0 +1,63 @@
+{
+  "slug": "pdf-validation-pattern-form-validation",
+  "title": "Pdf Validation Pattern Form Validation",
+  "description": "pdf validation pattern form validation for production applications",
+  "metaDescription": "Pdf Validation Pattern Form Validation pattern for developers. Production-ready regex with examples and test cases.",
+  "pattern": "/\\.(jpg|jpeg|png|gif|pdf|doc|docx)$/",
+  "language": "javascript",
+  "difficulty": "beginner",
+  "useCase": "form-validation",
+  "category": "file",
+  "tags": [
+    "file",
+    "validation",
+    "regex",
+    "pattern"
+  ],
+  "accuracy": 94,
+  "testCount": 4848,
+  "rating": 4.3083780602436486,
+  "createdAt": "2025-12-10T06:34:18.015Z",
+  "updatedAt": "2025-12-10T06:34:18.015Z",
+  "lastUpdated": "2025-12-10T06:34:18.015Z",
+  "explanation": "This regex pattern validates pdf validation pattern form validation. Commonly used by developers for input validation and form checking.",
+  "codeExamples": {
+    "javascript": "// pdf validation pattern form validation - JavaScript\nconst regex = /\\.(jpg|jpeg|png|gif|pdf|doc|docx)$/;\n\nfunction validate(input) {\n  if (!input || typeof input !== 'string') return false;\n  return regex.test(input.trim());\n}\n\n// Usage examples\nconsole.log(validate('image.jpg')); // true\nconsole.log(validate('file.exe')); // false",
+    "python": "# pdf validation pattern form validation - Python\nimport re\n\npattern = r\"\\.(jpg|jpeg|png|gif|pdf|doc|docx)$\"\nregex = re.compile(pattern)\n\ndef validate(input_str):\n    if not input_str or not isinstance(input_str, str):\n        return False\n    return bool(regex.match(input_str.strip()))\n\n# Usage examples\nprint(validate('image.jpg'))  # True\nprint(validate('file.exe'))  # False",
+    "php": "<?php\n// pdf validation pattern form validation - PHP\nfunction validate($input) {\n    if (!is_string($input) || empty(trim($input))) {\n        return false;\n    }\n    \n    $pattern = '/\\.(jpg|jpeg|png|gif|pdf|doc|docx)$/';\n    return preg_match($pattern, trim($input)) === 1;\n}\n\n// Usage examples\nvar_dump(validate('image.jpg')); // bool(true)\nvar_dump(validate('file.exe')); // bool(false)\n?>"
+  },
+  "testCases": {
+    "passing": [
+      "image.jpg",
+      "document.pdf"
+    ],
+    "failing": [
+      "file.exe",
+      "no-ext"
+    ]
+  },
+  "performance": {
+    "speed": "fast",
+    "memoryUsage": "low",
+    "complexity": "O(n)"
+  },
+  "analytics": {
+    "views": 38668,
+    "likes": 358,
+    "bookmarks": 152,
+    "shares": 83
+  },
+  "relatedPatterns": [],
+  "keywords": [
+    "pdf validation pattern form validation",
+    "file regex",
+    "pdf validation pattern form validation pattern",
+    "validate pdf"
+  ],
+  "semanticKeywords": [
+    "pdf validation pattern form validation",
+    "how to pdf validation pattern form validation",
+    "pdf validation pattern form validation javascript",
+    "regex for pdf"
+  ]
+}

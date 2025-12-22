@@ -1,0 +1,50 @@
+{
+  "measurementId": "G-XXXXXXXXXX",
+  "config": {
+    "page_title": "RegexLibrary",
+    "page_location": "https://regexlibrary.com",
+    "content_group1": "Regex Patterns",
+    "custom_map": {
+      "custom_parameter_1": "pattern_category",
+      "custom_parameter_2": "pattern_language",
+      "custom_parameter_3": "user_engagement"
+    }
+  },
+  "events": {
+    "pattern_search": {
+      "parameters": [
+        "search_term",
+        "results_count",
+        "search_duration"
+      ]
+    },
+    "pattern_view": {
+      "parameters": [
+        "pattern_slug",
+        "pattern_category",
+        "view_duration"
+      ]
+    },
+    "affiliate_click": {
+      "parameters": [
+        "affiliate_program",
+        "pattern_category",
+        "click_value"
+      ]
+    },
+    "test_case_interaction": {
+      "parameters": [
+        "pattern_slug",
+        "test_type",
+        "success_rate"
+      ]
+    },
+    "guide_engagement": {
+      "parameters": [
+        "guide_slug",
+        "reading_time",
+        "completion_rate"
+      ]
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "programs": {
+    "jetbrains": {
+      "trackingId": "jetbrains_affiliate_id",
+      "conversionGoals": [
+        "trial_signup",
+        "purchase"
+      ],
+      "attributionWindow": 30,
+      "commissionRate": 0.3
+    },
+    "mongodb": {
+      "trackingId": "mongodb_affiliate_id",
+      "conversionGoals": [
+        "atlas_signup",
+        "premium_upgrade"
+      ],
+      "attributionWindow": 45,
+      "commissionRate": 0.25
+    },
+    "postman": {
+      "trackingId": "postman_affiliate_id",
+      "conversionGoals": [
+        "pro_signup",
+        "enterprise_contact"
+      ],
+      "attributionWindow": 30,
+      "commissionRate": 0.2
+    },
+    "docker": {
+      "trackingId": "docker_affiliate_id",
+      "conversionGoals": [
+        "hub_pro",
+        "business_signup"
+      ],
+      "attributionWindow": 30,
+      "commissionRate": 0.15
+    },
+    "vscode": {
+      "trackingId": "vscode_marketplace_id",
+      "conversionGoals": [
+        "extension_install",
+        "premium_feature"
+      ],
+      "attributionWindow": 7,
+      "commissionRate": 0.1
+    }
+  },
+  "tracking": {
+    "cookieDuration": 30,
+    "crossDomain": true,
+    "respectDoNotTrack": true,
+    "gdprCompliant": true
+  },
+  "analytics": {
+    "conversionTracking": true,
+    "revenueAttribution": true,
+    "clickThrough": true,
+    "viewThrough": true
+  }
+}

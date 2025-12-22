@@ -1,0 +1,11 @@
+{
+  "title": "#rfc5322",
+  "patterns": [
+    "email-validation-strict"
+  ],
+  "description": "All regex patterns tagged with rfc5322",
+  "language": "javascript",
+  "difficulty": "intermediate",
+  "pattern": "/^.*$/",
+  "metaDescription": "#rfc5322 pattern for developers. Production-ready regex with examples and test cases."
+}

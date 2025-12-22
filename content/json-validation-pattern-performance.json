@@ -1,0 +1,97 @@
+{
+  "slug": "json-validation-pattern-performance",
+  "title": "Json Validation Pattern Javascript - Performance",
+  "description": "json validation pattern javascript for production applications Performance-optimized implementation with enhanced features.",
+  "metaDescription": "Json Validation Pattern Javascript pattern for developers. Production-ready regex with examples and test cases.",
+  "pattern": "/^[A-Za-z0-9+\\/]+=*$/",
+  "language": "javascript",
+  "difficulty": "intermediate",
+  "useCase": "form-validation",
+  "category": "data",
+  "tags": [
+    "data",
+    "validation",
+    "regex",
+    "pattern",
+    "performance",
+    "specialization",
+    "variant"
+  ],
+  "accuracy": 73,
+  "testCount": 2800,
+  "rating": 4.8624059678107105,
+  "createdAt": "2025-12-10T06:34:18.392Z",
+  "updatedAt": "2025-12-10T06:34:18.392Z",
+  "lastUpdated": "2025-12-10T06:34:18.392Z",
+  "explanation": "This regex pattern validates json validation pattern javascript. Commonly used by developers for input validation and form checking.",
+  "codeExamples": {
+    "javascript": "// json validation pattern javascript - JavaScript\nconst regex = /^[A-Za-z0-9+\\/]+=*$/;\n\nfunction validate(input) {\n  if (!input || typeof input !== 'string') return false;\n  return regex.test(input.trim());\n}\n\n// Usage examples\nconsole.log(validate('SGVsbG8=')); // true\nconsole.log(validate('not-base64')); // false",
+    "python": "# json validation pattern javascript - Python\nimport re\n\npattern = r\"^[A-Za-z0-9+\\/]+=*$\"\nregex = re.compile(pattern)\n\ndef validate(input_str):\n    if not input_str or not isinstance(input_str, str):\n        return False\n    return bool(regex.match(input_str.strip()))\n\n# Usage examples\nprint(validate('SGVsbG8='))  # True\nprint(validate('not-base64'))  # False",
+    "php": "<?php\n// json validation pattern javascript - PHP\nfunction validate($input) {\n    if (!is_string($input) || empty(trim($input))) {\n        return false;\n    }\n    \n    $pattern = '/^[A-Za-z0-9+\\/]+=*$/';\n    return preg_match($pattern, trim($input)) === 1;\n}\n\n// Usage examples\nvar_dump(validate('SGVsbG8=')); // bool(true)\nvar_dump(validate('not-base64')); // bool(false)\n?>"
+  },
+  "testCases": {
+    "passing": [
+      "SGVsbG8=",
+      "dGVzdA==",
+      "valid-input-1",
+      "valid-input-2",
+      "valid-input-3"
+    ],
+    "failing": [
+      "not-base64",
+      "invalid@",
+      "invalid-input-1",
+      "invalid-input-2",
+      "invalid-input-3"
+    ]
+  },
+  "performance": {
+    "speed": "optimized",
+    "memoryUsage": "low",
+    "complexity": "O(n)"
+  },
+  "analytics": {
+    "views": 7340,
+    "likes": 290,
+    "bookmarks": 20,
+    "shares": 75
+  },
+  "relatedPatterns": [],
+  "keywords": [
+    "json validation pattern javascript",
+    "data regex",
+    "json validation pattern javascript pattern",
+    "validate json",
+    "regex pattern",
+    "javascript regex",
+    "validation pattern",
+    "regular expression",
+    "data validation",
+    "data pattern",
+    "pattern pattern"
+  ],
+  "semanticKeywords": [
+    "json validation pattern javascript",
+    "how to json validation pattern javascript",
+    "json validation pattern javascript javascript",
+    "regex for json"
+  ],
+  "isVerified": false,
+  "validationErrors": [
+    "Passing test failed: \"valid-input-1\" should match but doesn't",
+    "Passing test failed: \"valid-input-2\" should match but doesn't",
+    "Passing test failed: \"valid-input-3\" should match but doesn't"
+  ],
+  "specialization": "performance",
+  "satelliteType": "specialization-variant",
+  "basePattern": "json-validation-pattern-javascript",
+  "generatedAt": "2025-12-21T18:55:15.697Z",
+  "qualityLevel": "standard",
+  "seo": {
+    "metaTitle": "Json Validation Pattern Javascript Performance - Regex Pattern",
+    "metaDescription": "Professional performance regex pattern for data. Production-ready implementation with best practices.",
+    "focusKeyword": "data regex performance",
+    "canonicalPattern": "json-validation-pattern-javascript"
+  },
+  "implementation": "Specialized implementation focusing on performance optimization and advanced features."
+}

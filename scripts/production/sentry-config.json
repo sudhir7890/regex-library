@@ -1,0 +1,13 @@
+{
+  "dsn": "https://your-sentry-dsn@sentry.io/project-id",
+  "environment": "production",
+  "tracesSampleRate": 0.1,
+  "profilesSampleRate": 0.1,
+  "beforeSend": "(event) => event",
+  "integrations": [
+    "BrowserTracing",
+    "Replay"
+  ],
+  "replaysSessionSampleRate": 0.01,
+  "replaysOnErrorSampleRate": 1
+}

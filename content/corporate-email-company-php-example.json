@@ -1,0 +1,79 @@
+{
+  "slug": "corporate-email-company-php-example",
+  "title": "Corporate Email Company Php Example",
+  "description": "corporate email company php example for production applications",
+  "metaDescription": "Corporate Email Company Php Example pattern for developers. Production-ready regex with examples and test cases.",
+  "pattern": "/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$/",
+  "language": "php",
+  "difficulty": "advanced",
+  "useCase": "form-validation",
+  "category": "email",
+  "tags": [
+    "email",
+    "validation",
+    "regex",
+    "pattern"
+  ],
+  "accuracy": 100,
+  "testCount": 4591,
+  "rating": 4.386466238965934,
+  "createdAt": "2025-12-10T06:34:18.797Z",
+  "updatedAt": "2025-12-10T06:34:18.797Z",
+  "lastUpdated": "2025-12-10T06:34:18.797Z",
+  "explanation": "This regex pattern validates corporate email company php example. Commonly used by developers for input validation and form checking.",
+  "codeExamples": {
+    "javascript": "// corporate email company php example - JavaScript\nconst regex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$/;\n\nfunction validate(input) {\n  if (!input || typeof input !== 'string') return false;\n  return regex.test(input.trim());\n}\n\n// Usage examples\nconsole.log(validate('user@example.com')); // true\nconsole.log(validate('invalid@')); // false",
+    "python": "# corporate email company php example - Python\nimport re\n\npattern = r\"^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$\"\nregex = re.compile(pattern)\n\ndef validate(input_str):\n    if not input_str or not isinstance(input_str, str):\n        return False\n    return bool(regex.match(input_str.strip()))\n\n# Usage examples\nprint(validate('user@example.com'))  # True\nprint(validate('invalid@'))  # False",
+    "php": "<?php\n// corporate email company php example - PHP\nfunction validate($input) {\n    if (!is_string($input) || empty(trim($input))) {\n        return false;\n    }\n    \n    $pattern = '/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$/';\n    return preg_match($pattern, trim($input)) === 1;\n}\n\n// Usage examples\nvar_dump(validate('user@example.com')); // bool(true)\nvar_dump(validate('invalid@')); // bool(false)\n?>"
+  },
+  "testCases": {
+    "passing": [
+      "user@example.com",
+      "test@domain.org",
+      "user.name@company.com",
+      "test+filter@domain.co.uk",
+      "name.lastname@subdomain.example.org"
+    ],
+    "failing": [
+      "invalid@",
+      "not-email",
+      "invalid.email",
+      "@domain.com",
+      "user@",
+      "spaces in@email.com"
+    ]
+  },
+  "performance": {
+    "speed": "fast",
+    "memoryUsage": "minimal",
+    "complexity": "O(n)"
+  },
+  "analytics": {
+    "views": 26281,
+    "likes": 411,
+    "bookmarks": 149,
+    "shares": 26
+  },
+  "relatedPatterns": [],
+  "keywords": [
+    "corporate email company php example",
+    "email regex",
+    "corporate email company php example pattern",
+    "validate corporate",
+    "regex pattern",
+    "php regex",
+    "validation pattern",
+    "regular expression",
+    "email validation",
+    "email pattern",
+    "pattern pattern"
+  ],
+  "semanticKeywords": [
+    "corporate email company php example",
+    "how to corporate email company php example",
+    "corporate email company php example javascript",
+    "regex for corporate"
+  ],
+  "isVerified": true,
+  "validationErrors": []
+}

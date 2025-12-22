@@ -1,0 +1,42 @@
+{
+  "nextConfig": {
+    "compiler": {
+      "removeConsole": false
+    },
+    "experimental": {
+      "optimizePackageImports": [
+        "lucide-react",
+        "@devtools/ui"
+      ],
+      "turbo": {
+        "rules": {
+          "*.svg": {
+            "loaders": [
+              "@svgr/webpack"
+            ],
+            "as": "*.js"
+          }
+        }
+      }
+    }
+  },
+  "criticalCSS": {
+    "inline": true,
+    "minify": true,
+    "extract": true,
+    "dimensions": [
+      {
+        "width": 1200,
+        "height": 900
+      },
+      {
+        "width": 768,
+        "height": 1024
+      },
+      {
+        "width": 375,
+        "height": 667
+      }
+    ]
+  }
+}

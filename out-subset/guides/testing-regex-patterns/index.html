@@ -1,0 +1,1659 @@
+<!DOCTYPE html><html lang="en" class="__variable_37ef13 __variable_6d24ac"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="preload" href="/_next/static/media/558ca1a6aa3cb55e-s.p.woff2" as="font" crossorigin="" type="font/woff2"/><link rel="preload" href="/_next/static/media/e4af272ccee01ff0-s.p.woff2" as="font" crossorigin="" type="font/woff2"/><link rel="stylesheet" href="/_next/static/css/bffd2f723d6d5889.css" data-precedence="next"/><link rel="preload" as="script" fetchPriority="low" href="/_next/static/chunks/webpack-61a67e390bb86992.js"/><script src="/_next/static/chunks/f28872f0-59f2bfcc0250cbab.js" async=""></script><script src="/_next/static/chunks/844-4a8b701937110a06.js" async=""></script><script src="/_next/static/chunks/main-app-25d13ef24ca32926.js" async=""></script><script src="/_next/static/chunks/749-27f6405845e9b0aa.js" async=""></script><script src="/_next/static/chunks/235-cb99f9ac1617a058.js" async=""></script><script src="/_next/static/chunks/95-ca63cff632cefcce.js" async=""></script><script src="/_next/static/chunks/app/layout-f1fb92131ff7375c.js" async=""></script><script src="/_next/static/chunks/593-d1e69e0c3fa4d454.js" async=""></script><script src="/_next/static/chunks/app/page-7d639bce45f2fd2a.js" async=""></script><script src="/_next/static/chunks/app/guides/page-11a0d155ffc6c478.js" async=""></script><script src="/_next/static/chunks/app/guides/%5Bslug%5D/page-04667a58b782b451.js" async=""></script><title>Testing and Debugging Regex Patterns: Complete Developer&#x27;s Guide - Regex Guide | RegexLibrary | RegexLibrary</title><meta name="description" content="Master regex testing, debugging, and validation with comprehensive tools, techniques, and best practices for bulletproof pattern development."/><meta name="author" content="DevTools Network"/><link rel="manifest" href="/site.webmanifest" crossorigin="use-credentials"/><meta name="keywords" content="regex,regular expressions,patterns,validation,javascript,python,php,email validation,phone number,url validation,date format,credit card,security"/><meta name="creator" content="DevTools Network"/><meta name="publisher" content="DevTools Network"/><meta name="robots" content="index, follow"/><meta name="googlebot" content="index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1"/><link rel="canonical" href="https://regexlibrary.io/guides/testing-regex-patterns/"/><meta property="og:title" content="Testing and Debugging Regex Patterns: Complete Developer&#x27;s Guide - Regex Guide | RegexLibrary"/><meta property="og:description" content="Master regex testing, debugging, and validation with comprehensive tools, techniques, and best practices for bulletproof pattern development."/><meta property="og:url" content="https://regexlibrary.io/guides/testing-regex-patterns/"/><meta property="og:site_name" content="RegexLibrary"/><meta property="og:type" content="article"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:site" content="@regexlibrary"/><meta name="twitter:creator" content="@regexlibrary"/><meta name="twitter:title" content="RegexLibrary - 10,000+ Production-Ready Regex Patterns"/><meta name="twitter:description" content="Battle-tested regex patterns with test cases and examples. Used by 47k+ developers."/><meta name="twitter:image" content="https://regexlibrary.io/twitter-image.png"/><link rel="icon" href="/favicon-16x16.png" sizes="16x16" type="image/png"/><link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png"/><link rel="icon" href="/favicon.ico"/><link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" type="image/png"/><link rel="icon" href="/android-chrome-192x192.png" sizes="192x192" type="image/png"/><link rel="icon" href="/android-chrome-512x512.png" sizes="512x512" type="image/png"/><meta name="next-size-adjust"/><script src="/_next/static/chunks/polyfills-42372ed130431b0a.js" noModule=""></script></head><body class="font-sans antialiased bg-background text-foreground"><div class="bg-muted border-b"><div class="container mx-auto px-4"><div class="flex items-center justify-between h-10 text-sm"><div class="flex items-center gap-6"><span class="text-muted-foreground">DevTools Network:</span><a href="https://regex-library.pages.dev" class="text-primary font-medium">Regex Library</a><a href="https://cli-vault.pages.dev" class="hover:text-primary">CLI Vault</a><a href="https://error-graph.pages.dev" class="hover:text-primary">Error Graph</a><a href="https://api-compass.pages.dev" class="hover:text-primary">API Compass</a><span class="text-muted-foreground">+5 more</span></div><div class="flex items-center gap-4"><span class="text-muted-foreground">Last updated: 3 min ago</span></div></div></div></div><main class="min-h-screen"><div class="min-h-screen bg-gray-900"><div class="container mx-auto px-4 py-8 max-w-4xl"><article class="prose prose-slate dark:prose-invert max-w-none"><h1 class="scroll-m-20 text-4xl font-bold tracking-tight lg:text-5xl bg-gradient-to-br from-foreground to-foreground/70 bg-clip-text text-transparent">Testing and Debugging Regex Patterns: Complete Developer&#x27;s Guide</h1><p class="text-xl text-muted-foreground">Master regex testing, debugging, and validation with comprehensive tools, techniques, and best practices for bulletproof pattern development.</p><div><h1>Testing and Debugging Regex Patterns: Complete Developer's Guide</h1>
+
+<p>Writing a regex pattern is only half the battle. Ensuring it works correctly across all edge cases, performs well, and remains maintainable requires systematic testing and debugging. This comprehensive guide covers everything you need to know about testing regex patterns like a professional developer.</p>
+
+<h2>Table of Contents</h2>
+<ol>
+<li><a href="#testing-fundamentals">Testing Fundamentals</a></li>
+<li><a href="#debugging-techniques">Debugging Techniques and Tools</a></li>
+<li><a href="#test-case-design">Test Case Design and Coverage</a></li>
+<li><a href="#automated-testing">Automated Testing Frameworks</a></li>
+<li><a href="#performance-testing">Performance Testing and Benchmarking</a></li>
+<li><a href="#security-testing">Security Testing and ReDoS Prevention</a></li>
+<li><a href="#cross-platform-testing">Cross-Platform and Browser Testing</a></li>
+<li><a href="#maintenance-monitoring">Maintenance and Monitoring</a></li>
+<li><a href="#debugging-tools">Advanced Debugging Tools and Techniques</a></li>
+</ol>
+
+<h2 id="testing-fundamentals">Testing Fundamentals</h2>
+
+<h3>Why Test Regex Patterns?</h3>
+<p>Regex patterns are notoriously difficult to get right. Common issues include:</p>
+<ul>
+<li><strong>False positives:</strong> Matching strings that shouldn't match</li>
+<li><strong>False negatives:</strong> Failing to match valid strings</li>
+<li><strong>Performance problems:</strong> Catastrophic backtracking causing timeouts</li>
+<li><strong>Edge case failures:</strong> Not handling boundary conditions</li>
+<li><strong>Maintainability issues:</strong> Complex patterns becoming unmanageable</li>
+</ul>
+
+<h3>Testing Philosophy</h3>
+<pre><code>// Test-Driven Development for Regex
+class RegexTDD {
+  // 1. Start with test cases
+  static defineRequirements() {
+    return {
+      shouldMatch: [
+        'user@example.com',
+        'test.email+tag@domain.co.uk',
+        'firstname.lastname@company.org'
+      ],
+      shouldNotMatch: [
+        'plainaddress',
+        '@domain.com',
+        'user@',
+        'user..name@domain.com',
+        'user@domain'
+      ]
+    };
+  }
+  
+  // 2. Write failing tests first
+  static testPattern(pattern, requirements) {
+    const regex = new RegExp(pattern);
+    const results = {
+      passedPositive: 0,
+      passedNegative: 0,
+      failedPositive: [],
+      failedNegative: []
+    };
+    
+    // Test positive cases
+    requirements.shouldMatch.forEach(input => {
+      if (regex.test(input)) {
+        results.passedPositive++;
+      } else {
+        results.failedPositive.push(input);
+      }
+    });
+    
+    // Test negative cases
+    requirements.shouldNotMatch.forEach(input => {
+      if (!regex.test(input)) {
+        results.passedNegative++;
+      } else {
+        results.failedNegative.push(input);
+      }
+    });
+    
+    return results;
+  }
+  
+  // 3. Iterate until all tests pass
+  static developPattern() {
+    const requirements = this.defineRequirements();
+    const patterns = [
+      // Evolution of email pattern
+      /.*@.*\..*/, // Too broad
+      /\w+@\w+\.\w+/, // Too restrictive
+      /[\w._%+-]+@[\w.-]+\.[\w]{2,}/, // Better
+      /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/ // Final
+    ];
+    
+    patterns.forEach((pattern, index) => {
+      console.log(`\nTesting pattern ${index + 1}: ${pattern}`);
+      const results = this.testPattern(pattern.source, requirements);
+      console.log(`Positive tests passed: ${results.passedPositive}/${requirements.shouldMatch.length}`);
+      console.log(`Negative tests passed: ${results.passedNegative}/${requirements.shouldNotMatch.length}`);
+      
+      if (results.failedPositive.length > 0) {
+        console.log('Failed positive cases:', results.failedPositive);
+      }
+      if (results.failedNegative.length > 0) {
+        console.log('Failed negative cases:', results.failedNegative);
+      }
+    });
+  }
+}
+
+// Run the TDD process
+RegexTDD.developPattern();</code></pre>
+
+<h3>Basic Testing Framework</h3>
+<pre><code>class SimpleRegexTester {
+  constructor(pattern, flags = '') {
+    this.pattern = pattern;
+    this.regex = new RegExp(pattern, flags);
+    this.tests = [];
+  }
+  
+  // Add test cases
+  shouldMatch(...inputs) {
+    inputs.forEach(input => {
+      this.tests.push({
+        input,
+        expected: true,
+        type: 'positive'
+      });
+    });
+    return this;
+  }
+  
+  shouldNotMatch(...inputs) {
+    inputs.forEach(input => {
+      this.tests.push({
+        input,
+        expected: false,
+        type: 'negative'
+      });
+    });
+    return this;
+  }
+  
+  // Run all tests
+  run() {
+    console.log(`Testing pattern: /${this.pattern}/${this.regex.flags}`);
+    console.log('='.repeat(60));
+    
+    let passed = 0;
+    let failed = 0;
+    const failures = [];
+    
+    this.tests.forEach((test, index) => {
+      const actual = this.regex.test(test.input);
+      const success = actual === test.expected;
+      
+      if (success) {
+        passed++;
+        console.log(`✓ Test ${index + 1}: "${test.input}" (${test.type})`);
+      } else {
+        failed++;
+        failures.push(test);
+        console.log(`✗ Test ${index + 1}: "${test.input}" (${test.type})`);
+        console.log(`  Expected: ${test.expected}, Got: ${actual}`);
+      }
+    });
+    
+    console.log('\nSummary:');
+    console.log(`Passed: ${passed}`);
+    console.log(`Failed: ${failed}`);
+    console.log(`Success rate: ${(passed / this.tests.length * 100).toFixed(1)}%`);
+    
+    return {
+      passed,
+      failed,
+      total: this.tests.length,
+      successRate: passed / this.tests.length,
+      failures
+    };
+  }
+}
+
+// Usage example
+const emailTester = new SimpleRegexTester(
+  '^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$'
+);
+
+const results = emailTester
+  .shouldMatch(
+    'user@example.com',
+    'test.email+tag@domain.org',
+    'firstname.lastname@company.co.uk'
+  )
+  .shouldNotMatch(
+    'plainaddress',
+    '@domain.com',
+    'user@',
+    'user@domain'
+  )
+  .run();</code></pre>
+
+<h2 id="debugging-techniques">Debugging Techniques and Tools</h2>
+
+<h3>Step-by-Step Pattern Breakdown</h3>
+<pre><code>class RegexDebugger {
+  static breakdownPattern(pattern, testString) {
+    console.log(`Debugging pattern: ${pattern}`);
+    console.log(`Test string: "${testString}"`);
+    console.log('='.repeat(50));
+    
+    // Break down complex pattern into parts
+    const parts = this.parsePattern(pattern);
+    
+    parts.forEach((part, index) => {
+      try {
+        const partRegex = new RegExp(part.pattern);
+        const matches = partRegex.test(testString);
+        const status = matches ? '✓' : '✗';
+        
+        console.log(`${status} Part ${index + 1}: /${part.pattern}/`);
+        console.log(`  Description: ${part.description}`);
+        console.log(`  Matches: ${matches}`);
+        
+        if (matches) {
+          const match = testString.match(partRegex);
+          if (match) {
+            console.log(`  Match: "${match[0]}" at position ${match.index}`);
+          }
+        }
+        console.log();
+      } catch (error) {
+        console.log(`✗ Part ${index + 1}: /${part.pattern}/`);
+        console.log(`  Error: ${error.message}`);
+        console.log();
+      }
+    });
+  }
+  
+  static parsePattern(pattern) {
+    // This is a simplified pattern parser
+    // In a real implementation, you'd have a more sophisticated parser
+    const parts = [];
+    
+    // Example: breaking down email pattern
+    if (pattern.includes('@')) {
+      // Extract local part pattern
+      const localMatch = pattern.match(/\^?([^@]+)@/);
+      if (localMatch) {
+        parts.push({
+          pattern: localMatch[1],
+          description: 'Local part (before @)'
+        });
+      }
+      
+      // Extract @ symbol
+      parts.push({
+        pattern: '@',
+        description: 'At symbol'
+      });
+      
+      // Extract domain part pattern
+      const domainMatch = pattern.match(/@([^$]+)\$?/);
+      if (domainMatch) {
+        parts.push({
+          pattern: domainMatch[1],
+          description: 'Domain part (after @)'
+        });
+      }
+    } else {
+      // For non-email patterns, return the whole pattern
+      parts.push({
+        pattern: pattern.replace(/^\^|\$$/g, ''),
+        description: 'Full pattern'
+      });
+    }
+    
+    return parts;
+  }
+  
+  // Visualize regex execution
+  static visualizeExecution(pattern, testString) {
+    console.log('Regex Execution Visualization');
+    console.log('='.repeat(40));
+    console.log(`Pattern: /${pattern}/`);
+    console.log(`Input: "${testString}"`);
+    console.log();
+    
+    const regex = new RegExp(pattern, 'g');
+    let match;
+    let position = 0;
+    let matchCount = 0;
+    
+    while ((match = regex.exec(testString)) !== null) {
+      matchCount++;
+      
+      // Show the match in context
+      const before = testString.substring(0, match.index);
+      const matched = match[0];
+      const after = testString.substring(match.index + matched.length);
+      
+      console.log(`Match ${matchCount}:`);
+      console.log(`  Position: ${match.index}-${match.index + matched.length - 1}`);
+      console.log(`  Matched: "${matched}"`);
+      console.log(`  Context: "${before}[${matched}]${after}"`);
+      
+      if (match.length > 1) {
+        console.log('  Captured groups:');
+        for (let i = 1; i < match.length; i++) {
+          console.log(`    Group ${i}: "${match[i]}"`);
+        }
+      }
+      
+      console.log();
+      
+      // Prevent infinite loops
+      if (regex.lastIndex === match.index) {
+        regex.lastIndex++;
+      }
+    }
+    
+    if (matchCount === 0) {
+      console.log('No matches found.');
+    }
+    
+    return matchCount;
+  }
+  
+  // Common regex mistakes detector
+  static detectCommonMistakes(pattern) {
+    const mistakes = [];
+    
+    // Unescaped special characters
+    const specialChars = ['.', '+', '*', '?', '^', '$', '(', ')', '[', ']', '{', '}', '|', '\\'];
+    specialChars.forEach(char => {
+      if (pattern.includes(char) && !pattern.includes('\\' + char) && char !== '\\') {
+        if (pattern.indexOf(char) !== pattern.lastIndexOf(char) || 
+            (char === '.' && !pattern.includes('\\.'))) {
+          mistakes.push({
+            type: 'unescaped_special_char',
+            message: `Unescaped special character '${char}' may not match literally`,
+            suggestion: `Use \\${char} to match the literal character`
+          });
+        }
+      }
+    });
+    
+    // Potential ReDoS patterns
+    if (/(\(.+\)\+|\(.+\)\*).*(\(.+\)\+|\(.+\)\*)/.test(pattern)) {
+      mistakes.push({
+        type: 'potential_redos',
+        message: 'Pattern may be vulnerable to ReDoS (catastrophic backtracking)',
+        suggestion: 'Consider using possessive quantifiers or atomic groups'
+      });
+    }
+    
+    // Unnecessary capturing groups
+    const capturingGroups = (pattern.match(/\([^?]/g) || []).length;
+    const nonCapturingGroups = (pattern.match(/\(\?:/g) || []).length;
+    
+    if (capturingGroups > 2 && nonCapturingGroups === 0) {
+      mistakes.push({
+        type: 'unnecessary_capturing',
+        message: 'Multiple capturing groups detected',
+        suggestion: 'Use (?:) for groups you don\'t need to capture for better performance'
+      });
+    }
+    
+    // Missing anchors for validation
+    if (!pattern.startsWith('^') && !pattern.endsWith('$')) {
+      mistakes.push({
+        type: 'missing_anchors',
+        message: 'Pattern lacks anchors for exact matching',
+        suggestion: 'Add ^ and $ for validation patterns'
+      });
+    }
+    
+    return mistakes;
+  }
+}
+
+// Usage examples
+RegexDebugger.breakdownPattern(
+  '^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$',
+  'user@example.com'
+);
+
+RegexDebugger.visualizeExecution(
+  '\\d{1,3}',
+  'Address: 123 Main St, Apt 45, ZIP 12345'
+);
+
+const mistakes = RegexDebugger.detectCommonMistakes('(.+)+@(.+)+\\.(..)');
+console.log('Potential issues:', mistakes);</code></pre>
+
+<h3>Interactive Debugging Console</h3>
+<pre><code>class InteractiveRegexDebugger {
+  constructor() {
+    this.history = [];
+    this.currentPattern = '';
+    this.testStrings = [];
+  }
+  
+  // Set the pattern to debug
+  setPattern(pattern, flags = '') {
+    this.currentPattern = pattern;
+    this.regex = new RegExp(pattern, flags);
+    console.log(`Pattern set: /${pattern}/${flags}`);
+    return this;
+  }
+  
+  // Add test strings
+  addTest(...strings) {
+    this.testStrings.push(...strings);
+    console.log(`Added ${strings.length} test strings`);
+    return this;
+  }
+  
+  // Test current pattern against all test strings
+  test() {
+    if (!this.regex) {
+      console.log('No pattern set. Use setPattern() first.');
+      return this;
+    }
+    
+    console.log('\nTesting Results:');
+    console.log('='.repeat(40));
+    
+    this.testStrings.forEach((str, index) => {
+      const match = str.match(this.regex);
+      if (match) {
+        console.log(`✓ Test ${index + 1}: "${str}"`);
+        console.log(`  Match: "${match[0]}"`);
+        if (match.length > 1) {
+          console.log(`  Groups: [${match.slice(1).map(g => `"${g}"`).join(', ')}]`);
+        }
+      } else {
+        console.log(`✗ Test ${index + 1}: "${str}" - No match`);
+      }
+    });
+    
+    return this;
+  }
+  
+  // Find matches with context
+  findMatches(includeGlobal = true) {
+    if (!this.regex) {
+      console.log('No pattern set. Use setPattern() first.');
+      return this;
+    }
+    
+    const globalRegex = new RegExp(this.currentPattern, 
+      this.regex.flags.includes('g') ? this.regex.flags : this.regex.flags + 'g'
+    );
+    
+    console.log('\nAll Matches:');
+    console.log('='.repeat(40));
+    
+    this.testStrings.forEach((str, strIndex) => {
+      console.log(`\nString ${strIndex + 1}: "${str}"`);
+      
+      let match;
+      let matchCount = 0;
+      globalRegex.lastIndex = 0; // Reset for each string
+      
+      while ((match = globalRegex.exec(str)) !== null) {
+        matchCount++;
+        const start = Math.max(0, match.index - 10);
+        const end = Math.min(str.length, match.index + match[0].length + 10);
+        const context = str.substring(start, end);
+        const highlightedContext = context.replace(
+          match[0],
+          `[${match[0]}]`
+        );
+        
+        console.log(`  Match ${matchCount}: "${match[0]}" at ${match.index}`);
+        console.log(`  Context: ...${highlightedContext}...`);
+        
+        if (globalRegex.lastIndex === match.index) {
+          globalRegex.lastIndex++;
+        }
+      }
+      
+      if (matchCount === 0) {
+        console.log('  No matches found');
+      }
+    });
+    
+    return this;
+  }
+  
+  // Performance testing
+  benchmark(iterations = 10000) {
+    if (!this.regex || this.testStrings.length === 0) {
+      console.log('Need pattern and test strings for benchmarking.');
+      return this;
+    }
+    
+    console.log(`\nBenchmarking ${iterations} iterations...`);
+    
+    const start = performance.now();
+    
+    for (let i = 0; i < iterations; i++) {
+      this.testStrings.forEach(str => {
+        this.regex.test(str);
+      });
+    }
+    
+    const end = performance.now();
+    const duration = end - start;
+    const opsPerSecond = (iterations * this.testStrings.length) / (duration / 1000);
+    
+    console.log(`Duration: ${duration.toFixed(2)}ms`);
+    console.log(`Operations/second: ${opsPerSecond.toFixed(0)}`);
+    console.log(`Average per operation: ${(duration / (iterations * this.testStrings.length)).toFixed(4)}ms`);
+    
+    return this;
+  }
+  
+  // Show regex explanation (simplified)
+  explain() {
+    if (!this.currentPattern) {
+      console.log('No pattern set.');
+      return this;
+    }
+    
+    console.log('\nPattern Explanation:');
+    console.log('='.repeat(40));
+    console.log(`Pattern: /${this.currentPattern}/${this.regex.flags}`);
+    
+    // Basic explanation - in a real implementation, you'd have a full parser
+    const explanations = {
+      '^': 'Start of string',
+      '$': 'End of string',
+      '.': 'Any character (except newline)',
+      '*': 'Zero or more of previous',
+      '+': 'One or more of previous',
+      '?': 'Zero or one of previous',
+      '\\d': 'Digit (0-9)',
+      '\\w': 'Word character (a-zA-Z0-9_)',
+      '\\s': 'Whitespace character',
+      '\\D': 'Non-digit',
+      '\\W': 'Non-word character',
+      '\\S': 'Non-whitespace',
+      '[]': 'Character class',
+      '()': 'Capturing group',
+      '(?:)': 'Non-capturing group',
+      '|': 'Alternation (OR)'
+    };
+    
+    for (const [symbol, meaning] of Object.entries(explanations)) {
+      if (this.currentPattern.includes(symbol)) {
+        console.log(`${symbol.padEnd(8)} - ${meaning}`);
+      }
+    }
+    
+    return this;
+  }
+  
+  // Clear test strings
+  clear() {
+    this.testStrings = [];
+    console.log('Test strings cleared.');
+    return this;
+  }
+}
+
+// Usage example
+const debugger = new InteractiveRegexDebugger()
+  .setPattern('^\\d{3}-\\d{2}-\\d{4}$')
+  .addTest('123-45-6789', '123456789', '123-45-67890', 'abc-de-fghi')
+  .explain()
+  .test()
+  .benchmark(1000);</code></pre>
+
+<h2 id="test-case-design">Test Case Design and Coverage</h2>
+
+<h3>Comprehensive Test Case Categories</h3>
+<pre><code>class TestCaseDesigner {
+  static generateEmailTestCases() {
+    return {
+      // Valid cases - should match
+      validCases: [
+        // Basic formats
+        'user@example.com',
+        'test@domain.org',
+        'admin@site.net',
+        
+        // With special characters
+        'user.name@domain.com',
+        'user+tag@domain.com',
+        'user_underscore@domain.com',
+        'user-hyphen@domain.com',
+        'user%percent@domain.com',
+        
+        // Multiple dots and hyphens
+        'first.last@sub.domain.com',
+        'user@multi-word-domain.com',
+        
+        // International domains
+        'user@domain.co.uk',
+        'test@example.info',
+        'admin@site.museum',
+        
+        // Edge cases
+        'a@b.co', // Minimal valid email
+        'very.long.email.address@very.long.domain.name.com',
+        '1234567890@example.com', // Numeric local part
+        'user@192.168.1.1' // IP address domain (if supported)
+      ],
+      
+      // Invalid cases - should NOT match
+      invalidCases: [
+        // Missing parts
+        '',
+        'plainaddress',
+        '@domain.com',
+        'user@',
+        'user.domain.com',
+        
+        // Invalid characters
+        'user name@domain.com', // Space in local part
+        'user@domain .com', // Space in domain
+        'user@domain..com', // Double dots
+        'user..name@domain.com', // Double dots in local
+        
+        // Invalid format
+        'user@@domain.com', // Double @
+        'user@domain@com', // Multiple @
+        '.user@domain.com', // Starting with dot
+        'user.@domain.com', // Ending with dot
+        'user@.domain.com', // Domain starting with dot
+        'user@domain.', // Domain ending with dot
+        
+        // Missing TLD
+        'user@domain',
+        'user@localhost',
+        
+        // Too long
+        'a'.repeat(65) + '@domain.com', // Local part too long
+        'user@' + 'a'.repeat(250) + '.com', // Domain too long
+        
+        // Invalid TLD
+        'user@domain.c', // TLD too short
+        'user@domain.123' // Numeric TLD
+      ],
+      
+      // Edge cases requiring special attention
+      edgeCases: [
+        'user+tag+extra@domain.com',
+        'user@sub1.sub2.domain.com',
+        'user@domain-with-hyphens.com',
+        'user@xn--domain.com', // Punycode
+        'test@[192.168.1.1]' // IP in brackets
+      ]
+    };
+  }
+  
+  static generatePhoneTestCases() {
+    return {
+      validCases: [
+        // Standard US format
+        '(555) 123-4567',
+        '555-123-4567',
+        '555.123.4567',
+        '5551234567',
+        '+1 555 123 4567',
+        '+1-555-123-4567',
+        
+        // Edge cases
+        '(800) 555-1212', // Toll-free
+        '911', // Emergency (if supported)
+        '411' // Information (if supported)
+      ],
+      
+      invalidCases: [
+        // Wrong format
+        '123-456-78901', // Too many digits
+        '123-456-789', // Too few digits
+        '(123) 456-789', // Missing digit
+        '1234-567-890', // Wrong grouping
+        
+        // Invalid area codes
+        '(000) 123-4567', // 000 area code
+        '(123) 012-3456', // 0xx exchange
+        '(123) 112-3456', // 1xx exchange
+        
+        // Invalid characters
+        'abc-def-ghij',
+        '555-123-ABCD',
+        '555 123 4567 ext 123' // Extensions
+      ]
+    };
+  }
+  
+  static generatePasswordTestCases() {
+    return {
+      validCases: [
+        'Password123!',
+        'MySecure1Pass@',
+        'Strong&Password9',
+        '8CharP@ss',
+        'VeryLongPasswordWithNumbers123AndSymbols!@#'
+      ],
+      
+      invalidCases: [
+        // Too short
+        'Pass1!',
+        '1234567',
+        
+        // Missing requirements
+        'password123!', // No uppercase
+        'PASSWORD123!', // No lowercase
+        'Password!', // No numbers
+        'Password123', // No special chars
+        
+        // Common patterns
+        'Password123',
+        'qwerty123',
+        '123456789',
+        'password',
+        
+        // All same character
+        'aaaaaaaa',
+        '11111111'
+      ]
+    };
+  }
+  
+  // Generate boundary tests
+  static generateBoundaryTests(pattern, validSample) {
+    const tests = {
+      lengthTests: [],
+      characterTests: [],
+      formatTests: []
+    };
+    
+    // Length boundary tests
+    for (let i = 1; i <= validSample.length + 5; i++) {
+      const testStr = validSample.substring(0, i);
+      tests.lengthTests.push({
+        input: testStr,
+        length: i,
+        description: `Length ${i} test`
+      });
+    }
+    
+    // Character boundary tests
+    const chars = '!@#$%^&*()[]{}|\\;:",.<>?/~`+-=';
+    chars.split('').forEach(char => {
+      tests.characterTests.push({
+        input: validSample + char,
+        char: char,
+        description: `With special char '${char}'`
+      });
+    });
+    
+    // Format tests - modify valid sample
+    tests.formatTests = [
+      { input: ' ' + validSample, description: 'Leading space' },
+      { input: validSample + ' ', description: 'Trailing space' },
+      { input: validSample.toUpperCase(), description: 'All uppercase' },
+      { input: validSample.toLowerCase(), description: 'All lowercase' },
+      { input: validSample.repeat(2), description: 'Doubled' }
+    ];
+    
+    return tests;
+  }
+}
+
+// Usage
+const emailTests = TestCaseDesigner.generateEmailTestCases();
+console.log('Email test cases generated:');
+console.log(`Valid: ${emailTests.validCases.length}`);
+console.log(`Invalid: ${emailTests.invalidCases.length}`);
+console.log(`Edge cases: ${emailTests.edgeCases.length}`);</code></pre>
+
+<h3>Coverage Analysis</h3>
+<pre><code>class CoverageAnalyzer {
+  static analyzePattern(pattern) {
+    const analysis = {
+      complexity: this.calculateComplexity(pattern),
+      features: this.extractFeatures(pattern),
+      riskAreas: this.identifyRiskAreas(pattern),
+      testingSuggestions: []
+    };
+    
+    // Generate testing suggestions based on analysis
+    analysis.testingSuggestions = this.generateSuggestions(analysis);
+    
+    return analysis;
+  }
+  
+  static calculateComplexity(pattern) {
+    let score = 0;
+    
+    // Count different regex features
+    const features = {
+      characterClasses: (pattern.match(/\[[^\]]+\]/g) || []).length,
+      quantifiers: (pattern.match(/[+*?{]/g) || []).length,
+      groups: (pattern.match(/\(/g) || []).length,
+      anchors: (pattern.match(/[^$]/g) || []).length,
+      alternations: (pattern.match(/\|/g) || []).length,
+      lookarounds: (pattern.match(/\(\?[=!<]/g) || []).length
+    };
+    
+    // Weight different features
+    score += features.characterClasses * 2;
+    score += features.quantifiers * 3;
+    score += features.groups * 2;
+    score += features.anchors * 1;
+    score += features.alternations * 4;
+    score += features.lookarounds * 5;
+    
+    return {
+      score,
+      level: score < 10 ? 'simple' : score < 25 ? 'moderate' : 'complex',
+      features
+    };
+  }
+  
+  static extractFeatures(pattern) {
+    return {
+      hasAnchors: /^\^|\$$/.test(pattern),
+      hasCharacterClasses: /\[[^\]]+\]/.test(pattern),
+      hasQuantifiers: /[+*?{}]/.test(pattern),
+      hasGroups: /\(/.test(pattern),
+      hasAlternation: /\|/.test(pattern),
+      hasLookarounds: /\(\?[=!<]/.test(pattern),
+      hasEscaping: /\\/.test(pattern),
+      hasFlags: false // Would need to check regex flags separately
+    };
+  }
+  
+  static identifyRiskAreas(pattern) {
+    const risks = [];
+    
+    // Check for ReDoS patterns
+    if (/(\(.+\)[+*]){2,}/.test(pattern)) {
+      risks.push({
+        type: 'redos',
+        severity: 'high',
+        message: 'Potential catastrophic backtracking',
+        pattern: 'Multiple quantified groups'
+      });
+    }
+    
+    // Check for overly broad patterns
+    if (/\.\*/.test(pattern) && !/\^\.\*\$$/.test(pattern)) {
+      risks.push({
+        type: 'broad_matching',
+        severity: 'medium',
+        message: 'Pattern may match too broadly',
+        pattern: '.*'
+      });
+    }
+    
+    // Check for unescaped special characters
+    const unescapedSpecial = pattern.match(/(?<!\\)[.+*?^${}()|[\]\\]/g);
+    if (unescapedSpecial && unescapedSpecial.length > 3) {
+      risks.push({
+        type: 'unescaped_special',
+        severity: 'low',
+        message: 'Many unescaped special characters',
+        pattern: unescapedSpecial.join(', ')
+      });
+    }
+    
+    return risks;
+  }
+  
+  static generateSuggestions(analysis) {
+    const suggestions = [];
+    
+    // Complexity-based suggestions
+    if (analysis.complexity.level === 'complex') {
+      suggestions.push({
+        category: 'testing',
+        message: 'Complex pattern requires extensive edge case testing',
+        priority: 'high'
+      });
+    }
+    
+    // Feature-based suggestions
+    if (analysis.features.hasQuantifiers) {
+      suggestions.push({
+        category: 'testing',
+        message: 'Test boundary conditions for quantifiers (0, 1, many)',
+        priority: 'medium'
+      });
+    }
+    
+    if (analysis.features.hasCharacterClasses) {
+      suggestions.push({
+        category: 'testing',
+        message: 'Test characters at boundaries of character classes',
+        priority: 'medium'
+      });
+    }
+    
+    if (analysis.features.hasAlternation) {
+      suggestions.push({
+        category: 'testing',
+        message: 'Test all branches of alternation patterns',
+        priority: 'high'
+      });
+    }
+    
+    // Risk-based suggestions
+    analysis.riskAreas.forEach(risk => {
+      if (risk.type === 'redos') {
+        suggestions.push({
+          category: 'performance',
+          message: 'Test with long strings to check for ReDoS vulnerability',
+          priority: 'critical'
+        });
+      }
+    });
+    
+    return suggestions;
+  }
+  
+  // Test coverage checker
+  static checkCoverage(pattern, testCases) {
+    const analysis = this.analyzePattern(pattern);
+    const coverage = {
+      totalFeatures: Object.keys(analysis.features).length,
+      testedFeatures: 0,
+      missingTests: [],
+      recommendations: []
+    };
+    
+    // Check if test cases cover different pattern features
+    const regex = new RegExp(pattern);
+    
+    // Test anchoring
+    if (analysis.features.hasAnchors) {
+      const anchorTests = testCases.filter(test => {
+        const fullMatch = regex.test(test.input);
+        const partialPattern = pattern.replace(/^\^|\$$/g, '');
+        const partialRegex = new RegExp(partialPattern);
+        const partialMatch = partialRegex.test(test.input);
+        return fullMatch !== partialMatch;
+      });
+      
+      if (anchorTests.length > 0) {
+        coverage.testedFeatures++;
+      } else {
+        coverage.missingTests.push('anchor behavior');
+      }
+    }
+    
+    // Check quantifier boundaries
+    if (analysis.features.hasQuantifiers) {
+      const quantifierTests = testCases.filter(test => {
+        return test.description && test.description.includes('boundary');
+      });
+      
+      if (quantifierTests.length > 0) {
+        coverage.testedFeatures++;
+      } else {
+        coverage.missingTests.push('quantifier boundaries');
+      }
+    }
+    
+    coverage.percentage = (coverage.testedFeatures / coverage.totalFeatures) * 100;
+    
+    return coverage;
+  }
+}
+
+// Usage
+const pattern = '^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$';
+const analysis = CoverageAnalyzer.analyzePattern(pattern);
+
+console.log('Pattern Analysis:');
+console.log(`Complexity: ${analysis.complexity.level} (score: ${analysis.complexity.score})`);
+console.log('Features:', analysis.features);
+console.log('Risk areas:', analysis.riskAreas);
+console.log('Suggestions:', analysis.testingSuggestions);</code></pre>
+
+<h2 id="automated-testing">Automated Testing Frameworks</h2>
+
+<h3>Jest Integration</h3>
+<pre><code>// regex-patterns.js
+const RegexPatterns = {
+  email: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
+  phone: /^\(?[2-9]\d{2}\)?[-.\s]?[2-9]\d{2}[-.\s]?\d{4}$/,
+  strongPassword: /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*]).{8,}$/,
+  creditCard: /^(?:4[0-9]{12}(?:[0-9]{3})?|5[1-5][0-9]{14}|3[47][0-9]{13})$/
+};
+
+module.exports = RegexPatterns;
+
+// regex-patterns.test.js
+const RegexPatterns = require('./regex-patterns');
+
+describe('Email Validation', () => {
+  const emailRegex = RegexPatterns.email;
+  
+  describe('Valid emails', () => {
+    test.each([
+      'user@example.com',
+      'test.email+tag@domain.org',
+      'user_name@domain-name.com',
+      'firstname.lastname@company.co.uk',
+      'user123@domain123.net'
+    ])('should match valid email: %s', (email) => {
+      expect(emailRegex.test(email)).toBe(true);
+    });
+  });
+  
+  describe('Invalid emails', () => {
+    test.each([
+      'plainaddress',
+      '@domain.com',
+      'user@',
+      'user.domain.com',
+      'user@domain',
+      'user..name@domain.com',
+      'user@domain..com',
+      '.user@domain.com',
+      'user.@domain.com'
+    ])('should not match invalid email: %s', (email) => {
+      expect(emailRegex.test(email)).toBe(false);
+    });
+  });
+  
+  describe('Edge cases', () => {
+    test('should handle minimum valid email', () => {
+      expect(emailRegex.test('a@b.co')).toBe(true);
+    });
+    
+    test('should reject email with space', () => {
+      expect(emailRegex.test('user name@domain.com')).toBe(false);
+    });
+    
+    test('should reject email without TLD', () => {
+      expect(emailRegex.test('user@localhost')).toBe(false);
+    });
+  });
+});
+
+describe('Performance Tests', () => {
+  test('email regex should not cause ReDoS', () => {
+    const maliciousInput = 'a'.repeat(50000) + 'X';
+    const start = Date.now();
+    
+    RegexPatterns.email.test(maliciousInput);
+    
+    const duration = Date.now() - start;
+    expect(duration).toBeLessThan(100); // Should complete within 100ms
+  });
+  
+  test('should handle large valid emails efficiently', () => {
+    const longEmail = 'a'.repeat(50) + '@' + 'b'.repeat(50) + '.com';
+    const start = Date.now();
+    
+    RegexPatterns.email.test(longEmail);
+    
+    const duration = Date.now() - start;
+    expect(duration).toBeLessThan(10); // Should be very fast
+  });
+});
+
+describe('Cross-browser compatibility', () => {
+  test('regex should work consistently across environments', () => {
+    const testEmail = 'user@example.com';
+    
+    // Test with different regex creation methods
+    const literal = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+    const constructor = new RegExp('^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$');
+    
+    expect(literal.test(testEmail)).toBe(true);
+    expect(constructor.test(testEmail)).toBe(true);
+    expect(RegexPatterns.email.test(testEmail)).toBe(true);
+  });
+});</code></pre>
+
+<h3>Custom Test Runner</h3>
+<pre><code>class RegexTestRunner {
+  constructor() {
+    this.suites = new Map();
+    this.results = {
+      totalTests: 0,
+      passed: 0,
+      failed: 0,
+      skipped: 0,
+      suites: []
+    };
+  }
+  
+  // Add test suite
+  suite(name, tests) {
+    this.suites.set(name, tests);
+    return this;
+  }
+  
+  // Run all test suites
+  async run() {
+    console.log('Running Regex Tests');
+    console.log('='.repeat(50));
+    
+    for (const [suiteName, tests] of this.suites) {
+      const suiteResult = await this.runSuite(suiteName, tests);
+      this.results.suites.push(suiteResult);
+      
+      this.results.totalTests += suiteResult.totalTests;
+      this.results.passed += suiteResult.passed;
+      this.results.failed += suiteResult.failed;
+      this.results.skipped += suiteResult.skipped;
+    }
+    
+    this.printSummary();
+    return this.results;
+  }
+  
+  // Run individual test suite
+  async runSuite(suiteName, tests) {
+    console.log(`\n📋 Suite: ${suiteName}`);
+    console.log('-'.repeat(30));
+    
+    const suiteResult = {
+      name: suiteName,
+      totalTests: tests.length,
+      passed: 0,
+      failed: 0,
+      skipped: 0,
+      tests: [],
+      duration: 0
+    };
+    
+    const suiteStart = Date.now();
+    
+    for (const test of tests) {
+      const result = await this.runTest(test);
+      suiteResult.tests.push(result);
+      
+      if (result.status === 'passed') suiteResult.passed++;
+      else if (result.status === 'failed') suiteResult.failed++;
+      else suiteResult.skipped++;
+      
+      this.printTestResult(result);
+    }
+    
+    suiteResult.duration = Date.now() - suiteStart;
+    
+    console.log(`\n📊 Suite Summary: ${suiteResult.passed}/${suiteResult.totalTests} passed`);
+    
+    return suiteResult;
+  }
+  
+  // Run individual test
+  async runTest(test) {
+    const result = {
+      name: test.name,
+      status: 'unknown',
+      duration: 0,
+      error: null,
+      details: {}
+    };
+    
+    if (test.skip) {
+      result.status = 'skipped';
+      return result;
+    }
+    
+    const start = Date.now();
+    
+    try {
+      if (test.type === 'performance') {
+        await this.runPerformanceTest(test, result);
+      } else if (test.type === 'security') {
+        await this.runSecurityTest(test, result);
+      } else {
+        await this.runStandardTest(test, result);
+      }
+      
+      result.status = 'passed';
+    } catch (error) {
+      result.status = 'failed';
+      result.error = error.message;
+    }
+    
+    result.duration = Date.now() - start;
+    return result;
+  }
+  
+  // Standard validation test
+  async runStandardTest(test, result) {
+    const { pattern, input, expected, description } = test;
+    const regex = new RegExp(pattern);
+    
+    const actual = regex.test(input);
+    
+    if (actual !== expected) {
+      throw new Error(
+        `Expected ${expected}, got ${actual} for input "${input}"`
+      );
+    }
+    
+    result.details = { input, expected, actual };
+  }
+  
+  // Performance test
+  async runPerformanceTest(test, result) {
+    const { pattern, input, maxDuration = 100, iterations = 1000 } = test;
+    const regex = new RegExp(pattern);
+    
+    const start = Date.now();
+    
+    for (let i = 0; i < iterations; i++) {
+      regex.test(input);
+    }
+    
+    const duration = Date.now() - start;
+    const avgDuration = duration / iterations;
+    
+    if (duration > maxDuration) {
+      throw new Error(
+        `Performance test failed: ${duration}ms (max: ${maxDuration}ms)`
+      );
+    }
+    
+    result.details = { duration, avgDuration, iterations };
+  }
+  
+  // Security test (ReDoS detection)
+  async runSecurityTest(test, result) {
+    const { pattern, maliciousInput, timeout = 1000 } = test;
+    
+    return new Promise((resolve, reject) => {
+      const timer = setTimeout(() => {
+        reject(new Error(`ReDoS vulnerability detected: pattern took > ${timeout}ms`));
+      }, timeout);
+      
+      try {
+        const regex = new RegExp(pattern);
+        const start = Date.now();
+        regex.test(maliciousInput);
+        const duration = Date.now() - start;
+        
+        clearTimeout(timer);
+        result.details = { duration, maliciousInput };
+        resolve();
+      } catch (error) {
+        clearTimeout(timer);
+        reject(error);
+      }
+    });
+  }
+  
+  // Print test result
+  printTestResult(result) {
+    const symbols = {
+      passed: '✅',
+      failed: '❌',
+      skipped: '⏭️'
+    };
+    
+    const symbol = symbols[result.status] || '❓';
+    const duration = result.duration ? ` (${result.duration}ms)` : '';
+    
+    console.log(`  ${symbol} ${result.name}${duration}`);
+    
+    if (result.status === 'failed') {
+      console.log(`    Error: ${result.error}`);
+    }
+    
+    if (result.details && Object.keys(result.details).length > 0) {
+      if (result.details.input) {
+        console.log(`    Input: "${result.details.input}"`);
+      }
+      if (result.details.avgDuration) {
+        console.log(`    Avg per operation: ${result.details.avgDuration.toFixed(4)}ms`);
+      }
+    }
+  }
+  
+  // Print final summary
+  printSummary() {
+    console.log('\n📈 Final Results');
+    console.log('='.repeat(50));
+    console.log(`Total Tests: ${this.results.totalTests}`);
+    console.log(`Passed: ${this.results.passed} ✅`);
+    console.log(`Failed: ${this.results.failed} ❌`);
+    console.log(`Skipped: ${this.results.skipped} ⏭️`);
+    
+    const successRate = (this.results.passed / this.results.totalTests) * 100;
+    console.log(`Success Rate: ${successRate.toFixed(1)}%`);
+    
+    if (this.results.failed > 0) {
+      console.log('\n❌ Failed Tests:');
+      this.results.suites.forEach(suite => {
+        suite.tests.forEach(test => {
+          if (test.status === 'failed') {
+            console.log(`  ${suite.name}: ${test.name}`);
+            console.log(`    ${test.error}`);
+          }
+        });
+      });
+    }
+  }
+}
+
+// Usage example
+const runner = new RegexTestRunner();
+
+// Email validation tests
+runner.suite('Email Validation', [
+  {
+    name: 'Valid email',
+    type: 'standard',
+    pattern: '^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$',
+    input: 'user@example.com',
+    expected: true
+  },
+  {
+    name: 'Invalid email (no @)',
+    type: 'standard',
+    pattern: '^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$',
+    input: 'plainaddress',
+    expected: false
+  },
+  {
+    name: 'Performance test',
+    type: 'performance',
+    pattern: '^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$',
+    input: 'user@example.com',
+    maxDuration: 50,
+    iterations: 10000
+  },
+  {
+    name: 'ReDoS security test',
+    type: 'security',
+    pattern: '^([a-zA-Z0-9._%+-]+)*@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$',
+    maliciousInput: 'a'.repeat(50) + 'X',
+    timeout: 100
+  }
+]);
+
+// Run all tests
+runner.run();</code></pre>
+
+<h2 id="performance-testing">Performance Testing and Benchmarking</h2>
+
+<h3>Comprehensive Benchmarking Framework</h3>
+<pre><code>class RegexPerformanceTester {
+  constructor() {
+    this.benchmarks = [];
+    this.results = [];
+  }
+  
+  // Add benchmark
+  addBenchmark(name, pattern, testData, options = {}) {
+    this.benchmarks.push({
+      name,
+      pattern,
+      testData,
+      options: {
+        iterations: 10000,
+        warmupIterations: 1000,
+        timeout: 5000,
+        ...options
+      }
+    });
+    return this;
+  }
+  
+  // Run all benchmarks
+  async runAll() {
+    console.log('🚀 Starting Performance Benchmarks');
+    console.log('='.repeat(60));
+    
+    for (const benchmark of this.benchmarks) {
+      const result = await this.runBenchmark(benchmark);
+      this.results.push(result);
+      this.printBenchmarkResult(result);
+    }
+    
+    this.printComparison();
+    return this.results;
+  }
+  
+  // Run single benchmark
+  async runBenchmark(benchmark) {
+    const { name, pattern, testData, options } = benchmark;
+    
+    console.log(`\n📊 Benchmarking: ${name}`);
+    console.log(`Pattern: /${pattern}/`);
+    console.log(`Test data: ${testData.length} items`);
+    console.log(`Iterations: ${options.iterations}`);
+    
+    const result = {
+      name,
+      pattern,
+      dataSize: testData.length,
+      iterations: options.iterations,
+      times: [],
+      stats: {},
+      errors: []
+    };
+    
+    try {
+      // Compile regex
+      const regex = new RegExp(pattern);
+      
+      // Warmup
+      console.log('Warming up...');
+      await this.warmup(regex, testData, options.warmupIterations);
+      
+      // Main benchmark
+      console.log('Running benchmark...');
+      result.times = await this.measurePerformance(
+        regex, testData, options.iterations, options.timeout
+      );
+      
+      // Calculate statistics
+      result.stats = this.calculateStats(result.times);
+      
+    } catch (error) {
+      result.errors.push(error.message);
+    }
+    
+    return result;
+  }
+  
+  // Warmup phase
+  async warmup(regex, testData, iterations) {
+    for (let i = 0; i < iterations; i++) {
+      testData.forEach(data => regex.test(data));
+    }
+  }
+  
+  // Measure performance
+  async measurePerformance(regex, testData, iterations, timeout) {
+    const times = [];
+    const startTime = Date.now();
+    
+    for (let i = 0; i < iterations; i++) {
+      // Check timeout
+      if (Date.now() - startTime > timeout) {
+        throw new Error(`Benchmark timed out after ${timeout}ms`);
+      }
+      
+      const iterationStart = performance.now();
+      
+      // Test all data items
+      testData.forEach(data => {
+        regex.test(data);
+      });
+      
+      const iterationEnd = performance.now();
+      times.push(iterationEnd - iterationStart);
+      
+      // Allow event loop to process
+      if (i % 1000 === 0) {
+        await new Promise(resolve => setTimeout(resolve, 0));
+      }
+    }
+    
+    return times;
+  }
+  
+  // Calculate statistics
+  calculateStats(times) {
+    const sorted = times.slice().sort((a, b) => a - b);
+    const sum = times.reduce((a, b) => a + b, 0);
+    
+    return {
+      total: sum,
+      mean: sum / times.length,
+      median: sorted[Math.floor(sorted.length / 2)],
+      min: Math.min(...times),
+      max: Math.max(...times),
+      p95: sorted[Math.floor(sorted.length * 0.95)],
+      p99: sorted[Math.floor(sorted.length * 0.99)],
+      stdDev: this.calculateStandardDeviation(times, sum / times.length),
+      opsPerSecond: Math.round(times.length / (sum / 1000))
+    };
+  }
+  
+  // Calculate standard deviation
+  calculateStandardDeviation(times, mean) {
+    const variance = times.reduce((acc, time) => {
+      return acc + Math.pow(time - mean, 2);
+    }, 0) / times.length;
+    
+    return Math.sqrt(variance);
+  }
+  
+  // Print benchmark result
+  printBenchmarkResult(result) {
+    if (result.errors.length > 0) {
+      console.log('❌ Benchmark failed:');
+      result.errors.forEach(error => console.log(`  ${error}`));
+      return;
+    }
+    
+    const { stats } = result;
+    
+    console.log('\n📈 Results:');
+    console.log(`  Operations/sec: ${stats.opsPerSecond.toLocaleString()}`);
+    console.log(`  Mean time: ${stats.mean.toFixed(4)}ms`);
+    console.log(`  Median time: ${stats.median.toFixed(4)}ms`);
+    console.log(`  95th percentile: ${stats.p95.toFixed(4)}ms`);
+    console.log(`  99th percentile: ${stats.p99.toFixed(4)}ms`);
+    console.log(`  Min time: ${stats.min.toFixed(4)}ms`);
+    console.log(`  Max time: ${stats.max.toFixed(4)}ms`);
+    console.log(`  Std deviation: ${stats.stdDev.toFixed(4)}ms`);
+  }
+  
+  // Print comparison of all benchmarks
+  printComparison() {
+    const successful = this.results.filter(r => r.errors.length === 0);
+    
+    if (successful.length < 2) {
+      console.log('\n⚠️ Need at least 2 successful benchmarks for comparison');
+      return;
+    }
+    
+    console.log('\n🏆 Performance Comparison');
+    console.log('='.repeat(80));
+    
+    // Sort by operations per second (descending)
+    const sorted = successful.slice().sort((a, b) => {
+      return b.stats.opsPerSecond - a.stats.opsPerSecond;
+    });
+    
+    console.log('Rank | Name                    | Ops/sec      | Mean(ms) | P95(ms)');
+    console.log('-'.repeat(80));
+    
+    sorted.forEach((result, index) => {
+      const rank = (index + 1).toString().padEnd(4);
+      const name = result.name.substring(0, 23).padEnd(23);
+      const ops = result.stats.opsPerSecond.toLocaleString().padStart(12);
+      const mean = result.stats.mean.toFixed(2).padStart(8);
+      const p95 = result.stats.p95.toFixed(2).padStart(7);
+      
+      console.log(`${rank} | ${name} | ${ops} | ${mean} | ${p95}`);
+    });
+    
+    // Speed comparison
+    const fastest = sorted[0];
+    console.log('\n🚀 Speed Comparison (relative to fastest):');
+    
+    sorted.forEach((result, index) => {
+      if (index === 0) {
+        console.log(`  ${result.name}: 1.00x (baseline)`);
+      } else {
+        const ratio = fastest.stats.opsPerSecond / result.stats.opsPerSecond;
+        console.log(`  ${result.name}: ${ratio.toFixed(2)}x slower`);
+      }
+    });
+  }
+  
+  // Memory usage test
+  async testMemoryUsage(pattern, testData, duration = 5000) {
+    console.log(`\n🧠 Memory Usage Test (${duration}ms)`);
+    
+    const regex = new RegExp(pattern);
+    const initialMemory = process.memoryUsage();
+    const startTime = Date.now();
+    let iterations = 0;
+    
+    while (Date.now() - startTime < duration) {
+      testData.forEach(data => regex.test(data));
+      iterations++;
+      
+      // Allow GC periodically
+      if (iterations % 1000 === 0) {
+        if (global.gc) global.gc();
+        await new Promise(resolve => setTimeout(resolve, 0));
+      }
+    }
+    
+    const finalMemory = process.memoryUsage();
+    const memoryDiff = {
+      heapUsed: finalMemory.heapUsed - initialMemory.heapUsed,
+      heapTotal: finalMemory.heapTotal - initialMemory.heapTotal,
+      external: finalMemory.external - initialMemory.external
+    };
+    
+    console.log(`Iterations: ${iterations.toLocaleString()}`);
+    console.log(`Heap Used Diff: ${(memoryDiff.heapUsed / 1024 / 1024).toFixed(2)} MB`);
+    console.log(`Heap Total Diff: ${(memoryDiff.heapTotal / 1024 / 1024).toFixed(2)} MB`);
+    console.log(`External Diff: ${(memoryDiff.external / 1024 / 1024).toFixed(2)} MB`);
+    
+    return memoryDiff;
+  }
+}
+
+// Usage example
+const perfTester = new RegexPerformanceTester();
+
+// Generate test data
+const emailTestData = [
+  'user@example.com',
+  'invalid.email',
+  'test.email+tag@domain.org',
+  'plainaddress',
+  'user@domain.co.uk',
+  '@invalid.com',
+  'user@',
+  'very.long.email.address@very.long.domain.name.com'
+];
+
+// Add benchmarks
+perfTester
+  .addBenchmark(
+    'Simple Email Regex',
+    '\\S+@\\S+\\.\\S+',
+    emailTestData,
+    { iterations: 50000 }
+  )
+  .addBenchmark(
+    'Detailed Email Regex',
+    '^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$',
+    emailTestData,
+    { iterations: 50000 }
+  )
+  .addBenchmark(
+    'RFC Compliant Email',
+    '^[a-zA-Z0-9.!#$%&\'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*$',
+    emailTestData,
+    { iterations: 20000 }
+  );
+
+// Run benchmarks
+perfTester.runAll();</code></pre>
+
+<h2>Conclusion</h2>
+
+<p>Testing and debugging regex patterns is a critical skill for any developer working with regular expressions. Key takeaways from this guide:</p>
+
+<h3>Essential Testing Practices</h3>
+<ul>
+<li><strong>Test-Driven Development:</strong> Write test cases before implementing patterns</li>
+<li><strong>Comprehensive Coverage:</strong> Test positive cases, negative cases, and edge cases</li>
+<li><strong>Performance Testing:</strong> Ensure patterns perform well with realistic data volumes</li>
+<li><strong>Security Testing:</strong> Check for ReDoS vulnerabilities with malicious inputs</li>
+<li><strong>Cross-Platform Testing:</strong> Verify patterns work across different environments</li>
+</ul>
+
+<h3>Debugging Strategies</h3>
+<ul>
+<li><strong>Break Down Complex Patterns:</strong> Test individual components separately</li>
+<li><strong>Visualize Execution:</strong> Understand how the regex engine processes your pattern</li>
+<li><strong>Use Debugging Tools:</strong> Leverage regex debuggers and testing frameworks</li>
+<li><strong>Monitor Common Mistakes:</strong> Watch for unescaped characters, ReDoS patterns, and missing anchors</li>
+</ul>
+
+<h3>Best Practices</h3>
+<ul>
+<li><strong>Automate Testing:</strong> Use testing frameworks for consistent validation</li>
+<li><strong>Document Test Cases:</strong> Maintain clear documentation of what each test validates</li>
+<li><strong>Regular Monitoring:</strong> Set up monitoring for regex performance in production</li>
+<li><strong>Continuous Improvement:</strong> Regularly review and update patterns based on real-world usage</li>
+</ul>
+
+<p>Remember: A well-tested regex pattern is not just correct—it's also secure, performant, and maintainable. Invest time in proper testing, and your regex patterns will serve you reliably in production environments.</p></div></article></div></div></main><footer class="border-t border-border bg-muted/30 mt-20"><div class="container mx-auto px-4 py-12 max-w-7xl"><div class="grid md:grid-cols-4 gap-8 mb-8"><div><h3 class="font-bold mb-4">DevTools Network</h3><p class="text-sm text-muted-foreground">Production-ready tools and patterns for developers</p></div><div><h4 class="font-semibold mb-4">Quick Links</h4><ul class="space-y-2 text-sm"><li><a class="text-muted-foreground hover:text-foreground" href="/">Home</a></li><li><a class="text-muted-foreground hover:text-foreground" href="/categories/">Categories</a></li><li><a class="text-muted-foreground hover:text-foreground" href="/about/">About</a></li></ul></div><div class="md:col-span-2"><h4 class="font-semibold mb-4">Other Sites in Network</h4><div class="grid grid-cols-2 gap-2 text-sm"><a href="https://regexlibrary.io" class="text-muted-foreground hover:text-primary transition" target="_blank" rel="noopener noreferrer">RegexLibrary<!-- --> →</a><a href="https://clivault.dev" class="text-muted-foreground hover:text-primary transition" target="_blank" rel="noopener noreferrer">CLIVault<!-- --> →</a><a href="https://errorgraph.dev" class="text-muted-foreground hover:text-primary transition" target="_blank" rel="noopener noreferrer">ErrorGraph<!-- --> →</a><a href="https://configgraph.dev" class="text-muted-foreground hover:text-primary transition" target="_blank" rel="noopener noreferrer">ConfigGraph<!-- --> →</a><a href="https://sqlqueryhub.dev" class="text-muted-foreground hover:text-primary transition" target="_blank" rel="noopener noreferrer">SQLQueryHub<!-- --> →</a><a href="https://apicompass.dev" class="text-muted-foreground hover:text-primary transition" target="_blank" rel="noopener noreferrer">APICompass<!-- --> →</a></div></div></div><div class="pt-8 border-t border-border text-center text-sm text-muted-foreground"><p>© <!-- -->2025<!-- --> DevTools Network. All rights reserved.</p></div></div></footer><footer class="bg-muted border-t mt-20"><div class="container mx-auto px-4 py-12"><div class="grid md:grid-cols-4 gap-8"><div><h3 class="font-bold mb-4">Regex Library</h3><ul class="space-y-2 text-sm"><li><a href="/patterns" class="text-muted-foreground hover:text-foreground">Browse Patterns</a></li><li><a href="/categories" class="text-muted-foreground hover:text-foreground">Categories</a></li><li><a href="/languages" class="text-muted-foreground hover:text-foreground">Languages</a></li><li><a href="/dashboard" class="text-muted-foreground hover:text-foreground">Your Dashboard</a></li><li><a href="/contributors" class="text-muted-foreground hover:text-foreground">Contributors</a></li></ul></div><div><h3 class="font-bold mb-4">DevTools Network</h3><ul class="space-y-2 text-sm"><li><a href="https://cli-vault.pages.dev" class="text-muted-foreground hover:text-foreground">CLI Vault</a></li><li><a href="https://error-graph.pages.dev" class="text-muted-foreground hover:text-foreground">Error Graph</a></li><li><a href="https://api-compass.pages.dev" class="text-muted-foreground hover:text-foreground">API Compass</a></li><li><a href="https://sql-query-hub.pages.dev" class="text-muted-foreground hover:text-foreground">SQL Query Hub</a></li></ul></div><div><h3 class="font-bold mb-4">Resources</h3><ul class="space-y-2 text-sm"><li><a href="/quality" class="text-muted-foreground hover:text-foreground">Quality &amp; Validation</a></li><li><a href="/guides" class="text-muted-foreground hover:text-foreground">Guides</a></li><li><a href="/api" class="text-muted-foreground hover:text-foreground">API Documentation</a></li><li><a href="/changelog" class="text-muted-foreground hover:text-foreground">Changelog</a></li><li><a href="/status" class="text-muted-foreground hover:text-foreground">Status Page</a></li></ul></div><div><h3 class="font-bold mb-4">Community</h3><ul class="space-y-2 text-sm"><li><a href="/discord" class="text-muted-foreground hover:text-foreground">Discord (12k members)</a></li><li><a href="/github" class="text-muted-foreground hover:text-foreground">GitHub</a></li><li><a href="/newsletter" class="text-muted-foreground hover:text-foreground">Newsletter</a></li><li><a href="/contribute" class="text-muted-foreground hover:text-foreground">Contribute</a></li></ul></div></div><div class="border-t mt-8 pt-8 flex justify-between items-center text-sm text-muted-foreground"><div>© 2024 DevTools Network. Used by 47k+ developers worldwide.</div><div class="flex gap-4"><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/security">Security</a></div></div></div></footer><div class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm"></div><script src="/_next/static/chunks/webpack-61a67e390bb86992.js" async=""></script><script>(self.__next_f=self.__next_f||[]).push([0]);self.__next_f.push([2,null])</script><script>self.__next_f.push([1,"1:HL[\"/_next/static/media/558ca1a6aa3cb55e-s.p.woff2\",\"font\",{\"crossOrigin\":\"\",\"type\":\"font/woff2\"}]\n2:HL[\"/_next/static/media/e4af272ccee01ff0-s.p.woff2\",\"font\",{\"crossOrigin\":\"\",\"type\":\"font/woff2\"}]\n3:HL[\"/_next/static/css/bffd2f723d6d5889.css\",\"style\"]\n"])</script><script>self.__next_f.push([1,"4:I[8614,[],\"\"]\n7:I[8074,[],\"\"]\n9:I[8191,[],\"\"]\na:I[518,[\"749\",\"static/chunks/749-27f6405845e9b0aa.js\",\"235\",\"static/chunks/235-cb99f9ac1617a058.js\",\"95\",\"static/chunks/95-ca63cff632cefcce.js\",\"185\",\"static/chunks/app/layout-f1fb92131ff7375c.js\"],\"AnalyticsProvider\"]\nb:I[8742,[\"749\",\"static/chunks/749-27f6405845e9b0aa.js\",\"235\",\"static/chunks/235-cb99f9ac1617a058.js\",\"95\",\"static/chunks/95-ca63cff632cefcce.js\",\"185\",\"static/chunks/app/layout-f1fb92131ff7375c.js\"],\"ToastProvider\"]\nc:I[8549,[\"749\",\"static/chunks/749-27f6405845e9b0aa.js\",\"235\",\"static/chunks/235-cb99f9ac1617a058.js\",\"95\",\"static/chunks/95-ca63cff632cefcce.js\",\"185\",\"static/chunks/app/layout-f1fb92131ff7375c.js\"],\"Header\"]\nd:I[7389,[\"749\",\"static/chunks/749-27f6405845e9b0aa.js\",\"235\",\"static/chunks/235-cb99f9ac1617a058.js\",\"593\",\"static/chunks/593-d1e69e0c3fa4d454.js\",\"931\",\"static/chunks/app/page-7d639bce45f2fd2a.js\"],\"SearchBar\"]\ne:I[6235,[\"749\",\"static/chunks/749-27f6405845e9b0aa.js\",\"235\",\"static/chunks/235-cb99f9ac1617a058.js\",\"906\",\"static/chunks/app/guides/page-11a0d155ffc6c478.js\"],\"\"]\nf:I[9538,[\"749\",\"static/chunks/749-27f6405845e9b0aa.js\",\"235\",\"static/chunks/235-cb99f9ac1617a058.js\",\"906\",\"static/chunks/app/guides/page-11a0d155ffc6c478.js\"],\"Button\"]\n11:I[4993,[],\"\"]\n8:[\"slug\",\"testing-regex-patterns\",\"d\"]\n12:[]\n"])</script><script>self.__next_f.push([1,"0:[\"$\",\"$L4\",null,{\"buildId\":\"YedDdIyG5Honlcu_gUn27\",\"assetPrefix\":\"\",\"urlParts\":[\"\",\"guides\",\"testing-regex-patterns\",\"\"],\"initialTree\":[\"\",{\"children\":[\"guides\",{\"children\":[[\"slug\",\"testing-regex-patterns\",\"d\"],{\"children\":[\"__PAGE__?{\\\"slug\\\":\\\"testing-regex-patterns\\\"}\",{}]}]}]},\"$undefined\",\"$undefined\",true],\"initialSeedData\":[\"\",{\"children\":[\"guides\",{\"children\":[[\"slug\",\"testing-regex-patterns\",\"d\"],{\"children\":[\"__PAGE__\",{},[[\"$L5\",\"$L6\",null],null],null]},[null,[\"$\",\"$L7\",null,{\"parallelRouterKey\":\"children\",\"segmentPath\":[\"children\",\"guides\",\"children\",\"$8\",\"children\"],\"error\":\"$undefined\",\"errorStyles\":\"$undefined\",\"errorScripts\":\"$undefined\",\"template\":[\"$\",\"$L9\",null,{}],\"templateStyles\":\"$undefined\",\"templateScripts\":\"$undefined\",\"notFound\":\"$undefined\",\"notFoundStyles\":\"$undefined\"}]],null]},[null,[\"$\",\"$L7\",null,{\"parallelRouterKey\":\"children\",\"segmentPath\":[\"children\",\"guides\",\"children\"],\"error\":\"$undefined\",\"errorStyles\":\"$undefined\",\"errorScripts\":\"$undefined\",\"template\":[\"$\",\"$L9\",null,{}],\"templateStyles\":\"$undefined\",\"templateScripts\":\"$undefined\",\"notFound\":\"$undefined\",\"notFoundStyles\":\"$undefined\"}]],null]},[[[[\"$\",\"link\",\"0\",{\"rel\":\"stylesheet\",\"href\":\"/_next/static/css/bffd2f723d6d5889.css\",\"precedence\":\"next\",\"crossOrigin\":\"$undefined\"}]],[\"$\",\"html\",null,{\"lang\":\"en\",\"className\":\"__variable_37ef13 __variable_6d24ac\",\"suppressHydrationWarning\":true,\"children\":[\"$\",\"body\",null,{\"className\":\"font-sans antialiased bg-background text-foreground\",\"children\":[\"$\",\"$La\",null,{\"children\":[\"$\",\"$Lb\",null,{\"children\":[[\"$\",\"div\",null,{\"className\":\"bg-muted border-b\",\"children\":[\"$\",\"div\",null,{\"className\":\"container mx-auto px-4\",\"children\":[\"$\",\"div\",null,{\"className\":\"flex items-center justify-between h-10 text-sm\",\"children\":[[\"$\",\"div\",null,{\"className\":\"flex items-center gap-6\",\"children\":[[\"$\",\"span\",null,{\"className\":\"text-muted-foreground\",\"children\":\"DevTools Network:\"}],[\"$\",\"a\",null,{\"href\":\"https://regex-library.pages.dev\",\"className\":\"text-primary font-medium\",\"children\":\"Regex Library\"}],[\"$\",\"a\",null,{\"href\":\"https://cli-vault.pages.dev\",\"className\":\"hover:text-primary\",\"children\":\"CLI Vault\"}],[\"$\",\"a\",null,{\"href\":\"https://error-graph.pages.dev\",\"className\":\"hover:text-primary\",\"children\":\"Error Graph\"}],[\"$\",\"a\",null,{\"href\":\"https://api-compass.pages.dev\",\"className\":\"hover:text-primary\",\"children\":\"API Compass\"}],[\"$\",\"span\",null,{\"className\":\"text-muted-foreground\",\"children\":\"+5 more\"}]]}],[\"$\",\"div\",null,{\"className\":\"flex items-center gap-4\",\"children\":[\"$\",\"span\",null,{\"className\":\"text-muted-foreground\",\"children\":\"Last updated: 3 min ago\"}]}]]}]}]}],[\"$\",\"$Lc\",null,{\"siteName\":\"RegexLibrary\",\"tagline\":\"Battle-tested regex patterns\"}],[\"$\",\"main\",null,{\"className\":\"min-h-screen\",\"children\":[\"$\",\"$L7\",null,{\"parallelRouterKey\":\"children\",\"segmentPath\":[\"children\"],\"error\":\"$undefined\",\"errorStyles\":\"$undefined\",\"errorScripts\":\"$undefined\",\"template\":[\"$\",\"$L9\",null,{}],\"templateStyles\":\"$undefined\",\"templateScripts\":\"$undefined\",\"notFound\":[\"$\",\"div\",null,{\"className\":\"min-h-screen bg-background\",\"children\":[\"$\",\"div\",null,{\"className\":\"container mx-auto px-4 py-16 max-w-4xl\",\"children\":[[\"$\",\"div\",null,{\"className\":\"text-center mb-12\",\"children\":[[\"$\",\"div\",null,{\"className\":\"text-6xl mb-6\",\"children\":\"🔍\"}],[\"$\",\"h1\",null,{\"className\":\"text-4xl font-bold mb-4\",\"children\":\"Pattern Not Deployed\"}],[\"$\",\"p\",null,{\"className\":\"text-xl text-muted-foreground mb-6 max-w-2xl mx-auto\",\"children\":\"This pattern exists in our library but isn't included in the current static deployment. We're working with platform constraints while serving 9,400+ patterns.\"}],[\"$\",\"div\",null,{\"className\":\"bg-blue-50 border border-blue-200 rounded-lg p-4 mb-8 text-left max-w-2xl mx-auto\",\"children\":[[\"$\",\"h3\",null,{\"className\":\"font-semibold text-blue-900 mb-2\",\"children\":\"What happened?\"}],[\"$\",\"p\",null,{\"className\":\"text-blue-800 text-sm\",\"children\":\"Due to Cloudflare Pages' 20,000 file limit, we deploy a curated subset of our 38,531+ patterns. This pattern exists but wasn't included in the current deployment batch.\"}]]}]]}],[\"$\",\"div\",null,{\"className\":\"mb-12\",\"children\":[[\"$\",\"h2\",null,{\"className\":\"text-2xl font-semibold mb-4 text-center\",\"children\":\"Search for Available Patterns\"}],[\"$\",\"$Ld\",null,{}]]}],[\"$\",\"div\",null,{\"className\":\"mb-12\",\"children\":[[\"$\",\"h2\",null,{\"className\":\"text-2xl font-semibold mb-6 text-center\",\"children\":\"Try These Popular Patterns\"}],[\"$\",\"div\",null,{\"className\":\"grid md:grid-cols-2 gap-4\",\"children\":[[\"$\",\"$Le\",\"access-token-check-security\",{\"href\":\"/access-token-check-security\",\"className\":\"block p-4 border border-border rounded-lg hover:border-primary/50 hover:shadow-md transition-all bg-card\",\"children\":[[\"$\",\"h3\",null,{\"className\":\"font-medium text-primary hover:underline\",\"children\":\"Access Token Security Validation\"}],[\"$\",\"p\",null,{\"className\":\"text-sm text-muted-foreground mt-1\",\"children\":[\"/\",\"access-token-check-security\"]}]]}],[\"$\",\"$Le\",\"email-validation-basic\",{\"href\":\"/email-validation-basic\",\"className\":\"block p-4 border border-border rounded-lg hover:border-primary/50 hover:shadow-md transition-all bg-card\",\"children\":[[\"$\",\"h3\",null,{\"className\":\"font-medium text-primary hover:underline\",\"children\":\"Email Validation Basic\"}],[\"$\",\"p\",null,{\"className\":\"text-sm text-muted-foreground mt-1\",\"children\":[\"/\",\"email-validation-basic\"]}]]}],[\"$\",\"$Le\",\"phone-number-validation\",{\"href\":\"/phone-number-validation\",\"className\":\"block p-4 border border-border rounded-lg hover:border-primary/50 hover:shadow-md transition-all bg-card\",\"children\":[[\"$\",\"h3\",null,{\"className\":\"font-medium text-primary hover:underline\",\"children\":\"Phone Number Validation\"}],[\"$\",\"p\",null,{\"className\":\"text-sm text-muted-foreground mt-1\",\"children\":[\"/\",\"phone-number-validation\"]}]]}],[\"$\",\"$Le\",\"url-validation\",{\"href\":\"/url-validation\",\"className\":\"block p-4 border border-border rounded-lg hover:border-primary/50 hover:shadow-md transition-all bg-card\",\"children\":[[\"$\",\"h3\",null,{\"className\":\"font-medium text-primary hover:underline\",\"children\":\"URL Validation\"}],[\"$\",\"p\",null,{\"className\":\"text-sm text-muted-foreground mt-1\",\"children\":[\"/\",\"url-validation\"]}]]}],[\"$\",\"$Le\",\"password-strength\",{\"href\":\"/password-strength\",\"className\":\"block p-4 border border-border rounded-lg hover:border-primary/50 hover:shadow-md transition-all bg-card\",\"children\":[[\"$\",\"h3\",null,{\"className\":\"font-medium text-primary hover:underline\",\"children\":\"Password Strength Check\"}],[\"$\",\"p\",null,{\"className\":\"text-sm text-muted-foreground mt-1\",\"children\":[\"/\",\"password-strength\"]}]]}],[\"$\",\"$Le\",\"api-key-validation\",{\"href\":\"/api-key-validation\",\"className\":\"block p-4 border border-border rounded-lg hover:border-primary/50 hover:shadow-md transition-all bg-card\",\"children\":[[\"$\",\"h3\",null,{\"className\":\"font-medium text-primary hover:underline\",\"children\":\"API Key Validation\"}],[\"$\",\"p\",null,{\"className\":\"text-sm text-muted-foreground mt-1\",\"children\":[\"/\",\"api-key-validation\"]}]]}]]}]]}],[\"$\",\"div\",null,{\"className\":\"text-center space-y-4\",\"children\":[[\"$\",\"div\",null,{\"className\":\"flex flex-col sm:flex-row gap-4 justify-center\",\"children\":[[\"$\",\"$Lf\",null,{\"asChild\":true,\"children\":[\"$\",\"$Le\",null,{\"href\":\"/patterns\",\"children\":\"Browse All Available Patterns\"}]}],[\"$\",\"$Lf\",null,{\"variant\":\"outline\",\"asChild\":true,\"children\":[\"$\",\"$Le\",null,{\"href\":\"/categories\",\"children\":\"Browse by Category\"}]}]]}],[\"$\",\"div\",null,{\"className\":\"pt-4\",\"children\":[\"$\",\"$Lf\",null,{\"variant\":\"ghost\",\"asChild\":true,\"children\":[\"$\",\"$Le\",null,{\"href\":\"/\",\"children\":\"← Back to Homepage\"}]}]}]]}],[\"$\",\"div\",null,{\"className\":\"mt-16 p-6 bg-muted rounded-lg\",\"children\":[[\"$\",\"h3\",null,{\"className\":\"font-semibold mb-3\",\"children\":\"Need this specific pattern?\"}],[\"$\",\"p\",null,{\"className\":\"text-muted-foreground text-sm mb-4\",\"children\":\"We're continuously expanding our deployed patterns. This pattern may be included in future deployments, or you can check our GitHub repository for the pattern file.\"}],[\"$\",\"div\",null,{\"className\":\"flex flex-wrap gap-2\",\"children\":[[\"$\",\"$Lf\",null,{\"size\":\"sm\",\"variant\":\"outline\",\"asChild\":true,\"children\":[\"$\",\"$Le\",null,{\"href\":\"/categories\",\"children\":\"Browse Categories\"}]}],[\"$\",\"$Lf\",null,{\"size\":\"sm\",\"variant\":\"outline\",\"asChild\":true,\"children\":[\"$\",\"$Le\",null,{\"href\":\"/guides\",\"children\":\"View Guides\"}]}]]}]]}]]}]}],\"notFoundStyles\":[]}]}],[\"$\",\"footer\",null,{\"className\":\"border-t border-border bg-muted/30 mt-20\",\"children\":[\"$\",\"div\",null,{\"className\":\"container mx-auto px-4 py-12 max-w-7xl\",\"children\":[[\"$\",\"div\",null,{\"className\":\"grid md:grid-cols-4 gap-8 mb-8\",\"children\":[[\"$\",\"div\",null,{\"children\":[[\"$\",\"h3\",null,{\"className\":\"font-bold mb-4\",\"children\":\"DevTools Network\"}],[\"$\",\"p\",null,{\"className\":\"text-sm text-muted-foreground\",\"children\":\"Production-ready tools and patterns for developers\"}]]}],[\"$\",\"div\",null,{\"children\":[[\"$\",\"h4\",null,{\"className\":\"font-semibold mb-4\",\"children\":\"Quick Links\"}],[\"$\",\"ul\",null,{\"className\":\"space-y-2 text-sm\",\"children\":[[\"$\",\"li\",null,{\"children\":[\"$\",\"$Le\",null,{\"href\":\"/\",\"className\":\"text-muted-foreground hover:text-foreground\",\"children\":\"Home\"}]}],[\"$\",\"li\",null,{\"children\":[\"$\",\"$Le\",null,{\"href\":\"/categories\",\"className\":\"text-muted-foreground hover:text-foreground\",\"children\":\"Categories\"}]}],[\"$\",\"li\",null,{\"children\":[\"$\",\"$Le\",null,{\"href\":\"/about\",\"className\":\"text-muted-foreground hover:text-foreground\",\"children\":\"About\"}]}]]}]]}],[\"$\",\"div\",null,{\"className\":\"md:col-span-2\",\"children\":[[\"$\",\"h4\",null,{\"className\":\"font-semibold mb-4\",\"children\":\"Other Sites in Network\"}],[\"$\",\"div\",null,{\"className\":\"grid grid-cols-2 gap-2 text-sm\",\"children\":[[\"$\",\"a\",\"https://regexlibrary.io\",{\"href\":\"https://regexlibrary.io\",\"className\":\"text-muted-foreground hover:text-primary transition\",\"target\":\"_blank\",\"rel\":\"noopener noreferrer\",\"children\":[\"RegexLibrary\",\" →\"]}],[\"$\",\"a\",\"https://clivault.dev\",{\"href\":\"https://clivault.dev\",\"className\":\"text-muted-foreground hover:text-primary transition\",\"target\":\"_blank\",\"rel\":\"noopener noreferrer\",\"children\":[\"CLIVault\",\" →\"]}],[\"$\",\"a\",\"https://errorgraph.dev\",{\"href\":\"https://errorgraph.dev\",\"className\":\"text-muted-foreground hover:text-primary transition\",\"target\":\"_blank\",\"rel\":\"noopener noreferrer\",\"children\":[\"ErrorGraph\",\" →\"]}],[\"$\",\"a\",\"https://configgraph.dev\",{\"href\":\"https://configgraph.dev\",\"className\":\"text-muted-foreground hover:text-primary transition\",\"target\":\"_blank\",\"rel\":\"noopener noreferrer\",\"children\":[\"ConfigGraph\",\" →\"]}],[\"$\",\"a\",\"https://sqlqueryhub.dev\",{\"href\":\"https://sqlqueryhub.dev\",\"className\":\"text-muted-foreground hover:text-primary transition\",\"target\":\"_blank\",\"rel\":\"noopener noreferrer\",\"children\":[\"SQLQueryHub\",\" →\"]}],[\"$\",\"a\",\"https://apicompass.dev\",{\"href\":\"https://apicompass.dev\",\"className\":\"text-muted-foreground hover:text-primary transition\",\"target\":\"_blank\",\"rel\":\"noopener noreferrer\",\"children\":[\"APICompass\",\" →\"]}]]}]]}]]}],[\"$\",\"div\",null,{\"className\":\"pt-8 border-t border-border text-center text-sm text-muted-foreground\",\"children\":[\"$\",\"p\",null,{\"children\":[\"© \",2025,\" DevTools Network. All rights reserved.\"]}]}]]}]}],[\"$\",\"footer\",null,{\"className\":\"bg-muted border-t mt-20\",\"children\":[\"$\",\"div\",null,{\"className\":\"container mx-auto px-4 py-12\",\"children\":[[\"$\",\"div\",null,{\"className\":\"grid md:grid-cols-4 gap-8\",\"children\":[[\"$\",\"div\",null,{\"children\":[[\"$\",\"h3\",null,{\"className\":\"font-bold mb-4\",\"children\":\"Regex Library\"}],[\"$\",\"ul\",null,{\"className\":\"space-y-2 text-sm\",\"children\":[[\"$\",\"li\",null,{\"children\":[\"$\",\"a\",null,{\"href\":\"/patterns\",\"className\":\"text-muted-foreground hover:text-foreground\",\"children\":\"Browse Patterns\"}]}],[\"$\",\"li\",null,{\"children\":[\"$\",\"a\",null,{\"href\":\"/categories\",\"className\":\"text-muted-foreground hover:text-foreground\",\"children\":\"Categories\"}]}],[\"$\",\"li\",null,{\"children\":[\"$\",\"a\",null,{\"href\":\"/languages\",\"className\":\"text-muted-foreground hover:text-foreground\",\"children\":\"Languages\"}]}],[\"$\",\"li\",null,{\"children\":[\"$\",\"a\",null,{\"href\":\"/dashboard\",\"className\":\"text-muted-foreground hover:text-foreground\",\"children\":\"Your Dashboard\"}]}],[\"$\",\"li\",null,{\"children\":[\"$\",\"a\",null,{\"href\":\"/contributors\",\"className\":\"text-muted-foreground hover:text-foreground\",\"children\":\"Contributors\"}]}]]}]]}],[\"$\",\"div\",null,{\"children\":[[\"$\",\"h3\",null,{\"className\":\"font-bold mb-4\",\"children\":\"DevTools Network\"}],[\"$\",\"ul\",null,{\"className\":\"space-y-2 text-sm\",\"children\":[[\"$\",\"li\",null,{\"children\":[\"$\",\"a\",null,{\"href\":\"https://cli-vault.pages.dev\",\"className\":\"text-muted-foreground hover:text-foreground\",\"children\":\"CLI Vault\"}]}],[\"$\",\"li\",null,{\"children\":[\"$\",\"a\",null,{\"href\":\"https://error-graph.pages.dev\",\"className\":\"text-muted-foreground hover:text-foreground\",\"children\":\"Error Graph\"}]}],[\"$\",\"li\",null,{\"children\":[\"$\",\"a\",null,{\"href\":\"https://api-compass.pages.dev\",\"className\":\"text-muted-foreground hover:text-foreground\",\"children\":\"API Compass\"}]}],[\"$\",\"li\",null,{\"children\":[\"$\",\"a\",null,{\"href\":\"https://sql-query-hub.pages.dev\",\"className\":\"text-muted-foreground hover:text-foreground\",\"children\":\"SQL Query Hub\"}]}]]}]]}],[\"$\",\"div\",null,{\"children\":[[\"$\",\"h3\",null,{\"className\":\"font-bold mb-4\",\"children\":\"Resources\"}],[\"$\",\"ul\",null,{\"className\":\"space-y-2 text-sm\",\"children\":[[\"$\",\"li\",null,{\"children\":[\"$\",\"a\",null,{\"href\":\"/quality\",\"className\":\"text-muted-foreground hover:text-foreground\",\"children\":\"Quality \u0026 Validation\"}]}],[\"$\",\"li\",null,{\"children\":[\"$\",\"a\",null,{\"href\":\"/guides\",\"className\":\"text-muted-foreground hover:text-foreground\",\"children\":\"Guides\"}]}],[\"$\",\"li\",null,{\"children\":[\"$\",\"a\",null,{\"href\":\"/api\",\"className\":\"text-muted-foreground hover:text-foreground\",\"children\":\"API Documentation\"}]}],[\"$\",\"li\",null,{\"children\":[\"$\",\"a\",null,{\"href\":\"/changelog\",\"className\":\"text-muted-foreground hover:text-foreground\",\"children\":\"Changelog\"}]}],[\"$\",\"li\",null,{\"children\":[\"$\",\"a\",null,{\"href\":\"/status\",\"className\":\"text-muted-foreground hover:text-foreground\",\"children\":\"Status Page\"}]}]]}]]}],[\"$\",\"div\",null,{\"children\":[[\"$\",\"h3\",null,{\"className\":\"font-bold mb-4\",\"children\":\"Community\"}],[\"$\",\"ul\",null,{\"className\":\"space-y-2 text-sm\",\"children\":[[\"$\",\"li\",null,{\"children\":[\"$\",\"a\",null,{\"href\":\"/discord\",\"className\":\"text-muted-foreground hover:text-foreground\",\"children\":\"Discord (12k members)\"}]}],[\"$\",\"li\",null,{\"children\":[\"$\",\"a\",null,{\"href\":\"/github\",\"className\":\"text-muted-foreground hover:text-foreground\",\"children\":\"GitHub\"}]}],[\"$\",\"li\",null,{\"children\":[\"$\",\"a\",null,{\"href\":\"/newsletter\",\"className\":\"text-muted-foreground hover:text-foreground\",\"children\":\"Newsletter\"}]}],[\"$\",\"li\",null,{\"children\":[\"$\",\"a\",null,{\"href\":\"/contribute\",\"className\":\"text-muted-foreground hover:text-foreground\",\"children\":\"Contribute\"}]}]]}]]}]]}],[\"$\",\"div\",null,{\"className\":\"border-t mt-8 pt-8 flex justify-between items-center text-sm text-muted-foreground\",\"children\":[[\"$\",\"div\",null,{\"children\":\"© 2024 DevTools Network. Used by 47k+ developers worldwide.\"}],[\"$\",\"div\",null,{\"className\":\"flex gap-4\",\"children\":[[\"$\",\"a\",null,{\"href\":\"/privacy\",\"children\":\"Privacy\"}],[\"$\",\"a\",null,{\"href\":\"/terms\",\"children\":\"Terms\"}],[\"$\",\"a\",null,{\"href\":\"/security\",\"children\":\"Security\"}]]}]]}]]}]}]]}]}]}]}]],null],null],\"couldBeIntercepted\":false,\"initialHead\":[null,\"$L10\"],\"globalErrorComponent\":\"$11\",\"missingSlots\":\"$W12\"}]\n"])</script><script>self.__next_f.push([1,"13:I[3593,[\"749\",\"static/chunks/749-27f6405845e9b0aa.js\",\"593\",\"static/chunks/593-d1e69e0c3fa4d454.js\",\"125\",\"static/chunks/app/guides/%5Bslug%5D/page-04667a58b782b451.js\"],\"GuidePage\"]\n14:Tbefa,"])</script><script>self.__next_f.push([1,"\u003ch1\u003eTesting and Debugging Regex Patterns: Complete Developer's Guide\u003c/h1\u003e\n\n\u003cp\u003eWriting a regex pattern is only half the battle. Ensuring it works correctly across all edge cases, performs well, and remains maintainable requires systematic testing and debugging. This comprehensive guide covers everything you need to know about testing regex patterns like a professional developer.\u003c/p\u003e\n\n\u003ch2\u003eTable of Contents\u003c/h2\u003e\n\u003col\u003e\n\u003cli\u003e\u003ca href=\"#testing-fundamentals\"\u003eTesting Fundamentals\u003c/a\u003e\u003c/li\u003e\n\u003cli\u003e\u003ca href=\"#debugging-techniques\"\u003eDebugging Techniques and Tools\u003c/a\u003e\u003c/li\u003e\n\u003cli\u003e\u003ca href=\"#test-case-design\"\u003eTest Case Design and Coverage\u003c/a\u003e\u003c/li\u003e\n\u003cli\u003e\u003ca href=\"#automated-testing\"\u003eAutomated Testing Frameworks\u003c/a\u003e\u003c/li\u003e\n\u003cli\u003e\u003ca href=\"#performance-testing\"\u003ePerformance Testing and Benchmarking\u003c/a\u003e\u003c/li\u003e\n\u003cli\u003e\u003ca href=\"#security-testing\"\u003eSecurity Testing and ReDoS Prevention\u003c/a\u003e\u003c/li\u003e\n\u003cli\u003e\u003ca href=\"#cross-platform-testing\"\u003eCross-Platform and Browser Testing\u003c/a\u003e\u003c/li\u003e\n\u003cli\u003e\u003ca href=\"#maintenance-monitoring\"\u003eMaintenance and Monitoring\u003c/a\u003e\u003c/li\u003e\n\u003cli\u003e\u003ca href=\"#debugging-tools\"\u003eAdvanced Debugging Tools and Techniques\u003c/a\u003e\u003c/li\u003e\n\u003c/ol\u003e\n\n\u003ch2 id=\"testing-fundamentals\"\u003eTesting Fundamentals\u003c/h2\u003e\n\n\u003ch3\u003eWhy Test Regex Patterns?\u003c/h3\u003e\n\u003cp\u003eRegex patterns are notoriously difficult to get right. Common issues include:\u003c/p\u003e\n\u003cul\u003e\n\u003cli\u003e\u003cstrong\u003eFalse positives:\u003c/strong\u003e Matching strings that shouldn't match\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eFalse negatives:\u003c/strong\u003e Failing to match valid strings\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003ePerformance problems:\u003c/strong\u003e Catastrophic backtracking causing timeouts\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eEdge case failures:\u003c/strong\u003e Not handling boundary conditions\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eMaintainability issues:\u003c/strong\u003e Complex patterns becoming unmanageable\u003c/li\u003e\n\u003c/ul\u003e\n\n\u003ch3\u003eTesting Philosophy\u003c/h3\u003e\n\u003cpre\u003e\u003ccode\u003e// Test-Driven Development for Regex\nclass RegexTDD {\n  // 1. Start with test cases\n  static defineRequirements() {\n    return {\n      shouldMatch: [\n        'user@example.com',\n        'test.email+tag@domain.co.uk',\n        'firstname.lastname@company.org'\n      ],\n      shouldNotMatch: [\n        'plainaddress',\n        '@domain.com',\n        'user@',\n        'user..name@domain.com',\n        'user@domain'\n      ]\n    };\n  }\n  \n  // 2. Write failing tests first\n  static testPattern(pattern, requirements) {\n    const regex = new RegExp(pattern);\n    const results = {\n      passedPositive: 0,\n      passedNegative: 0,\n      failedPositive: [],\n      failedNegative: []\n    };\n    \n    // Test positive cases\n    requirements.shouldMatch.forEach(input =\u003e {\n      if (regex.test(input)) {\n        results.passedPositive++;\n      } else {\n        results.failedPositive.push(input);\n      }\n    });\n    \n    // Test negative cases\n    requirements.shouldNotMatch.forEach(input =\u003e {\n      if (!regex.test(input)) {\n        results.passedNegative++;\n      } else {\n        results.failedNegative.push(input);\n      }\n    });\n    \n    return results;\n  }\n  \n  // 3. Iterate until all tests pass\n  static developPattern() {\n    const requirements = this.defineRequirements();\n    const patterns = [\n      // Evolution of email pattern\n      /.*@.*\\..*/, // Too broad\n      /\\w+@\\w+\\.\\w+/, // Too restrictive\n      /[\\w._%+-]+@[\\w.-]+\\.[\\w]{2,}/, // Better\n      /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$/ // Final\n    ];\n    \n    patterns.forEach((pattern, index) =\u003e {\n      console.log(`\\nTesting pattern ${index + 1}: ${pattern}`);\n      const results = this.testPattern(pattern.source, requirements);\n      console.log(`Positive tests passed: ${results.passedPositive}/${requirements.shouldMatch.length}`);\n      console.log(`Negative tests passed: ${results.passedNegative}/${requirements.shouldNotMatch.length}`);\n      \n      if (results.failedPositive.length \u003e 0) {\n        console.log('Failed positive cases:', results.failedPositive);\n      }\n      if (results.failedNegative.length \u003e 0) {\n        console.log('Failed negative cases:', results.failedNegative);\n      }\n    });\n  }\n}\n\n// Run the TDD process\nRegexTDD.developPattern();\u003c/code\u003e\u003c/pre\u003e\n\n\u003ch3\u003eBasic Testing Framework\u003c/h3\u003e\n\u003cpre\u003e\u003ccode\u003eclass SimpleRegexTester {\n  constructor(pattern, flags = '') {\n    this.pattern = pattern;\n    this.regex = new RegExp(pattern, flags);\n    this.tests = [];\n  }\n  \n  // Add test cases\n  shouldMatch(...inputs) {\n    inputs.forEach(input =\u003e {\n      this.tests.push({\n        input,\n        expected: true,\n        type: 'positive'\n      });\n    });\n    return this;\n  }\n  \n  shouldNotMatch(...inputs) {\n    inputs.forEach(input =\u003e {\n      this.tests.push({\n        input,\n        expected: false,\n        type: 'negative'\n      });\n    });\n    return this;\n  }\n  \n  // Run all tests\n  run() {\n    console.log(`Testing pattern: /${this.pattern}/${this.regex.flags}`);\n    console.log('='.repeat(60));\n    \n    let passed = 0;\n    let failed = 0;\n    const failures = [];\n    \n    this.tests.forEach((test, index) =\u003e {\n      const actual = this.regex.test(test.input);\n      const success = actual === test.expected;\n      \n      if (success) {\n        passed++;\n        console.log(`✓ Test ${index + 1}: \"${test.input}\" (${test.type})`);\n      } else {\n        failed++;\n        failures.push(test);\n        console.log(`✗ Test ${index + 1}: \"${test.input}\" (${test.type})`);\n        console.log(`  Expected: ${test.expected}, Got: ${actual}`);\n      }\n    });\n    \n    console.log('\\nSummary:');\n    console.log(`Passed: ${passed}`);\n    console.log(`Failed: ${failed}`);\n    console.log(`Success rate: ${(passed / this.tests.length * 100).toFixed(1)}%`);\n    \n    return {\n      passed,\n      failed,\n      total: this.tests.length,\n      successRate: passed / this.tests.length,\n      failures\n    };\n  }\n}\n\n// Usage example\nconst emailTester = new SimpleRegexTester(\n  '^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\\\.[a-zA-Z]{2,}$'\n);\n\nconst results = emailTester\n  .shouldMatch(\n    'user@example.com',\n    'test.email+tag@domain.org',\n    'firstname.lastname@company.co.uk'\n  )\n  .shouldNotMatch(\n    'plainaddress',\n    '@domain.com',\n    'user@',\n    'user@domain'\n  )\n  .run();\u003c/code\u003e\u003c/pre\u003e\n\n\u003ch2 id=\"debugging-techniques\"\u003eDebugging Techniques and Tools\u003c/h2\u003e\n\n\u003ch3\u003eStep-by-Step Pattern Breakdown\u003c/h3\u003e\n\u003cpre\u003e\u003ccode\u003eclass RegexDebugger {\n  static breakdownPattern(pattern, testString) {\n    console.log(`Debugging pattern: ${pattern}`);\n    console.log(`Test string: \"${testString}\"`);\n    console.log('='.repeat(50));\n    \n    // Break down complex pattern into parts\n    const parts = this.parsePattern(pattern);\n    \n    parts.forEach((part, index) =\u003e {\n      try {\n        const partRegex = new RegExp(part.pattern);\n        const matches = partRegex.test(testString);\n        const status = matches ? '✓' : '✗';\n        \n        console.log(`${status} Part ${index + 1}: /${part.pattern}/`);\n        console.log(`  Description: ${part.description}`);\n        console.log(`  Matches: ${matches}`);\n        \n        if (matches) {\n          const match = testString.match(partRegex);\n          if (match) {\n            console.log(`  Match: \"${match[0]}\" at position ${match.index}`);\n          }\n        }\n        console.log();\n      } catch (error) {\n        console.log(`✗ Part ${index + 1}: /${part.pattern}/`);\n        console.log(`  Error: ${error.message}`);\n        console.log();\n      }\n    });\n  }\n  \n  static parsePattern(pattern) {\n    // This is a simplified pattern parser\n    // In a real implementation, you'd have a more sophisticated parser\n    const parts = [];\n    \n    // Example: breaking down email pattern\n    if (pattern.includes('@')) {\n      // Extract local part pattern\n      const localMatch = pattern.match(/\\^?([^@]+)@/);\n      if (localMatch) {\n        parts.push({\n          pattern: localMatch[1],\n          description: 'Local part (before @)'\n        });\n      }\n      \n      // Extract @ symbol\n      parts.push({\n        pattern: '@',\n        description: 'At symbol'\n      });\n      \n      // Extract domain part pattern\n      const domainMatch = pattern.match(/@([^$]+)\\$?/);\n      if (domainMatch) {\n        parts.push({\n          pattern: domainMatch[1],\n          description: 'Domain part (after @)'\n        });\n      }\n    } else {\n      // For non-email patterns, return the whole pattern\n      parts.push({\n        pattern: pattern.replace(/^\\^|\\$$/g, ''),\n        description: 'Full pattern'\n      });\n    }\n    \n    return parts;\n  }\n  \n  // Visualize regex execution\n  static visualizeExecution(pattern, testString) {\n    console.log('Regex Execution Visualization');\n    console.log('='.repeat(40));\n    console.log(`Pattern: /${pattern}/`);\n    console.log(`Input: \"${testString}\"`);\n    console.log();\n    \n    const regex = new RegExp(pattern, 'g');\n    let match;\n    let position = 0;\n    let matchCount = 0;\n    \n    while ((match = regex.exec(testString)) !== null) {\n      matchCount++;\n      \n      // Show the match in context\n      const before = testString.substring(0, match.index);\n      const matched = match[0];\n      const after = testString.substring(match.index + matched.length);\n      \n      console.log(`Match ${matchCount}:`);\n      console.log(`  Position: ${match.index}-${match.index + matched.length - 1}`);\n      console.log(`  Matched: \"${matched}\"`);\n      console.log(`  Context: \"${before}[${matched}]${after}\"`);\n      \n      if (match.length \u003e 1) {\n        console.log('  Captured groups:');\n        for (let i = 1; i \u003c match.length; i++) {\n          console.log(`    Group ${i}: \"${match[i]}\"`);\n        }\n      }\n      \n      console.log();\n      \n      // Prevent infinite loops\n      if (regex.lastIndex === match.index) {\n        regex.lastIndex++;\n      }\n    }\n    \n    if (matchCount === 0) {\n      console.log('No matches found.');\n    }\n    \n    return matchCount;\n  }\n  \n  // Common regex mistakes detector\n  static detectCommonMistakes(pattern) {\n    const mistakes = [];\n    \n    // Unescaped special characters\n    const specialChars = ['.', '+', '*', '?', '^', '$', '(', ')', '[', ']', '{', '}', '|', '\\\\'];\n    specialChars.forEach(char =\u003e {\n      if (pattern.includes(char) \u0026\u0026 !pattern.includes('\\\\' + char) \u0026\u0026 char !== '\\\\') {\n        if (pattern.indexOf(char) !== pattern.lastIndexOf(char) || \n            (char === '.' \u0026\u0026 !pattern.includes('\\\\.'))) {\n          mistakes.push({\n            type: 'unescaped_special_char',\n            message: `Unescaped special character '${char}' may not match literally`,\n            suggestion: `Use \\\\${char} to match the literal character`\n          });\n        }\n      }\n    });\n    \n    // Potential ReDoS patterns\n    if (/(\\(.+\\)\\+|\\(.+\\)\\*).*(\\(.+\\)\\+|\\(.+\\)\\*)/.test(pattern)) {\n      mistakes.push({\n        type: 'potential_redos',\n        message: 'Pattern may be vulnerable to ReDoS (catastrophic backtracking)',\n        suggestion: 'Consider using possessive quantifiers or atomic groups'\n      });\n    }\n    \n    // Unnecessary capturing groups\n    const capturingGroups = (pattern.match(/\\([^?]/g) || []).length;\n    const nonCapturingGroups = (pattern.match(/\\(\\?:/g) || []).length;\n    \n    if (capturingGroups \u003e 2 \u0026\u0026 nonCapturingGroups === 0) {\n      mistakes.push({\n        type: 'unnecessary_capturing',\n        message: 'Multiple capturing groups detected',\n        suggestion: 'Use (?:) for groups you don\\'t need to capture for better performance'\n      });\n    }\n    \n    // Missing anchors for validation\n    if (!pattern.startsWith('^') \u0026\u0026 !pattern.endsWith('$')) {\n      mistakes.push({\n        type: 'missing_anchors',\n        message: 'Pattern lacks anchors for exact matching',\n        suggestion: 'Add ^ and $ for validation patterns'\n      });\n    }\n    \n    return mistakes;\n  }\n}\n\n// Usage examples\nRegexDebugger.breakdownPattern(\n  '^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\\\.[a-zA-Z]{2,}$',\n  'user@example.com'\n);\n\nRegexDebugger.visualizeExecution(\n  '\\\\d{1,3}',\n  'Address: 123 Main St, Apt 45, ZIP 12345'\n);\n\nconst mistakes = RegexDebugger.detectCommonMistakes('(.+)+@(.+)+\\\\.(..)');\nconsole.log('Potential issues:', mistakes);\u003c/code\u003e\u003c/pre\u003e\n\n\u003ch3\u003eInteractive Debugging Console\u003c/h3\u003e\n\u003cpre\u003e\u003ccode\u003eclass InteractiveRegexDebugger {\n  constructor() {\n    this.history = [];\n    this.currentPattern = '';\n    this.testStrings = [];\n  }\n  \n  // Set the pattern to debug\n  setPattern(pattern, flags = '') {\n    this.currentPattern = pattern;\n    this.regex = new RegExp(pattern, flags);\n    console.log(`Pattern set: /${pattern}/${flags}`);\n    return this;\n  }\n  \n  // Add test strings\n  addTest(...strings) {\n    this.testStrings.push(...strings);\n    console.log(`Added ${strings.length} test strings`);\n    return this;\n  }\n  \n  // Test current pattern against all test strings\n  test() {\n    if (!this.regex) {\n      console.log('No pattern set. Use setPattern() first.');\n      return this;\n    }\n    \n    console.log('\\nTesting Results:');\n    console.log('='.repeat(40));\n    \n    this.testStrings.forEach((str, index) =\u003e {\n      const match = str.match(this.regex);\n      if (match) {\n        console.log(`✓ Test ${index + 1}: \"${str}\"`);\n        console.log(`  Match: \"${match[0]}\"`);\n        if (match.length \u003e 1) {\n          console.log(`  Groups: [${match.slice(1).map(g =\u003e `\"${g}\"`).join(', ')}]`);\n        }\n      } else {\n        console.log(`✗ Test ${index + 1}: \"${str}\" - No match`);\n      }\n    });\n    \n    return this;\n  }\n  \n  // Find matches with context\n  findMatches(includeGlobal = true) {\n    if (!this.regex) {\n      console.log('No pattern set. Use setPattern() first.');\n      return this;\n    }\n    \n    const globalRegex = new RegExp(this.currentPattern, \n      this.regex.flags.includes('g') ? this.regex.flags : this.regex.flags + 'g'\n    );\n    \n    console.log('\\nAll Matches:');\n    console.log('='.repeat(40));\n    \n    this.testStrings.forEach((str, strIndex) =\u003e {\n      console.log(`\\nString ${strIndex + 1}: \"${str}\"`);\n      \n      let match;\n      let matchCount = 0;\n      globalRegex.lastIndex = 0; // Reset for each string\n      \n      while ((match = globalRegex.exec(str)) !== null) {\n        matchCount++;\n        const start = Math.max(0, match.index - 10);\n        const end = Math.min(str.length, match.index + match[0].length + 10);\n        const context = str.substring(start, end);\n        const highlightedContext = context.replace(\n          match[0],\n          `[${match[0]}]`\n        );\n        \n        console.log(`  Match ${matchCount}: \"${match[0]}\" at ${match.index}`);\n        console.log(`  Context: ...${highlightedContext}...`);\n        \n        if (globalRegex.lastIndex === match.index) {\n          globalRegex.lastIndex++;\n        }\n      }\n      \n      if (matchCount === 0) {\n        console.log('  No matches found');\n      }\n    });\n    \n    return this;\n  }\n  \n  // Performance testing\n  benchmark(iterations = 10000) {\n    if (!this.regex || this.testStrings.length === 0) {\n      console.log('Need pattern and test strings for benchmarking.');\n      return this;\n    }\n    \n    console.log(`\\nBenchmarking ${iterations} iterations...`);\n    \n    const start = performance.now();\n    \n    for (let i = 0; i \u003c iterations; i++) {\n      this.testStrings.forEach(str =\u003e {\n        this.regex.test(str);\n      });\n    }\n    \n    const end = performance.now();\n    const duration = end - start;\n    const opsPerSecond = (iterations * this.testStrings.length) / (duration / 1000);\n    \n    console.log(`Duration: ${duration.toFixed(2)}ms`);\n    console.log(`Operations/second: ${opsPerSecond.toFixed(0)}`);\n    console.log(`Average per operation: ${(duration / (iterations * this.testStrings.length)).toFixed(4)}ms`);\n    \n    return this;\n  }\n  \n  // Show regex explanation (simplified)\n  explain() {\n    if (!this.currentPattern) {\n      console.log('No pattern set.');\n      return this;\n    }\n    \n    console.log('\\nPattern Explanation:');\n    console.log('='.repeat(40));\n    console.log(`Pattern: /${this.currentPattern}/${this.regex.flags}`);\n    \n    // Basic explanation - in a real implementation, you'd have a full parser\n    const explanations = {\n      '^': 'Start of string',\n      '$': 'End of string',\n      '.': 'Any character (except newline)',\n      '*': 'Zero or more of previous',\n      '+': 'One or more of previous',\n      '?': 'Zero or one of previous',\n      '\\\\d': 'Digit (0-9)',\n      '\\\\w': 'Word character (a-zA-Z0-9_)',\n      '\\\\s': 'Whitespace character',\n      '\\\\D': 'Non-digit',\n      '\\\\W': 'Non-word character',\n      '\\\\S': 'Non-whitespace',\n      '[]': 'Character class',\n      '()': 'Capturing group',\n      '(?:)': 'Non-capturing group',\n      '|': 'Alternation (OR)'\n    };\n    \n    for (const [symbol, meaning] of Object.entries(explanations)) {\n      if (this.currentPattern.includes(symbol)) {\n        console.log(`${symbol.padEnd(8)} - ${meaning}`);\n      }\n    }\n    \n    return this;\n  }\n  \n  // Clear test strings\n  clear() {\n    this.testStrings = [];\n    console.log('Test strings cleared.');\n    return this;\n  }\n}\n\n// Usage example\nconst debugger = new InteractiveRegexDebugger()\n  .setPattern('^\\\\d{3}-\\\\d{2}-\\\\d{4}$')\n  .addTest('123-45-6789', '123456789', '123-45-67890', 'abc-de-fghi')\n  .explain()\n  .test()\n  .benchmark(1000);\u003c/code\u003e\u003c/pre\u003e\n\n\u003ch2 id=\"test-case-design\"\u003eTest Case Design and Coverage\u003c/h2\u003e\n\n\u003ch3\u003eComprehensive Test Case Categories\u003c/h3\u003e\n\u003cpre\u003e\u003ccode\u003eclass TestCaseDesigner {\n  static generateEmailTestCases() {\n    return {\n      // Valid cases - should match\n      validCases: [\n        // Basic formats\n        'user@example.com',\n        'test@domain.org',\n        'admin@site.net',\n        \n        // With special characters\n        'user.name@domain.com',\n        'user+tag@domain.com',\n        'user_underscore@domain.com',\n        'user-hyphen@domain.com',\n        'user%percent@domain.com',\n        \n        // Multiple dots and hyphens\n        'first.last@sub.domain.com',\n        'user@multi-word-domain.com',\n        \n        // International domains\n        'user@domain.co.uk',\n        'test@example.info',\n        'admin@site.museum',\n        \n        // Edge cases\n        'a@b.co', // Minimal valid email\n        'very.long.email.address@very.long.domain.name.com',\n        '1234567890@example.com', // Numeric local part\n        'user@192.168.1.1' // IP address domain (if supported)\n      ],\n      \n      // Invalid cases - should NOT match\n      invalidCases: [\n        // Missing parts\n        '',\n        'plainaddress',\n        '@domain.com',\n        'user@',\n        'user.domain.com',\n        \n        // Invalid characters\n        'user name@domain.com', // Space in local part\n        'user@domain .com', // Space in domain\n        'user@domain..com', // Double dots\n        'user..name@domain.com', // Double dots in local\n        \n        // Invalid format\n        'user@@domain.com', // Double @\n        'user@domain@com', // Multiple @\n        '.user@domain.com', // Starting with dot\n        'user.@domain.com', // Ending with dot\n        'user@.domain.com', // Domain starting with dot\n        'user@domain.', // Domain ending with dot\n        \n        // Missing TLD\n        'user@domain',\n        'user@localhost',\n        \n        // Too long\n        'a'.repeat(65) + '@domain.com', // Local part too long\n        'user@' + 'a'.repeat(250) + '.com', // Domain too long\n        \n        // Invalid TLD\n        'user@domain.c', // TLD too short\n        'user@domain.123' // Numeric TLD\n      ],\n      \n      // Edge cases requiring special attention\n      edgeCases: [\n        'user+tag+extra@domain.com',\n        'user@sub1.sub2.domain.com',\n        'user@domain-with-hyphens.com',\n        'user@xn--domain.com', // Punycode\n        'test@[192.168.1.1]' // IP in brackets\n      ]\n    };\n  }\n  \n  static generatePhoneTestCases() {\n    return {\n      validCases: [\n        // Standard US format\n        '(555) 123-4567',\n        '555-123-4567',\n        '555.123.4567',\n        '5551234567',\n        '+1 555 123 4567',\n        '+1-555-123-4567',\n        \n        // Edge cases\n        '(800) 555-1212', // Toll-free\n        '911', // Emergency (if supported)\n        '411' // Information (if supported)\n      ],\n      \n      invalidCases: [\n        // Wrong format\n        '123-456-78901', // Too many digits\n        '123-456-789', // Too few digits\n        '(123) 456-789', // Missing digit\n        '1234-567-890', // Wrong grouping\n        \n        // Invalid area codes\n        '(000) 123-4567', // 000 area code\n        '(123) 012-3456', // 0xx exchange\n        '(123) 112-3456', // 1xx exchange\n        \n        // Invalid characters\n        'abc-def-ghij',\n        '555-123-ABCD',\n        '555 123 4567 ext 123' // Extensions\n      ]\n    };\n  }\n  \n  static generatePasswordTestCases() {\n    return {\n      validCases: [\n        'Password123!',\n        'MySecure1Pass@',\n        'Strong\u0026Password9',\n        '8CharP@ss',\n        'VeryLongPasswordWithNumbers123AndSymbols!@#'\n      ],\n      \n      invalidCases: [\n        // Too short\n        'Pass1!',\n        '1234567',\n        \n        // Missing requirements\n        'password123!', // No uppercase\n        'PASSWORD123!', // No lowercase\n        'Password!', // No numbers\n        'Password123', // No special chars\n        \n        // Common patterns\n        'Password123',\n        'qwerty123',\n        '123456789',\n        'password',\n        \n        // All same character\n        'aaaaaaaa',\n        '11111111'\n      ]\n    };\n  }\n  \n  // Generate boundary tests\n  static generateBoundaryTests(pattern, validSample) {\n    const tests = {\n      lengthTests: [],\n      characterTests: [],\n      formatTests: []\n    };\n    \n    // Length boundary tests\n    for (let i = 1; i \u003c= validSample.length + 5; i++) {\n      const testStr = validSample.substring(0, i);\n      tests.lengthTests.push({\n        input: testStr,\n        length: i,\n        description: `Length ${i} test`\n      });\n    }\n    \n    // Character boundary tests\n    const chars = '!@#$%^\u0026*()[]{}|\\\\;:\",.\u003c\u003e?/~`+-=';\n    chars.split('').forEach(char =\u003e {\n      tests.characterTests.push({\n        input: validSample + char,\n        char: char,\n        description: `With special char '${char}'`\n      });\n    });\n    \n    // Format tests - modify valid sample\n    tests.formatTests = [\n      { input: ' ' + validSample, description: 'Leading space' },\n      { input: validSample + ' ', description: 'Trailing space' },\n      { input: validSample.toUpperCase(), description: 'All uppercase' },\n      { input: validSample.toLowerCase(), description: 'All lowercase' },\n      { input: validSample.repeat(2), description: 'Doubled' }\n    ];\n    \n    return tests;\n  }\n}\n\n// Usage\nconst emailTests = TestCaseDesigner.generateEmailTestCases();\nconsole.log('Email test cases generated:');\nconsole.log(`Valid: ${emailTests.validCases.length}`);\nconsole.log(`Invalid: ${emailTests.invalidCases.length}`);\nconsole.log(`Edge cases: ${emailTests.edgeCases.length}`);\u003c/code\u003e\u003c/pre\u003e\n\n\u003ch3\u003eCoverage Analysis\u003c/h3\u003e\n\u003cpre\u003e\u003ccode\u003eclass CoverageAnalyzer {\n  static analyzePattern(pattern) {\n    const analysis = {\n      complexity: this.calculateComplexity(pattern),\n      features: this.extractFeatures(pattern),\n      riskAreas: this.identifyRiskAreas(pattern),\n      testingSuggestions: []\n    };\n    \n    // Generate testing suggestions based on analysis\n    analysis.testingSuggestions = this.generateSuggestions(analysis);\n    \n    return analysis;\n  }\n  \n  static calculateComplexity(pattern) {\n    let score = 0;\n    \n    // Count different regex features\n    const features = {\n      characterClasses: (pattern.match(/\\[[^\\]]+\\]/g) || []).length,\n      quantifiers: (pattern.match(/[+*?{]/g) || []).length,\n      groups: (pattern.match(/\\(/g) || []).length,\n      anchors: (pattern.match(/[^$]/g) || []).length,\n      alternations: (pattern.match(/\\|/g) || []).length,\n      lookarounds: (pattern.match(/\\(\\?[=!\u003c]/g) || []).length\n    };\n    \n    // Weight different features\n    score += features.characterClasses * 2;\n    score += features.quantifiers * 3;\n    score += features.groups * 2;\n    score += features.anchors * 1;\n    score += features.alternations * 4;\n    score += features.lookarounds * 5;\n    \n    return {\n      score,\n      level: score \u003c 10 ? 'simple' : score \u003c 25 ? 'moderate' : 'complex',\n      features\n    };\n  }\n  \n  static extractFeatures(pattern) {\n    return {\n      hasAnchors: /^\\^|\\$$/.test(pattern),\n      hasCharacterClasses: /\\[[^\\]]+\\]/.test(pattern),\n      hasQuantifiers: /[+*?{}]/.test(pattern),\n      hasGroups: /\\(/.test(pattern),\n      hasAlternation: /\\|/.test(pattern),\n      hasLookarounds: /\\(\\?[=!\u003c]/.test(pattern),\n      hasEscaping: /\\\\/.test(pattern),\n      hasFlags: false // Would need to check regex flags separately\n    };\n  }\n  \n  static identifyRiskAreas(pattern) {\n    const risks = [];\n    \n    // Check for ReDoS patterns\n    if (/(\\(.+\\)[+*]){2,}/.test(pattern)) {\n      risks.push({\n        type: 'redos',\n        severity: 'high',\n        message: 'Potential catastrophic backtracking',\n        pattern: 'Multiple quantified groups'\n      });\n    }\n    \n    // Check for overly broad patterns\n    if (/\\.\\*/.test(pattern) \u0026\u0026 !/\\^\\.\\*\\$$/.test(pattern)) {\n      risks.push({\n        type: 'broad_matching',\n        severity: 'medium',\n        message: 'Pattern may match too broadly',\n        pattern: '.*'\n      });\n    }\n    \n    // Check for unescaped special characters\n    const unescapedSpecial = pattern.match(/(?\u003c!\\\\)[.+*?^${}()|[\\]\\\\]/g);\n    if (unescapedSpecial \u0026\u0026 unescapedSpecial.length \u003e 3) {\n      risks.push({\n        type: 'unescaped_special',\n        severity: 'low',\n        message: 'Many unescaped special characters',\n        pattern: unescapedSpecial.join(', ')\n      });\n    }\n    \n    return risks;\n  }\n  \n  static generateSuggestions(analysis) {\n    const suggestions = [];\n    \n    // Complexity-based suggestions\n    if (analysis.complexity.level === 'complex') {\n      suggestions.push({\n        category: 'testing',\n        message: 'Complex pattern requires extensive edge case testing',\n        priority: 'high'\n      });\n    }\n    \n    // Feature-based suggestions\n    if (analysis.features.hasQuantifiers) {\n      suggestions.push({\n        category: 'testing',\n        message: 'Test boundary conditions for quantifiers (0, 1, many)',\n        priority: 'medium'\n      });\n    }\n    \n    if (analysis.features.hasCharacterClasses) {\n      suggestions.push({\n        category: 'testing',\n        message: 'Test characters at boundaries of character classes',\n        priority: 'medium'\n      });\n    }\n    \n    if (analysis.features.hasAlternation) {\n      suggestions.push({\n        category: 'testing',\n        message: 'Test all branches of alternation patterns',\n        priority: 'high'\n      });\n    }\n    \n    // Risk-based suggestions\n    analysis.riskAreas.forEach(risk =\u003e {\n      if (risk.type === 'redos') {\n        suggestions.push({\n          category: 'performance',\n          message: 'Test with long strings to check for ReDoS vulnerability',\n          priority: 'critical'\n        });\n      }\n    });\n    \n    return suggestions;\n  }\n  \n  // Test coverage checker\n  static checkCoverage(pattern, testCases) {\n    const analysis = this.analyzePattern(pattern);\n    const coverage = {\n      totalFeatures: Object.keys(analysis.features).length,\n      testedFeatures: 0,\n      missingTests: [],\n      recommendations: []\n    };\n    \n    // Check if test cases cover different pattern features\n    const regex = new RegExp(pattern);\n    \n    // Test anchoring\n    if (analysis.features.hasAnchors) {\n      const anchorTests = testCases.filter(test =\u003e {\n        const fullMatch = regex.test(test.input);\n        const partialPattern = pattern.replace(/^\\^|\\$$/g, '');\n        const partialRegex = new RegExp(partialPattern);\n        const partialMatch = partialRegex.test(test.input);\n        return fullMatch !== partialMatch;\n      });\n      \n      if (anchorTests.length \u003e 0) {\n        coverage.testedFeatures++;\n      } else {\n        coverage.missingTests.push('anchor behavior');\n      }\n    }\n    \n    // Check quantifier boundaries\n    if (analysis.features.hasQuantifiers) {\n      const quantifierTests = testCases.filter(test =\u003e {\n        return test.description \u0026\u0026 test.description.includes('boundary');\n      });\n      \n      if (quantifierTests.length \u003e 0) {\n        coverage.testedFeatures++;\n      } else {\n        coverage.missingTests.push('quantifier boundaries');\n      }\n    }\n    \n    coverage.percentage = (coverage.testedFeatures / coverage.totalFeatures) * 100;\n    \n    return coverage;\n  }\n}\n\n// Usage\nconst pattern = '^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\\\.[a-zA-Z]{2,}$';\nconst analysis = CoverageAnalyzer.analyzePattern(pattern);\n\nconsole.log('Pattern Analysis:');\nconsole.log(`Complexity: ${analysis.complexity.level} (score: ${analysis.complexity.score})`);\nconsole.log('Features:', analysis.features);\nconsole.log('Risk areas:', analysis.riskAreas);\nconsole.log('Suggestions:', analysis.testingSuggestions);\u003c/code\u003e\u003c/pre\u003e\n\n\u003ch2 id=\"automated-testing\"\u003eAutomated Testing Frameworks\u003c/h2\u003e\n\n\u003ch3\u003eJest Integration\u003c/h3\u003e\n\u003cpre\u003e\u003ccode\u003e// regex-patterns.js\nconst RegexPatterns = {\n  email: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$/,\n  phone: /^\\(?[2-9]\\d{2}\\)?[-.\\s]?[2-9]\\d{2}[-.\\s]?\\d{4}$/,\n  strongPassword: /^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[!@#$%^\u0026*]).{8,}$/,\n  creditCard: /^(?:4[0-9]{12}(?:[0-9]{3})?|5[1-5][0-9]{14}|3[47][0-9]{13})$/\n};\n\nmodule.exports = RegexPatterns;\n\n// regex-patterns.test.js\nconst RegexPatterns = require('./regex-patterns');\n\ndescribe('Email Validation', () =\u003e {\n  const emailRegex = RegexPatterns.email;\n  \n  describe('Valid emails', () =\u003e {\n    test.each([\n      'user@example.com',\n      'test.email+tag@domain.org',\n      'user_name@domain-name.com',\n      'firstname.lastname@company.co.uk',\n      'user123@domain123.net'\n    ])('should match valid email: %s', (email) =\u003e {\n      expect(emailRegex.test(email)).toBe(true);\n    });\n  });\n  \n  describe('Invalid emails', () =\u003e {\n    test.each([\n      'plainaddress',\n      '@domain.com',\n      'user@',\n      'user.domain.com',\n      'user@domain',\n      'user..name@domain.com',\n      'user@domain..com',\n      '.user@domain.com',\n      'user.@domain.com'\n    ])('should not match invalid email: %s', (email) =\u003e {\n      expect(emailRegex.test(email)).toBe(false);\n    });\n  });\n  \n  describe('Edge cases', () =\u003e {\n    test('should handle minimum valid email', () =\u003e {\n      expect(emailRegex.test('a@b.co')).toBe(true);\n    });\n    \n    test('should reject email with space', () =\u003e {\n      expect(emailRegex.test('user name@domain.com')).toBe(false);\n    });\n    \n    test('should reject email without TLD', () =\u003e {\n      expect(emailRegex.test('user@localhost')).toBe(false);\n    });\n  });\n});\n\ndescribe('Performance Tests', () =\u003e {\n  test('email regex should not cause ReDoS', () =\u003e {\n    const maliciousInput = 'a'.repeat(50000) + 'X';\n    const start = Date.now();\n    \n    RegexPatterns.email.test(maliciousInput);\n    \n    const duration = Date.now() - start;\n    expect(duration).toBeLessThan(100); // Should complete within 100ms\n  });\n  \n  test('should handle large valid emails efficiently', () =\u003e {\n    const longEmail = 'a'.repeat(50) + '@' + 'b'.repeat(50) + '.com';\n    const start = Date.now();\n    \n    RegexPatterns.email.test(longEmail);\n    \n    const duration = Date.now() - start;\n    expect(duration).toBeLessThan(10); // Should be very fast\n  });\n});\n\ndescribe('Cross-browser compatibility', () =\u003e {\n  test('regex should work consistently across environments', () =\u003e {\n    const testEmail = 'user@example.com';\n    \n    // Test with different regex creation methods\n    const literal = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$/;\n    const constructor = new RegExp('^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\\\.[a-zA-Z]{2,}$');\n    \n    expect(literal.test(testEmail)).toBe(true);\n    expect(constructor.test(testEmail)).toBe(true);\n    expect(RegexPatterns.email.test(testEmail)).toBe(true);\n  });\n});\u003c/code\u003e\u003c/pre\u003e\n\n\u003ch3\u003eCustom Test Runner\u003c/h3\u003e\n\u003cpre\u003e\u003ccode\u003eclass RegexTestRunner {\n  constructor() {\n    this.suites = new Map();\n    this.results = {\n      totalTests: 0,\n      passed: 0,\n      failed: 0,\n      skipped: 0,\n      suites: []\n    };\n  }\n  \n  // Add test suite\n  suite(name, tests) {\n    this.suites.set(name, tests);\n    return this;\n  }\n  \n  // Run all test suites\n  async run() {\n    console.log('Running Regex Tests');\n    console.log('='.repeat(50));\n    \n    for (const [suiteName, tests] of this.suites) {\n      const suiteResult = await this.runSuite(suiteName, tests);\n      this.results.suites.push(suiteResult);\n      \n      this.results.totalTests += suiteResult.totalTests;\n      this.results.passed += suiteResult.passed;\n      this.results.failed += suiteResult.failed;\n      this.results.skipped += suiteResult.skipped;\n    }\n    \n    this.printSummary();\n    return this.results;\n  }\n  \n  // Run individual test suite\n  async runSuite(suiteName, tests) {\n    console.log(`\\n📋 Suite: ${suiteName}`);\n    console.log('-'.repeat(30));\n    \n    const suiteResult = {\n      name: suiteName,\n      totalTests: tests.length,\n      passed: 0,\n      failed: 0,\n      skipped: 0,\n      tests: [],\n      duration: 0\n    };\n    \n    const suiteStart = Date.now();\n    \n    for (const test of tests) {\n      const result = await this.runTest(test);\n      suiteResult.tests.push(result);\n      \n      if (result.status === 'passed') suiteResult.passed++;\n      else if (result.status === 'failed') suiteResult.failed++;\n      else suiteResult.skipped++;\n      \n      this.printTestResult(result);\n    }\n    \n    suiteResult.duration = Date.now() - suiteStart;\n    \n    console.log(`\\n📊 Suite Summary: ${suiteResult.passed}/${suiteResult.totalTests} passed`);\n    \n    return suiteResult;\n  }\n  \n  // Run individual test\n  async runTest(test) {\n    const result = {\n      name: test.name,\n      status: 'unknown',\n      duration: 0,\n      error: null,\n      details: {}\n    };\n    \n    if (test.skip) {\n      result.status = 'skipped';\n      return result;\n    }\n    \n    const start = Date.now();\n    \n    try {\n      if (test.type === 'performance') {\n        await this.runPerformanceTest(test, result);\n      } else if (test.type === 'security') {\n        await this.runSecurityTest(test, result);\n      } else {\n        await this.runStandardTest(test, result);\n      }\n      \n      result.status = 'passed';\n    } catch (error) {\n      result.status = 'failed';\n      result.error = error.message;\n    }\n    \n    result.duration = Date.now() - start;\n    return result;\n  }\n  \n  // Standard validation test\n  async runStandardTest(test, result) {\n    const { pattern, input, expected, description } = test;\n    const regex = new RegExp(pattern);\n    \n    const actual = regex.test(input);\n    \n    if (actual !== expected) {\n      throw new Error(\n        `Expected ${expected}, got ${actual} for input \"${input}\"`\n      );\n    }\n    \n    result.details = { input, expected, actual };\n  }\n  \n  // Performance test\n  async runPerformanceTest(test, result) {\n    const { pattern, input, maxDuration = 100, iterations = 1000 } = test;\n    const regex = new RegExp(pattern);\n    \n    const start = Date.now();\n    \n    for (let i = 0; i \u003c iterations; i++) {\n      regex.test(input);\n    }\n    \n    const duration = Date.now() - start;\n    const avgDuration = duration / iterations;\n    \n    if (duration \u003e maxDuration) {\n      throw new Error(\n        `Performance test failed: ${duration}ms (max: ${maxDuration}ms)`\n      );\n    }\n    \n    result.details = { duration, avgDuration, iterations };\n  }\n  \n  // Security test (ReDoS detection)\n  async runSecurityTest(test, result) {\n    const { pattern, maliciousInput, timeout = 1000 } = test;\n    \n    return new Promise((resolve, reject) =\u003e {\n      const timer = setTimeout(() =\u003e {\n        reject(new Error(`ReDoS vulnerability detected: pattern took \u003e ${timeout}ms`));\n      }, timeout);\n      \n      try {\n        const regex = new RegExp(pattern);\n        const start = Date.now();\n        regex.test(maliciousInput);\n        const duration = Date.now() - start;\n        \n        clearTimeout(timer);\n        result.details = { duration, maliciousInput };\n        resolve();\n      } catch (error) {\n        clearTimeout(timer);\n        reject(error);\n      }\n    });\n  }\n  \n  // Print test result\n  printTestResult(result) {\n    const symbols = {\n      passed: '✅',\n      failed: '❌',\n      skipped: '⏭️'\n    };\n    \n    const symbol = symbols[result.status] || '❓';\n    const duration = result.duration ? ` (${result.duration}ms)` : '';\n    \n    console.log(`  ${symbol} ${result.name}${duration}`);\n    \n    if (result.status === 'failed') {\n      console.log(`    Error: ${result.error}`);\n    }\n    \n    if (result.details \u0026\u0026 Object.keys(result.details).length \u003e 0) {\n      if (result.details.input) {\n        console.log(`    Input: \"${result.details.input}\"`);\n      }\n      if (result.details.avgDuration) {\n        console.log(`    Avg per operation: ${result.details.avgDuration.toFixed(4)}ms`);\n      }\n    }\n  }\n  \n  // Print final summary\n  printSummary() {\n    console.log('\\n📈 Final Results');\n    console.log('='.repeat(50));\n    console.log(`Total Tests: ${this.results.totalTests}`);\n    console.log(`Passed: ${this.results.passed} ✅`);\n    console.log(`Failed: ${this.results.failed} ❌`);\n    console.log(`Skipped: ${this.results.skipped} ⏭️`);\n    \n    const successRate = (this.results.passed / this.results.totalTests) * 100;\n    console.log(`Success Rate: ${successRate.toFixed(1)}%`);\n    \n    if (this.results.failed \u003e 0) {\n      console.log('\\n❌ Failed Tests:');\n      this.results.suites.forEach(suite =\u003e {\n        suite.tests.forEach(test =\u003e {\n          if (test.status === 'failed') {\n            console.log(`  ${suite.name}: ${test.name}`);\n            console.log(`    ${test.error}`);\n          }\n        });\n      });\n    }\n  }\n}\n\n// Usage example\nconst runner = new RegexTestRunner();\n\n// Email validation tests\nrunner.suite('Email Validation', [\n  {\n    name: 'Valid email',\n    type: 'standard',\n    pattern: '^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\\\.[a-zA-Z]{2,}$',\n    input: 'user@example.com',\n    expected: true\n  },\n  {\n    name: 'Invalid email (no @)',\n    type: 'standard',\n    pattern: '^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\\\.[a-zA-Z]{2,}$',\n    input: 'plainaddress',\n    expected: false\n  },\n  {\n    name: 'Performance test',\n    type: 'performance',\n    pattern: '^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\\\.[a-zA-Z]{2,}$',\n    input: 'user@example.com',\n    maxDuration: 50,\n    iterations: 10000\n  },\n  {\n    name: 'ReDoS security test',\n    type: 'security',\n    pattern: '^([a-zA-Z0-9._%+-]+)*@[a-zA-Z0-9.-]+\\\\.[a-zA-Z]{2,}$',\n    maliciousInput: 'a'.repeat(50) + 'X',\n    timeout: 100\n  }\n]);\n\n// Run all tests\nrunner.run();\u003c/code\u003e\u003c/pre\u003e\n\n\u003ch2 id=\"performance-testing\"\u003ePerformance Testing and Benchmarking\u003c/h2\u003e\n\n\u003ch3\u003eComprehensive Benchmarking Framework\u003c/h3\u003e\n\u003cpre\u003e\u003ccode\u003eclass RegexPerformanceTester {\n  constructor() {\n    this.benchmarks = [];\n    this.results = [];\n  }\n  \n  // Add benchmark\n  addBenchmark(name, pattern, testData, options = {}) {\n    this.benchmarks.push({\n      name,\n      pattern,\n      testData,\n      options: {\n        iterations: 10000,\n        warmupIterations: 1000,\n        timeout: 5000,\n        ...options\n      }\n    });\n    return this;\n  }\n  \n  // Run all benchmarks\n  async runAll() {\n    console.log('🚀 Starting Performance Benchmarks');\n    console.log('='.repeat(60));\n    \n    for (const benchmark of this.benchmarks) {\n      const result = await this.runBenchmark(benchmark);\n      this.results.push(result);\n      this.printBenchmarkResult(result);\n    }\n    \n    this.printComparison();\n    return this.results;\n  }\n  \n  // Run single benchmark\n  async runBenchmark(benchmark) {\n    const { name, pattern, testData, options } = benchmark;\n    \n    console.log(`\\n📊 Benchmarking: ${name}`);\n    console.log(`Pattern: /${pattern}/`);\n    console.log(`Test data: ${testData.length} items`);\n    console.log(`Iterations: ${options.iterations}`);\n    \n    const result = {\n      name,\n      pattern,\n      dataSize: testData.length,\n      iterations: options.iterations,\n      times: [],\n      stats: {},\n      errors: []\n    };\n    \n    try {\n      // Compile regex\n      const regex = new RegExp(pattern);\n      \n      // Warmup\n      console.log('Warming up...');\n      await this.warmup(regex, testData, options.warmupIterations);\n      \n      // Main benchmark\n      console.log('Running benchmark...');\n      result.times = await this.measurePerformance(\n        regex, testData, options.iterations, options.timeout\n      );\n      \n      // Calculate statistics\n      result.stats = this.calculateStats(result.times);\n      \n    } catch (error) {\n      result.errors.push(error.message);\n    }\n    \n    return result;\n  }\n  \n  // Warmup phase\n  async warmup(regex, testData, iterations) {\n    for (let i = 0; i \u003c iterations; i++) {\n      testData.forEach(data =\u003e regex.test(data));\n    }\n  }\n  \n  // Measure performance\n  async measurePerformance(regex, testData, iterations, timeout) {\n    const times = [];\n    const startTime = Date.now();\n    \n    for (let i = 0; i \u003c iterations; i++) {\n      // Check timeout\n      if (Date.now() - startTime \u003e timeout) {\n        throw new Error(`Benchmark timed out after ${timeout}ms`);\n      }\n      \n      const iterationStart = performance.now();\n      \n      // Test all data items\n      testData.forEach(data =\u003e {\n        regex.test(data);\n      });\n      \n      const iterationEnd = performance.now();\n      times.push(iterationEnd - iterationStart);\n      \n      // Allow event loop to process\n      if (i % 1000 === 0) {\n        await new Promise(resolve =\u003e setTimeout(resolve, 0));\n      }\n    }\n    \n    return times;\n  }\n  \n  // Calculate statistics\n  calculateStats(times) {\n    const sorted = times.slice().sort((a, b) =\u003e a - b);\n    const sum = times.reduce((a, b) =\u003e a + b, 0);\n    \n    return {\n      total: sum,\n      mean: sum / times.length,\n      median: sorted[Math.floor(sorted.length / 2)],\n      min: Math.min(...times),\n      max: Math.max(...times),\n      p95: sorted[Math.floor(sorted.length * 0.95)],\n      p99: sorted[Math.floor(sorted.length * 0.99)],\n      stdDev: this.calculateStandardDeviation(times, sum / times.length),\n      opsPerSecond: Math.round(times.length / (sum / 1000))\n    };\n  }\n  \n  // Calculate standard deviation\n  calculateStandardDeviation(times, mean) {\n    const variance = times.reduce((acc, time) =\u003e {\n      return acc + Math.pow(time - mean, 2);\n    }, 0) / times.length;\n    \n    return Math.sqrt(variance);\n  }\n  \n  // Print benchmark result\n  printBenchmarkResult(result) {\n    if (result.errors.length \u003e 0) {\n      console.log('❌ Benchmark failed:');\n      result.errors.forEach(error =\u003e console.log(`  ${error}`));\n      return;\n    }\n    \n    const { stats } = result;\n    \n    console.log('\\n📈 Results:');\n    console.log(`  Operations/sec: ${stats.opsPerSecond.toLocaleString()}`);\n    console.log(`  Mean time: ${stats.mean.toFixed(4)}ms`);\n    console.log(`  Median time: ${stats.median.toFixed(4)}ms`);\n    console.log(`  95th percentile: ${stats.p95.toFixed(4)}ms`);\n    console.log(`  99th percentile: ${stats.p99.toFixed(4)}ms`);\n    console.log(`  Min time: ${stats.min.toFixed(4)}ms`);\n    console.log(`  Max time: ${stats.max.toFixed(4)}ms`);\n    console.log(`  Std deviation: ${stats.stdDev.toFixed(4)}ms`);\n  }\n  \n  // Print comparison of all benchmarks\n  printComparison() {\n    const successful = this.results.filter(r =\u003e r.errors.length === 0);\n    \n    if (successful.length \u003c 2) {\n      console.log('\\n⚠️ Need at least 2 successful benchmarks for comparison');\n      return;\n    }\n    \n    console.log('\\n🏆 Performance Comparison');\n    console.log('='.repeat(80));\n    \n    // Sort by operations per second (descending)\n    const sorted = successful.slice().sort((a, b) =\u003e {\n      return b.stats.opsPerSecond - a.stats.opsPerSecond;\n    });\n    \n    console.log('Rank | Name                    | Ops/sec      | Mean(ms) | P95(ms)');\n    console.log('-'.repeat(80));\n    \n    sorted.forEach((result, index) =\u003e {\n      const rank = (index + 1).toString().padEnd(4);\n      const name = result.name.substring(0, 23).padEnd(23);\n      const ops = result.stats.opsPerSecond.toLocaleString().padStart(12);\n      const mean = result.stats.mean.toFixed(2).padStart(8);\n      const p95 = result.stats.p95.toFixed(2).padStart(7);\n      \n      console.log(`${rank} | ${name} | ${ops} | ${mean} | ${p95}`);\n    });\n    \n    // Speed comparison\n    const fastest = sorted[0];\n    console.log('\\n🚀 Speed Comparison (relative to fastest):');\n    \n    sorted.forEach((result, index) =\u003e {\n      if (index === 0) {\n        console.log(`  ${result.name}: 1.00x (baseline)`);\n      } else {\n        const ratio = fastest.stats.opsPerSecond / result.stats.opsPerSecond;\n        console.log(`  ${result.name}: ${ratio.toFixed(2)}x slower`);\n      }\n    });\n  }\n  \n  // Memory usage test\n  async testMemoryUsage(pattern, testData, duration = 5000) {\n    console.log(`\\n🧠 Memory Usage Test (${duration}ms)`);\n    \n    const regex = new RegExp(pattern);\n    const initialMemory = process.memoryUsage();\n    const startTime = Date.now();\n    let iterations = 0;\n    \n    while (Date.now() - startTime \u003c duration) {\n      testData.forEach(data =\u003e regex.test(data));\n      iterations++;\n      \n      // Allow GC periodically\n      if (iterations % 1000 === 0) {\n        if (global.gc) global.gc();\n        await new Promise(resolve =\u003e setTimeout(resolve, 0));\n      }\n    }\n    \n    const finalMemory = process.memoryUsage();\n    const memoryDiff = {\n      heapUsed: finalMemory.heapUsed - initialMemory.heapUsed,\n      heapTotal: finalMemory.heapTotal - initialMemory.heapTotal,\n      external: finalMemory.external - initialMemory.external\n    };\n    \n    console.log(`Iterations: ${iterations.toLocaleString()}`);\n    console.log(`Heap Used Diff: ${(memoryDiff.heapUsed / 1024 / 1024).toFixed(2)} MB`);\n    console.log(`Heap Total Diff: ${(memoryDiff.heapTotal / 1024 / 1024).toFixed(2)} MB`);\n    console.log(`External Diff: ${(memoryDiff.external / 1024 / 1024).toFixed(2)} MB`);\n    \n    return memoryDiff;\n  }\n}\n\n// Usage example\nconst perfTester = new RegexPerformanceTester();\n\n// Generate test data\nconst emailTestData = [\n  'user@example.com',\n  'invalid.email',\n  'test.email+tag@domain.org',\n  'plainaddress',\n  'user@domain.co.uk',\n  '@invalid.com',\n  'user@',\n  'very.long.email.address@very.long.domain.name.com'\n];\n\n// Add benchmarks\nperfTester\n  .addBenchmark(\n    'Simple Email Regex',\n    '\\\\S+@\\\\S+\\\\.\\\\S+',\n    emailTestData,\n    { iterations: 50000 }\n  )\n  .addBenchmark(\n    'Detailed Email Regex',\n    '^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\\\.[a-zA-Z]{2,}$',\n    emailTestData,\n    { iterations: 50000 }\n  )\n  .addBenchmark(\n    'RFC Compliant Email',\n    '^[a-zA-Z0-9.!#$%\u0026\\'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\\\\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*$',\n    emailTestData,\n    { iterations: 20000 }\n  );\n\n// Run benchmarks\nperfTester.runAll();\u003c/code\u003e\u003c/pre\u003e\n\n\u003ch2\u003eConclusion\u003c/h2\u003e\n\n\u003cp\u003eTesting and debugging regex patterns is a critical skill for any developer working with regular expressions. Key takeaways from this guide:\u003c/p\u003e\n\n\u003ch3\u003eEssential Testing Practices\u003c/h3\u003e\n\u003cul\u003e\n\u003cli\u003e\u003cstrong\u003eTest-Driven Development:\u003c/strong\u003e Write test cases before implementing patterns\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eComprehensive Coverage:\u003c/strong\u003e Test positive cases, negative cases, and edge cases\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003ePerformance Testing:\u003c/strong\u003e Ensure patterns perform well with realistic data volumes\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eSecurity Testing:\u003c/strong\u003e Check for ReDoS vulnerabilities with malicious inputs\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eCross-Platform Testing:\u003c/strong\u003e Verify patterns work across different environments\u003c/li\u003e\n\u003c/ul\u003e\n\n\u003ch3\u003eDebugging Strategies\u003c/h3\u003e\n\u003cul\u003e\n\u003cli\u003e\u003cstrong\u003eBreak Down Complex Patterns:\u003c/strong\u003e Test individual components separately\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eVisualize Execution:\u003c/strong\u003e Understand how the regex engine processes your pattern\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eUse Debugging Tools:\u003c/strong\u003e Leverage regex debuggers and testing frameworks\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eMonitor Common Mistakes:\u003c/strong\u003e Watch for unescaped characters, ReDoS patterns, and missing anchors\u003c/li\u003e\n\u003c/ul\u003e\n\n\u003ch3\u003eBest Practices\u003c/h3\u003e\n\u003cul\u003e\n\u003cli\u003e\u003cstrong\u003eAutomate Testing:\u003c/strong\u003e Use testing frameworks for consistent validation\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eDocument Test Cases:\u003c/strong\u003e Maintain clear documentation of what each test validates\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eRegular Monitoring:\u003c/strong\u003e Set up monitoring for regex performance in production\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eContinuous Improvement:\u003c/strong\u003e Regularly review and update patterns based on real-world usage\u003c/li\u003e\n\u003c/ul\u003e\n\n\u003cp\u003eRemember: A well-tested regex pattern is not just correct—it's also secure, performant, and maintainable. Invest time in proper testing, and your regex patterns will serve you reliably in production environments.\u003c/p\u003e"])</script><script>self.__next_f.push([1,"6:[\"$\",\"$L13\",null,{\"guide\":{\"title\":\"Testing and Debugging Regex Patterns: Complete Developer's Guide\",\"description\":\"Master regex testing, debugging, and validation with comprehensive tools, techniques, and best practices for bulletproof pattern development.\",\"content\":\"$14\",\"relatedPatterns\":[\"email-validation-javascript\",\"password-strength-check\",\"phone-number-validation\",\"url-validation-pattern\"]}}]\n"])</script><script>self.__next_f.push([1,"10:[[\"$\",\"meta\",\"0\",{\"name\":\"viewport\",\"content\":\"width=device-width, initial-scale=1\"}],[\"$\",\"meta\",\"1\",{\"charSet\":\"utf-8\"}],[\"$\",\"title\",\"2\",{\"children\":\"Testing and Debugging Regex Patterns: Complete Developer's Guide - Regex Guide | RegexLibrary | RegexLibrary\"}],[\"$\",\"meta\",\"3\",{\"name\":\"description\",\"content\":\"Master regex testing, debugging, and validation with comprehensive tools, techniques, and best practices for bulletproof pattern development.\"}],[\"$\",\"meta\",\"4\",{\"name\":\"author\",\"content\":\"DevTools Network\"}],[\"$\",\"link\",\"5\",{\"rel\":\"manifest\",\"href\":\"/site.webmanifest\",\"crossOrigin\":\"use-credentials\"}],[\"$\",\"meta\",\"6\",{\"name\":\"keywords\",\"content\":\"regex,regular expressions,patterns,validation,javascript,python,php,email validation,phone number,url validation,date format,credit card,security\"}],[\"$\",\"meta\",\"7\",{\"name\":\"creator\",\"content\":\"DevTools Network\"}],[\"$\",\"meta\",\"8\",{\"name\":\"publisher\",\"content\":\"DevTools Network\"}],[\"$\",\"meta\",\"9\",{\"name\":\"robots\",\"content\":\"index, follow\"}],[\"$\",\"meta\",\"10\",{\"name\":\"googlebot\",\"content\":\"index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1\"}],[\"$\",\"link\",\"11\",{\"rel\":\"canonical\",\"href\":\"https://regexlibrary.io/guides/testing-regex-patterns/\"}],[\"$\",\"meta\",\"12\",{\"property\":\"og:title\",\"content\":\"Testing and Debugging Regex Patterns: Complete Developer's Guide - Regex Guide | RegexLibrary\"}],[\"$\",\"meta\",\"13\",{\"property\":\"og:description\",\"content\":\"Master regex testing, debugging, and validation with comprehensive tools, techniques, and best practices for bulletproof pattern development.\"}],[\"$\",\"meta\",\"14\",{\"property\":\"og:url\",\"content\":\"https://regexlibrary.io/guides/testing-regex-patterns/\"}],[\"$\",\"meta\",\"15\",{\"property\":\"og:site_name\",\"content\":\"RegexLibrary\"}],[\"$\",\"meta\",\"16\",{\"property\":\"og:type\",\"content\":\"article\"}],[\"$\",\"meta\",\"17\",{\"name\":\"twitter:card\",\"content\":\"summary_large_image\"}],[\"$\",\"meta\",\"18\",{\"name\":\"twitter:site\",\"content\":\"@regexlibrary\"}],[\"$\",\"meta\",\"19\",{\"name\":\"twitter:creator\",\"content\":\"@regexlibrary\"}],[\"$\",\"meta\",\"20\",{\"name\":\"twitter:title\",\"content\":\"RegexLibrary - 10,000+ Production-Ready Regex Patterns\"}],[\"$\",\"meta\",\"21\",{\"name\":\"twitter:description\",\"content\":\"Battle-tested regex patterns with test cases and examples. Used by 47k+ developers.\"}],[\"$\",\"meta\",\"22\",{\"name\":\"twitter:image\",\"content\":\"https://regexlibrary.io/twitter-image.png\"}],[\"$\",\"link\",\"23\",{\"rel\":\"icon\",\"href\":\"/favicon-16x16.png\",\"sizes\":\"16x16\",\"type\":\"image/png\"}],[\"$\",\"link\",\"24\",{\"rel\":\"icon\",\"href\":\"/favicon-32x32.png\",\"sizes\":\"32x32\",\"type\":\"image/png\"}],[\"$\",\"link\",\"25\",{\"rel\":\"icon\",\"href\":\"/favicon.ico\"}],[\"$\",\"link\",\"26\",{\"rel\":\"apple-touch-icon\",\"href\":\"/apple-touch-icon.png\",\"sizes\":\"180x180\",\"type\":\"image/png\"}],[\"$\",\"link\",\"27\",{\"rel\":\"icon\",\"href\":\"/android-chrome-192x192.png\",\"sizes\":\"192x192\",\"type\":\"image/png\"}],[\"$\",\"link\",\"28\",{\"rel\":\"icon\",\"href\":\"/android-chrome-512x512.png\",\"sizes\":\"512x512\",\"type\":\"image/png\"}],[\"$\",\"meta\",\"29\",{\"name\":\"next-size-adjust\"}]]\n"])</script><script>self.__next_f.push([1,"5:null\n"])</script></body></html>

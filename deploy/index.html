@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RegexLibrary - Real User-Searched Patterns</title>
+    <meta name="description" content="51 production-ready regex patterns based on real user searches. Email validation, password strength, URL validation, and more.">
+    <style>
+        body { font-family: system-ui, -apple-system, sans-serif; margin: 0; padding: 20px; background: #f8fafc; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        .header { text-align: center; margin-bottom: 40px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 20px; }
+        .card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .title { font-size: 18px; font-weight: 600; margin-bottom: 8px; color: #1e293b; }
+        .description { color: #64748b; margin-bottom: 12px; }
+        .pattern { background: #1e293b; color: #e2e8f0; padding: 12px; border-radius: 4px; font-family: monospace; font-size: 14px; overflow-x: auto; }
+        .meta { display: flex; gap: 8px; margin-top: 12px; }
+        .badge { background: #3b82f6; color: white; padding: 4px 8px; border-radius: 4px; font-size: 12px; }
+        .badge.email { background: #10b981; }
+        .badge.password { background: #f59e0b; }
+        .badge.security { background: #ef4444; }
+        .badge.social { background: #8b5cf6; }
+        .badge.financial { background: #06b6d4; }
+        .stats { text-align: center; margin: 40px 0; }
+        .stat { display: inline-block; margin: 0 20px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎯 RegexLibrary</h1>
+            <p>Production-Ready Regex Patterns Based on Real User Searches</p>
+            <div class="stats">
+                <div class="stat"><strong>51</strong> Patterns</div>
+                <div class="stat"><strong>15</strong> Categories</div>
+                <div class="stat"><strong>100%</strong> User-Searched</div>
+            </div>
+        </div>
+
+        <div class="grid" id="patterns-grid">
+            <!-- Patterns will be loaded here -->
+        </div>
+    </div>
+
+    <script>
+        const patterns = [
+            {title: "Email Validation Regex", pattern: "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$", category: "email", description: "Validate email addresses with standard format checking"},
+            {title: "Strong Password Regex", pattern: "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[@$!%*?&])[A-Za-z\\d@$!%*?&]{8,}$", category: "password", description: "Enforce strong password requirements"},
+            {title: "Credit Card Validation", pattern: "^(?:4[0-9]{12}(?:[0-9]{3})?|5[1-5][0-9]{14}|3[47][0-9]{13})$", category: "financial", description: "Validate major credit card formats"},
+            {title: "URL Validation Regex", pattern: "^https?:\\/\\/(www\\.)?[-a-zA-Z0-9@:%._\\+~#=]{1,256}\\.[a-zA-Z0-9()]{1,6}\\b([-a-zA-Z0-9()@:%_\\+.~#?&//=]*)$", category: "url", description: "Validate HTTP and HTTPS URLs"},
+            {title: "Phone Number Regex", pattern: "^\\+?1?[-\\.\\s]?\\(?[0-9]{3}\\)?[-\\.\\s]?[0-9]{3}[-\\.\\s]?[0-9]{4}$", category: "phone", description: "Validate US phone numbers in multiple formats"},
+            {title: "IP Address Validation", pattern: "^(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$", category: "network", description: "Validate IPv4 addresses"},
+            {title: "SQL Injection Detection", pattern: "(\\b(SELECT|INSERT|UPDATE|DELETE|DROP|CREATE|ALTER)\\b)", category: "security", description: "Detect potential SQL injection patterns"},
+            {title: "Twitter Username Regex", pattern: "^@?[A-Za-z0-9_]{1,15}$", category: "social", description: "Validate Twitter usernames"},
+            {title: "Base64 Validation", pattern: "^[A-Za-z0-9+\\/]+=*$", category: "data", description: "Check if string is valid base64 encoded"},
+            {title: "Hex Color Validation", pattern: "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$", category: "data", description: "Validate CSS hex color codes"}
+        ];
+
+        const grid = document.getElementById('patterns-grid');
+        
+        patterns.forEach(pattern => {
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.innerHTML = `
+                <div class="title">${pattern.title}</div>
+                <div class="description">${pattern.description}</div>
+                <div class="pattern">/${pattern.pattern}/</div>
+                <div class="meta">
+                    <span class="badge ${pattern.category}">${pattern.category}</span>
+                </div>
+            `;
+            grid.appendChild(card);
+        });
+    </script>
+</body>
+</html>

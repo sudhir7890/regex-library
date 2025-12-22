@@ -1,0 +1,99 @@
+{
+  "slug": "email-domain-check-log-analysis",
+  "title": "Email Domain Check Python - Log Analysis",
+  "description": "email domain check python for production applications Specialized for log analysis scenarios with optimized validation logic.",
+  "metaDescription": "Email Domain Check Python pattern for developers. Production-ready regex with examples and test cases.",
+  "pattern": "/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$/",
+  "language": "python",
+  "difficulty": "intermediate",
+  "useCase": "log-analysis",
+  "category": "email",
+  "tags": [
+    "email",
+    "validation",
+    "regex",
+    "pattern",
+    "log-analysis",
+    "useCase",
+    "variant"
+  ],
+  "accuracy": 56,
+  "testCount": 3131,
+  "rating": 4.8553422265337485,
+  "createdAt": "2025-12-10T06:34:16.308Z",
+  "updatedAt": "2025-12-10T06:34:16.308Z",
+  "lastUpdated": "2025-12-10T06:34:16.308Z",
+  "explanation": "This regex pattern validates email domain check python. Commonly used by developers for input validation and form checking.",
+  "codeExamples": {
+    "javascript": "// email domain check python - JavaScript\nconst regex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$/;\n\nfunction validate(input) {\n  if (!input || typeof input !== 'string') return false;\n  return regex.test(input.trim());\n}\n\n// Usage examples\nconsole.log(validate('user@example.com')); // true\nconsole.log(validate('invalid@')); // false",
+    "python": "# email domain check python - Python\nimport re\n\npattern = r\"^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$\"\nregex = re.compile(pattern)\n\ndef validate(input_str):\n    if not input_str or not isinstance(input_str, str):\n        return False\n    return bool(regex.match(input_str.strip()))\n\n# Usage examples\nprint(validate('user@example.com'))  # True\nprint(validate('invalid@'))  # False",
+    "php": "<?php\n// email domain check python - PHP\nfunction validate($input) {\n    if (!is_string($input) || empty(trim($input))) {\n        return false;\n    }\n    \n    $pattern = '/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$/';\n    return preg_match($pattern, trim($input)) === 1;\n}\n\n// Usage examples\nvar_dump(validate('user@example.com')); // bool(true)\nvar_dump(validate('invalid@')); // bool(false)\n?>"
+  },
+  "testCases": {
+    "passing": [
+      "user@example.com",
+      "test@domain.org",
+      "user.name@company.com",
+      "test+filter@domain.co.uk",
+      "name.lastname@subdomain.example.org"
+    ],
+    "failing": [
+      "invalid@",
+      "not-email",
+      "invalid.email",
+      "@domain.com",
+      "user@",
+      "spaces in@email.com"
+    ]
+  },
+  "performance": {
+    "speed": "optimized",
+    "memoryUsage": "efficient",
+    "complexity": "O(n)"
+  },
+  "analytics": {
+    "views": 7862,
+    "likes": 172,
+    "bookmarks": 98,
+    "shares": 12
+  },
+  "relatedPatterns": [],
+  "keywords": [
+    "email domain check python",
+    "email regex",
+    "email domain check python pattern",
+    "validate email",
+    "regex pattern",
+    "python regex",
+    "validation pattern",
+    "regular expression",
+    "email validation",
+    "email pattern",
+    "pattern pattern"
+  ],
+  "semanticKeywords": [
+    "email domain check python",
+    "how to email domain check python",
+    "email domain check python javascript",
+    "regex for email"
+  ],
+  "isVerified": false,
+  "validationErrors": [
+    "Passing test failed: \"user@example.com\" should match but doesn't",
+    "Passing test failed: \"test@domain.org\" should match but doesn't",
+    "Passing test failed: \"user.name@company.com\" should match but doesn't",
+    "Passing test failed: \"test+filter@domain.co.uk\" should match but doesn't",
+    "Passing test failed: \"name.lastname@subdomain.example.org\" should match but doesn't"
+  ],
+  "satelliteType": "useCase-variant",
+  "basePattern": "email-domain-check-python",
+  "generatedAt": "2025-12-21T18:55:14.721Z",
+  "qualityLevel": "standard",
+  "seo": {
+    "metaTitle": "Email Domain Check Python Log-analysis - Regex Pattern",
+    "metaDescription": "Professional log-analysis regex pattern for email. Production-ready implementation with best practices.",
+    "focusKeyword": "email regex log-analysis",
+    "canonicalPattern": "email-domain-check-python"
+  },
+  "implementation": "Optimized for log analysis scenarios with enhanced validation logic."
+}

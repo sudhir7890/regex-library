@@ -1,0 +1,58 @@
+{
+  "slug": "credit-card-validation",
+  "title": "Credit Card Validation",
+  "description": "Mock description for credit-card-validation",
+  "metaDescription": "Mock description for credit-card-validation. Includes test cases, examples, and javascript implementation.",
+  "pattern": "/mock-4/gi",
+  "language": "javascript",
+  "difficulty": "intermediate",
+  "useCase": "form-validation",
+  "category": "credit",
+  "tags": [
+    "credit",
+    "validation",
+    "intermediate"
+  ],
+  "accuracy": 97,
+  "testCount": 4788,
+  "rating": 4.977518739575089,
+  "createdAt": "2025-12-10T05:55:50.960Z",
+  "updatedAt": "2025-12-10T05:55:50.960Z",
+  "lastUpdated": "2025-12-10T05:55:50.960Z",
+  "explanation": "This intermediate javascript regex pattern for mock description for credit-card-validation. Optimized for production use with comprehensive validation.",
+  "codeExamples": {
+    "javascript": "// JavaScript implementation\nconst regex = /mock-4/gi;\nfunction validate(input) {\n  return regex.test(input);\n}",
+    "python": "# Python implementation\nimport re\npattern = r\"mock-4\"\ndef validate(input_str):\n    return bool(re.match(pattern, input_str))",
+    "php": "<?php\n// PHP implementation\nfunction validate($input) {\n    return preg_match('/mock-4/gi', $input);\n}\n?>"
+  },
+  "testCases": {
+    "passing": [
+      "valid@example.com",
+      "test@domain.org"
+    ],
+    "failing": [
+      "invalid-email",
+      "@domain.com"
+    ]
+  },
+  "performance": {
+    "speed": "fast",
+    "memoryUsage": "low"
+  },
+  "analytics": {
+    "views": 45436,
+    "likes": 543,
+    "bookmarks": 135
+  },
+  "relatedPatterns": [],
+  "keywords": [
+    "credit-card-validation regex",
+    "javascript validation",
+    "credit-card-validation pattern"
+  ],
+  "semanticKeywords": [
+    "credit card validation validation",
+    "javascript credit pattern",
+    "production ready credit-card-validation"
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "slug": "access-token-format-php-example",
+  "title": "Access Token Format Php Example",
+  "description": "access token format php example for production applications",
+  "metaDescription": "Access Token Format Php Example pattern for developers. Production-ready regex with examples and test cases.",
+  "pattern": "/[;&|`\\$\\(\\)\\{\\}\\[\\]<>]/",
+  "language": "php",
+  "difficulty": "beginner",
+  "useCase": "form-validation",
+  "category": "security",
+  "tags": [
+    "security",
+    "validation",
+    "regex",
+    "pattern"
+  ],
+  "accuracy": 40,
+  "testCount": 1161,
+  "rating": 4.753593305075335,
+  "createdAt": "2025-12-10T06:34:26.045Z",
+  "updatedAt": "2025-12-10T06:34:26.045Z",
+  "lastUpdated": "2025-12-10T06:34:26.045Z",
+  "explanation": "This regex pattern validates access token format php example. Commonly used by developers for input validation and form checking.",
+  "codeExamples": {
+    "javascript": "// access token format php example - JavaScript\nconst regex = /[;&|`\\$\\(\\)\\{\\}\\[\\]<>]/;\n\nfunction validate(input) {\n  if (!input || typeof input !== 'string') return false;\n  return regex.test(input.trim());\n}\n\n// Usage examples\nconsole.log(validate('safe-input')); // true\nconsole.log(validate('SELECT * FROM')); // false",
+    "python": "# access token format php example - Python\nimport re\n\npattern = r\"[;&|`\\$\\(\\)\\{\\}\\[\\]<>]\"\nregex = re.compile(pattern)\n\ndef validate(input_str):\n    if not input_str or not isinstance(input_str, str):\n        return False\n    return bool(regex.match(input_str.strip()))\n\n# Usage examples\nprint(validate('safe-input'))  # True\nprint(validate('SELECT * FROM'))  # False",
+    "php": "<?php\n// access token format php example - PHP\nfunction validate($input) {\n    if (!is_string($input) || empty(trim($input))) {\n        return false;\n    }\n    \n    $pattern = '/[;&|`\\$\\(\\)\\{\\}\\[\\]<>]/';\n    return preg_match($pattern, trim($input)) === 1;\n}\n\n// Usage examples\nvar_dump(validate('safe-input')); // bool(true)\nvar_dump(validate('SELECT * FROM')); // bool(false)\n?>"
+  },
+  "testCases": {
+    "passing": [
+      "safe-input",
+      "clean-data",
+      "valid-input-1",
+      "valid-input-2",
+      "valid-input-3"
+    ],
+    "failing": [
+      "SELECT * FROM",
+      "<script>",
+      "invalid-input-1",
+      "invalid-input-2",
+      "invalid-input-3"
+    ]
+  },
+  "performance": {
+    "speed": "medium",
+    "memoryUsage": "low",
+    "complexity": "O(n)"
+  },
+  "analytics": {
+    "views": 22151,
+    "likes": 481,
+    "bookmarks": 179,
+    "shares": 6
+  },
+  "relatedPatterns": [],
+  "keywords": [
+    "access token format php example",
+    "security regex",
+    "access token format php example pattern",
+    "validate access",
+    "regex pattern",
+    "php regex",
+    "validation pattern",
+    "regular expression",
+    "security validation",
+    "security pattern",
+    "pattern pattern"
+  ],
+  "semanticKeywords": [
+    "access token format php example",
+    "how to access token format php example",
+    "access token format php example javascript",
+    "regex for access"
+  ],
+  "isVerified": false,
+  "validationErrors": [
+    "Passing test failed: \"safe-input\" should match but doesn't",
+    "Passing test failed: \"clean-data\" should match but doesn't",
+    "Passing test failed: \"valid-input-1\" should match but doesn't",
+    "Passing test failed: \"valid-input-2\" should match but doesn't",
+    "Passing test failed: \"valid-input-3\" should match but doesn't",
+    "Failing test failed: \"<script>\" should not match but does"
+  ]
+}

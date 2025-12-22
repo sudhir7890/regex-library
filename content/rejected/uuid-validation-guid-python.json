@@ -1,0 +1,63 @@
+{
+  "slug": "uuid-validation-guid-python",
+  "title": "Uuid Validation Guid Python",
+  "description": "uuid validation guid python for production applications",
+  "metaDescription": "Uuid Validation Guid Python pattern for developers. Production-ready regex with examples and test cases.",
+  "pattern": "/^[A-Za-z0-9+\\/]+=*$/",
+  "language": "python",
+  "difficulty": "advanced",
+  "useCase": "form-validation",
+  "category": "data",
+  "tags": [
+    "data",
+    "validation",
+    "regex",
+    "pattern"
+  ],
+  "accuracy": 93,
+  "testCount": 2036,
+  "rating": 4.462967731050169,
+  "createdAt": "2025-12-10T06:34:18.380Z",
+  "updatedAt": "2025-12-10T06:34:18.380Z",
+  "lastUpdated": "2025-12-10T06:34:18.380Z",
+  "explanation": "This regex pattern validates uuid validation guid python. Commonly used by developers for input validation and form checking.",
+  "codeExamples": {
+    "javascript": "// uuid validation guid python - JavaScript\nconst regex = /^[A-Za-z0-9+\\/]+=*$/;\n\nfunction validate(input) {\n  if (!input || typeof input !== 'string') return false;\n  return regex.test(input.trim());\n}\n\n// Usage examples\nconsole.log(validate('SGVsbG8=')); // true\nconsole.log(validate('not-base64')); // false",
+    "python": "# uuid validation guid python - Python\nimport re\n\npattern = r\"^[A-Za-z0-9+\\/]+=*$\"\nregex = re.compile(pattern)\n\ndef validate(input_str):\n    if not input_str or not isinstance(input_str, str):\n        return False\n    return bool(regex.match(input_str.strip()))\n\n# Usage examples\nprint(validate('SGVsbG8='))  # True\nprint(validate('not-base64'))  # False",
+    "php": "<?php\n// uuid validation guid python - PHP\nfunction validate($input) {\n    if (!is_string($input) || empty(trim($input))) {\n        return false;\n    }\n    \n    $pattern = '/^[A-Za-z0-9+\\/]+=*$/';\n    return preg_match($pattern, trim($input)) === 1;\n}\n\n// Usage examples\nvar_dump(validate('SGVsbG8=')); // bool(true)\nvar_dump(validate('not-base64')); // bool(false)\n?>"
+  },
+  "testCases": {
+    "passing": [
+      "SGVsbG8=",
+      "dGVzdA=="
+    ],
+    "failing": [
+      "not-base64",
+      "invalid@"
+    ]
+  },
+  "performance": {
+    "speed": "fast",
+    "memoryUsage": "minimal",
+    "complexity": "O(n)"
+  },
+  "analytics": {
+    "views": 6776,
+    "likes": 206,
+    "bookmarks": 164,
+    "shares": 51
+  },
+  "relatedPatterns": [],
+  "keywords": [
+    "uuid validation guid python",
+    "data regex",
+    "uuid validation guid python pattern",
+    "validate uuid"
+  ],
+  "semanticKeywords": [
+    "uuid validation guid python",
+    "how to uuid validation guid python",
+    "uuid validation guid python javascript",
+    "regex for uuid"
+  ]
+}

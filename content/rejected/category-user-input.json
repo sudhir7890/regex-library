@@ -1,0 +1,15 @@
+{
+  "title": "User-input Patterns",
+  "description": "Comprehensive collection of user-input regex patterns",
+  "patterns": [
+    "email-validation-strict"
+  ],
+  "seo": {
+    "title": "user-input Regex Patterns - Complete Collection",
+    "description": "Professional user-input regex patterns with examples, test cases, and implementation guides."
+  },
+  "language": "javascript",
+  "difficulty": "intermediate",
+  "pattern": "/^.*$/",
+  "metaDescription": "User-input Patterns pattern for developers. Production-ready regex with examples and test cases."
+}

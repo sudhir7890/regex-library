@@ -1,0 +1,7 @@
+{
+  "title": "JAVASCRIPT Regex Patterns",
+  "description": "Regex patterns optimized for javascript",
+  "patterns": [
+    "email-validation-strict"
+  ]
+}

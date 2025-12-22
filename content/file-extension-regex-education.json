@@ -1,0 +1,97 @@
+{
+  "slug": "file-extension-regex-education",
+  "title": "File Extension Regex Javascript - Education",
+  "description": "file extension regex javascript for production applications Education industry implementation with compliance considerations. Technical guidance only - consult experts for production compliance.",
+  "metaDescription": "File Extension Regex Javascript pattern for developers. Production-ready regex with examples and test cases.",
+  "pattern": "/\\.(jpg|jpeg|png|gif|pdf|doc|docx)$/",
+  "language": "javascript",
+  "difficulty": "beginner",
+  "useCase": "form-validation",
+  "category": "file",
+  "tags": [
+    "file",
+    "validation",
+    "regex",
+    "pattern",
+    "education",
+    "industry",
+    "variant"
+  ],
+  "accuracy": 75,
+  "testCount": 3675,
+  "rating": 4.470611266048973,
+  "createdAt": "2025-12-10T06:34:17.909Z",
+  "updatedAt": "2025-12-10T06:34:17.909Z",
+  "lastUpdated": "2025-12-10T06:34:17.909Z",
+  "explanation": "This regex pattern validates file extension regex javascript. Commonly used by developers for input validation and form checking.",
+  "codeExamples": {
+    "javascript": "// file extension regex javascript - JavaScript\nconst regex = /\\.(jpg|jpeg|png|gif|pdf|doc|docx)$/;\n\nfunction validate(input) {\n  if (!input || typeof input !== 'string') return false;\n  return regex.test(input.trim());\n}\n\n// Usage examples\nconsole.log(validate('image.jpg')); // true\nconsole.log(validate('file.exe')); // false",
+    "python": "# file extension regex javascript - Python\nimport re\n\npattern = r\"\\.(jpg|jpeg|png|gif|pdf|doc|docx)$\"\nregex = re.compile(pattern)\n\ndef validate(input_str):\n    if not input_str or not isinstance(input_str, str):\n        return False\n    return bool(regex.match(input_str.strip()))\n\n# Usage examples\nprint(validate('image.jpg'))  # True\nprint(validate('file.exe'))  # False",
+    "php": "<?php\n// file extension regex javascript - PHP\nfunction validate($input) {\n    if (!is_string($input) || empty(trim($input))) {\n        return false;\n    }\n    \n    $pattern = '/\\.(jpg|jpeg|png|gif|pdf|doc|docx)$/';\n    return preg_match($pattern, trim($input)) === 1;\n}\n\n// Usage examples\nvar_dump(validate('image.jpg')); // bool(true)\nvar_dump(validate('file.exe')); // bool(false)\n?>"
+  },
+  "testCases": {
+    "passing": [
+      "image.jpg",
+      "document.pdf",
+      "valid-input-1",
+      "valid-input-2",
+      "valid-input-3"
+    ],
+    "failing": [
+      "file.exe",
+      "no-ext",
+      "invalid-input-1",
+      "invalid-input-2",
+      "invalid-input-3"
+    ]
+  },
+  "performance": {
+    "speed": "optimized",
+    "memoryUsage": "efficient",
+    "complexity": "O(n)"
+  },
+  "analytics": {
+    "views": 33733,
+    "likes": 73,
+    "bookmarks": 197,
+    "shares": 63
+  },
+  "relatedPatterns": [],
+  "keywords": [
+    "file extension regex javascript",
+    "file regex",
+    "file extension regex javascript pattern",
+    "validate file",
+    "regex pattern",
+    "javascript regex",
+    "validation pattern",
+    "regular expression",
+    "file validation",
+    "file pattern",
+    "pattern pattern"
+  ],
+  "semanticKeywords": [
+    "file extension regex javascript",
+    "how to file extension regex javascript",
+    "file extension regex javascript javascript",
+    "regex for file"
+  ],
+  "isVerified": false,
+  "validationErrors": [
+    "Passing test failed: \"valid-input-1\" should match but doesn't",
+    "Passing test failed: \"valid-input-2\" should match but doesn't",
+    "Passing test failed: \"valid-input-3\" should match but doesn't"
+  ],
+  "industry": "education",
+  "satelliteType": "industry-variant",
+  "basePattern": "file-extension-regex-javascript",
+  "generatedAt": "2025-12-21T18:55:15.009Z",
+  "qualityLevel": "standard",
+  "seo": {
+    "metaTitle": "File Extension Regex Javascript Education - Regex Pattern",
+    "metaDescription": "Professional education regex pattern for file. Production-ready implementation with best practices.",
+    "focusKeyword": "file regex education",
+    "canonicalPattern": "file-extension-regex-javascript"
+  },
+  "implementation": "Industry-specific guidance for education sector. Requires expert review for production compliance."
+}

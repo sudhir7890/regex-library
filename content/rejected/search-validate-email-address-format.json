@@ -1,0 +1,18 @@
+{
+  "query": "validate email address format",
+  "results": [
+    "email-validation-strict"
+  ],
+  "totalResults": 1,
+  "relatedSearches": [
+    "how to validate email with regex",
+    "best email validation pattern",
+    "email regex javascript"
+  ],
+  "title": "Search Validate Email Address Format",
+  "description": "Search Validate Email Address Format pattern for production applications",
+  "language": "javascript",
+  "difficulty": "intermediate",
+  "pattern": "/^.*$/",
+  "metaDescription": "Search Validate Email Address Format pattern for developers. Production-ready regex with examples and test cases."
+}

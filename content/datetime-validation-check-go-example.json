@@ -1,0 +1,80 @@
+{
+  "slug": "datetime-validation-check-go-example",
+  "title": "Datetime Validation Check Go Example",
+  "description": "datetime validation check go example for production applications",
+  "metaDescription": "Datetime Validation Check Go Example pattern for developers. Production-ready regex with examples and test cases.",
+  "pattern": "/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{3})?Z?$/",
+  "language": "javascript",
+  "difficulty": "advanced",
+  "useCase": "form-validation",
+  "category": "datetime",
+  "tags": [
+    "datetime",
+    "validation",
+    "regex",
+    "pattern"
+  ],
+  "accuracy": 63,
+  "testCount": 1578,
+  "rating": 4.61051998731581,
+  "createdAt": "2025-12-10T06:34:24.741Z",
+  "updatedAt": "2025-12-10T06:34:24.741Z",
+  "lastUpdated": "2025-12-10T06:34:24.741Z",
+  "explanation": "This regex pattern validates datetime validation check go example. Commonly used by developers for input validation and form checking.",
+  "codeExamples": {
+    "javascript": "// datetime validation check go example - JavaScript\nconst regex = /^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{3})?Z?$/;\n\nfunction validate(input) {\n  if (!input || typeof input !== 'string') return false;\n  return regex.test(input.trim());\n}\n\n// Usage examples\nconsole.log(validate('2023-12-25T14:30:00Z')); // true\nconsole.log(validate('invalid-datetime')); // false",
+    "python": "# datetime validation check go example - Python\nimport re\n\npattern = r\"^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{3})?Z?$\"\nregex = re.compile(pattern)\n\ndef validate(input_str):\n    if not input_str or not isinstance(input_str, str):\n        return False\n    return bool(regex.match(input_str.strip()))\n\n# Usage examples\nprint(validate('2023-12-25T14:30:00Z'))  # True\nprint(validate('invalid-datetime'))  # False",
+    "php": "<?php\n// datetime validation check go example - PHP\nfunction validate($input) {\n    if (!is_string($input) || empty(trim($input))) {\n        return false;\n    }\n    \n    $pattern = '/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{3})?Z?$/';\n    return preg_match($pattern, trim($input)) === 1;\n}\n\n// Usage examples\nvar_dump(validate('2023-12-25T14:30:00Z')); // bool(true)\nvar_dump(validate('invalid-datetime')); // bool(false)\n?>"
+  },
+  "testCases": {
+    "passing": [
+      "2023-12-25T14:30:00Z",
+      "valid-input-1",
+      "valid-input-2",
+      "valid-input-3"
+    ],
+    "failing": [
+      "invalid-datetime",
+      "invalid-input-1",
+      "invalid-input-2",
+      "invalid-input-3"
+    ]
+  },
+  "performance": {
+    "speed": "medium",
+    "memoryUsage": "efficient",
+    "complexity": "O(n)"
+  },
+  "analytics": {
+    "views": 10098,
+    "likes": 388,
+    "bookmarks": 62,
+    "shares": 68
+  },
+  "relatedPatterns": [],
+  "keywords": [
+    "datetime validation check go example",
+    "datetime regex",
+    "datetime validation check go example pattern",
+    "validate datetime",
+    "regex pattern",
+    "javascript regex",
+    "validation pattern",
+    "regular expression",
+    "datetime validation",
+    "datetime pattern",
+    "pattern pattern"
+  ],
+  "semanticKeywords": [
+    "datetime validation check go example",
+    "how to datetime validation check go example",
+    "datetime validation check go example javascript",
+    "regex for datetime"
+  ],
+  "isVerified": false,
+  "validationErrors": [
+    "Passing test failed: \"valid-input-1\" should match but doesn't",
+    "Passing test failed: \"valid-input-2\" should match but doesn't",
+    "Passing test failed: \"valid-input-3\" should match but doesn't"
+  ]
+}

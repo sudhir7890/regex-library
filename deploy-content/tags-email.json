@@ -1,0 +1,7 @@
+{
+  "title": "#email",
+  "patterns": [
+    "email-validation-strict"
+  ],
+  "description": "All regex patterns tagged with email"
+}

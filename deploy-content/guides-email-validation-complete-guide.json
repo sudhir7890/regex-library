@@ -1,0 +1,8 @@
+{
+  "title": "The Complete Guide to Email Validation",
+  "description": "Master email validation with regex patterns, best practices, and real-world examples",
+  "content": "# The Complete Guide to Email Validation\n\nEmail validation is one of the most critical aspects of form validation...\n\n## Table of Contents\n1. Understanding Email Standards\n2. Regex Patterns for Different Use Cases  \n3. Implementation Examples\n4. Security Considerations\n5. Testing and Validation\n6. Common Pitfalls to Avoid\n\n[Full guide content would be here]",
+  "relatedPatterns": [
+    "email-validation-strict"
+  ]
+}

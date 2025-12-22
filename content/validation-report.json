@@ -1,0 +1,193 @@
+{
+  "timestamp": "2025-12-10T07:15:21.926Z",
+  "stats": {
+    "totalFiles": 6179,
+    "validFiles": 6159,
+    "fixedFiles": 20,
+    "errorFiles": 20
+  },
+  "fixes": [
+    "category-email.json: Fixed required_fields - Missing required fields: pattern, language, difficulty",
+    "category-email.json: Fixed seo_fields - metaDescription should be 50-160 characters",
+    "category-forms.json: Fixed required_fields - Missing required fields: pattern, language, difficulty",
+    "category-forms.json: Fixed seo_fields - metaDescription should be 50-160 characters",
+    "category-rfc5322.json: Fixed required_fields - Missing required fields: pattern, language, difficulty",
+    "category-rfc5322.json: Fixed seo_fields - metaDescription should be 50-160 characters",
+    "category-security.json: Fixed required_fields - Missing required fields: pattern, language, difficulty",
+    "category-security.json: Fixed seo_fields - metaDescription should be 50-160 characters",
+    "category-user-input.json: Fixed required_fields - Missing required fields: pattern, language, difficulty",
+    "category-user-input.json: Fixed seo_fields - metaDescription should be 50-160 characters",
+    "category-validation.json: Fixed required_fields - Missing required fields: pattern, language, difficulty",
+    "category-validation.json: Fixed seo_fields - metaDescription should be 50-160 characters",
+    "cheatsheet-email-validation.json: Fixed required_fields - Missing required fields: description, pattern, language, difficulty",
+    "cheatsheet-email-validation.json: Fixed seo_fields - metaDescription should be 50-160 characters",
+    "difficulty-advanced.json: Fixed required_fields - Missing required fields: description, pattern, language, difficulty",
+    "difficulty-advanced.json: Fixed seo_fields - metaDescription should be 50-160 characters",
+    "language-javascript.json: Fixed required_fields - Missing required fields: pattern, language, difficulty",
+    "language-javascript.json: Fixed seo_fields - metaDescription should be 50-160 characters",
+    "search-best-email-validation-pattern.json: Fixed required_fields - Missing required fields: title, description, pattern, language, difficulty",
+    "search-best-email-validation-pattern.json: Fixed seo_fields - metaDescription should be 50-160 characters",
+    "search-email-regex-javascript.json: Fixed required_fields - Missing required fields: title, description, pattern, language, difficulty",
+    "search-email-regex-javascript.json: Fixed seo_fields - metaDescription should be 50-160 characters",
+    "search-how-to-validate-email-with-regex.json: Fixed required_fields - Missing required fields: title, description, pattern, language, difficulty",
+    "search-how-to-validate-email-with-regex.json: Fixed seo_fields - metaDescription should be 50-160 characters",
+    "search-validate-email-address-format.json: Fixed required_fields - Missing required fields: title, description, pattern, language, difficulty",
+    "search-validate-email-address-format.json: Fixed seo_fields - metaDescription should be 50-160 characters",
+    "tags-email.json: Fixed required_fields - Missing required fields: pattern, language, difficulty",
+    "tags-email.json: Fixed seo_fields - metaDescription should be 50-160 characters",
+    "tags-forms.json: Fixed required_fields - Missing required fields: pattern, language, difficulty",
+    "tags-forms.json: Fixed seo_fields - metaDescription should be 50-160 characters",
+    "tags-rfc5322.json: Fixed required_fields - Missing required fields: pattern, language, difficulty",
+    "tags-rfc5322.json: Fixed seo_fields - metaDescription should be 50-160 characters",
+    "tags-security.json: Fixed required_fields - Missing required fields: pattern, language, difficulty",
+    "tags-security.json: Fixed seo_fields - metaDescription should be 50-160 characters",
+    "tags-user-input.json: Fixed required_fields - Missing required fields: pattern, language, difficulty",
+    "tags-user-input.json: Fixed seo_fields - metaDescription should be 50-160 characters",
+    "tags-validation.json: Fixed required_fields - Missing required fields: pattern, language, difficulty",
+    "tags-validation.json: Fixed seo_fields - metaDescription should be 50-160 characters",
+    "use-case-form-validation.json: Fixed required_fields - Missing required fields: description, pattern, language, difficulty",
+    "use-case-form-validation.json: Fixed seo_fields - metaDescription should be 50-160 characters"
+  ],
+  "errors": [
+    {
+      "file": "category-email.json",
+      "errors": [
+        "required_fields: Missing required fields: pattern, language, difficulty",
+        "seo_fields: metaDescription should be 50-160 characters"
+      ]
+    },
+    {
+      "file": "category-forms.json",
+      "errors": [
+        "required_fields: Missing required fields: pattern, language, difficulty",
+        "seo_fields: metaDescription should be 50-160 characters"
+      ]
+    },
+    {
+      "file": "category-rfc5322.json",
+      "errors": [
+        "required_fields: Missing required fields: pattern, language, difficulty",
+        "seo_fields: metaDescription should be 50-160 characters"
+      ]
+    },
+    {
+      "file": "category-security.json",
+      "errors": [
+        "required_fields: Missing required fields: pattern, language, difficulty",
+        "seo_fields: metaDescription should be 50-160 characters"
+      ]
+    },
+    {
+      "file": "category-user-input.json",
+      "errors": [
+        "required_fields: Missing required fields: pattern, language, difficulty",
+        "seo_fields: metaDescription should be 50-160 characters"
+      ]
+    },
+    {
+      "file": "category-validation.json",
+      "errors": [
+        "required_fields: Missing required fields: pattern, language, difficulty",
+        "seo_fields: metaDescription should be 50-160 characters"
+      ]
+    },
+    {
+      "file": "cheatsheet-email-validation.json",
+      "errors": [
+        "required_fields: Missing required fields: description, pattern, language, difficulty",
+        "seo_fields: metaDescription should be 50-160 characters"
+      ]
+    },
+    {
+      "file": "difficulty-advanced.json",
+      "errors": [
+        "required_fields: Missing required fields: description, pattern, language, difficulty",
+        "seo_fields: metaDescription should be 50-160 characters"
+      ]
+    },
+    {
+      "file": "language-javascript.json",
+      "errors": [
+        "required_fields: Missing required fields: pattern, language, difficulty",
+        "seo_fields: metaDescription should be 50-160 characters"
+      ]
+    },
+    {
+      "file": "search-best-email-validation-pattern.json",
+      "errors": [
+        "required_fields: Missing required fields: title, description, pattern, language, difficulty",
+        "seo_fields: metaDescription should be 50-160 characters"
+      ]
+    },
+    {
+      "file": "search-email-regex-javascript.json",
+      "errors": [
+        "required_fields: Missing required fields: title, description, pattern, language, difficulty",
+        "seo_fields: metaDescription should be 50-160 characters"
+      ]
+    },
+    {
+      "file": "search-how-to-validate-email-with-regex.json",
+      "errors": [
+        "required_fields: Missing required fields: title, description, pattern, language, difficulty",
+        "seo_fields: metaDescription should be 50-160 characters"
+      ]
+    },
+    {
+      "file": "search-validate-email-address-format.json",
+      "errors": [
+        "required_fields: Missing required fields: title, description, pattern, language, difficulty",
+        "seo_fields: metaDescription should be 50-160 characters"
+      ]
+    },
+    {
+      "file": "tags-email.json",
+      "errors": [
+        "required_fields: Missing required fields: pattern, language, difficulty",
+        "seo_fields: metaDescription should be 50-160 characters"
+      ]
+    },
+    {
+      "file": "tags-forms.json",
+      "errors": [
+        "required_fields: Missing required fields: pattern, language, difficulty",
+        "seo_fields: metaDescription should be 50-160 characters"
+      ]
+    },
+    {
+      "file": "tags-rfc5322.json",
+      "errors": [
+        "required_fields: Missing required fields: pattern, language, difficulty",
+        "seo_fields: metaDescription should be 50-160 characters"
+      ]
+    },
+    {
+      "file": "tags-security.json",
+      "errors": [
+        "required_fields: Missing required fields: pattern, language, difficulty",
+        "seo_fields: metaDescription should be 50-160 characters"
+      ]
+    },
+    {
+      "file": "tags-user-input.json",
+      "errors": [
+        "required_fields: Missing required fields: pattern, language, difficulty",
+        "seo_fields: metaDescription should be 50-160 characters"
+      ]
+    },
+    {
+      "file": "tags-validation.json",
+      "errors": [
+        "required_fields: Missing required fields: pattern, language, difficulty",
+        "seo_fields: metaDescription should be 50-160 characters"
+      ]
+    },
+    {
+      "file": "use-case-form-validation.json",
+      "errors": [
+        "required_fields: Missing required fields: description, pattern, language, difficulty",
+        "seo_fields: metaDescription should be 50-160 characters"
+      ]
+    }
+  ]
+}

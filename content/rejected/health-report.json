@@ -1,0 +1,25 @@
+{
+  "timestamp": "2025-12-10T07:18:21.073Z",
+  "lastValidation": null,
+  "totalFiles": 6179,
+  "healthScore": "100.0",
+  "issues": {
+    "totalErrors": 20,
+    "fixedIssues": 40,
+    "commonIssues": [
+      {
+        "issue": "Missing required fields",
+        "count": 20
+      },
+      {
+        "issue": "metaDescription should be 50",
+        "count": 20
+      }
+    ]
+  },
+  "recommendations": [
+    "Run validator again to address remaining data quality issues",
+    "Consider improving Missing required fields validation in content generation scripts",
+    "Consider improving metaDescription should be 50 validation in content generation scripts"
+  ]
+}

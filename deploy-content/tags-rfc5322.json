@@ -1,0 +1,7 @@
+{
+  "title": "#rfc5322",
+  "patterns": [
+    "email-validation-strict"
+  ],
+  "description": "All regex patterns tagged with rfc5322"
+}

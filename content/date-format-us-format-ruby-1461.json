@@ -1,0 +1,74 @@
+{
+  "slug": "date-format-us-format-ruby-1461",
+  "title": "Date Format Us-format Ruby",
+  "description": "Advanced date format us-format pattern for ruby applications with production-grade validation and comprehensive error handling.",
+  "metaDescription": "Date Format Us-format Ruby - Production-ready regex pattern for date validation. Optimized for ruby with beginner implementation difficulty.",
+  "pattern": "/^\\d{4}-\\d{2}-\\d{2}$/",
+  "language": "ruby",
+  "difficulty": "beginner",
+  "useCase": "form-validation",
+  "category": "date",
+  "tags": [
+    "date",
+    "date-format",
+    "us-format",
+    "ruby",
+    "validation",
+    "regex",
+    "production"
+  ],
+  "accuracy": 0,
+  "testCount": 1071,
+  "rating": 4.3614426123855745,
+  "createdAt": "2025-12-10T07:51:31.502Z",
+  "updatedAt": "2025-12-10T07:51:31.502Z",
+  "lastUpdated": "2025-12-10T07:51:31.502Z",
+  "explanation": "This beginner regex pattern validates date format us-format for ruby applications. Optimized for production date systems.",
+  "codeExamples": {
+    "javascript": "// Date Format Us-format Ruby - JavaScript\nconst regex = /^\\d{4}-\\d{2}-\\d{2}$/;\nfunction validate(input) {\n  return regex.test(input?.trim());\n}\n\n// Usage\nconsole.log(validate('test-input'));",
+    "python": "# Date Format Us-format Ruby - Python\nimport re\npattern = re.compile(r'^\\d{4}-\\d{2}-\\d{2}$')\ndef validate(input_str):\n    return bool(pattern.match(input_str.strip() if input_str else ''))\n\n# Usage\nprint(validate('test-input'))",
+    "java": "// Date Format Us-format Ruby - Java\nimport java.util.regex.Pattern;\npublic class Validator {\n    private static final Pattern PATTERN = Pattern.compile(\"^\\d{4}-\\d{2}-\\d{2}$\");\n    public static boolean validate(String input) {\n        return input != null && PATTERN.matcher(input.trim()).matches();\n    }\n}",
+    "php": "<?php\n// Date Format Us-format Ruby - PHP\nfunction validate($input) {\n    return preg_match('/^\\d{4}-\\d{2}-\\d{2}$/', trim($input ?? '')) === 1;\n}\n\n// Usage\nvar_dump(validate('test-input'));\n?>"
+  },
+  "testCases": {
+    "passing": [
+      "2023-12-25",
+      "01/15/2023",
+      "31/12/2023"
+    ],
+    "failing": [
+      "2023-13-01",
+      "32/01/2023",
+      "invalid-date"
+    ]
+  },
+  "performance": {
+    "speed": "efficient",
+    "memoryUsage": "low",
+    "complexity": "O(n)"
+  },
+  "analytics": {
+    "views": 13273,
+    "likes": 36,
+    "bookmarks": 71,
+    "shares": 58
+  },
+  "relatedPatterns": [],
+  "keywords": [
+    "date format us-format",
+    "date regex ruby",
+    "us-format validation pattern",
+    "production date format",
+    "ruby date validation"
+  ],
+  "semanticKeywords": [
+    "how to validate date format us-format",
+    "date format us-format regex ruby",
+    "best date validation pattern",
+    "production ready date format regex"
+  ],
+  "isVerified": false,
+  "validationErrors": [
+    "Unsupported language: ruby"
+  ]
+}

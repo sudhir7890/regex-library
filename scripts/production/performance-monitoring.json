@@ -1,0 +1,49 @@
+{
+  "webVitals": {
+    "fcp": {
+      "threshold": 1800,
+      "alertOn": "p95"
+    },
+    "lcp": {
+      "threshold": 2500,
+      "alertOn": "p95"
+    },
+    "fid": {
+      "threshold": 100,
+      "alertOn": "p95"
+    },
+    "cls": {
+      "threshold": 0.1,
+      "alertOn": "p95"
+    },
+    "ttfb": {
+      "threshold": 600,
+      "alertOn": "p95"
+    }
+  },
+  "customMetrics": {
+    "patternSearchTime": {
+      "threshold": 500,
+      "alertOn": "p95"
+    },
+    "patternRenderTime": {
+      "threshold": 200,
+      "alertOn": "p95"
+    },
+    "affiliateClickThrough": {
+      "threshold": 0.02,
+      "alertOn": "below"
+    },
+    "errorPageViews": {
+      "threshold": 0.01,
+      "alertOn": "above"
+    }
+  },
+  "rum": {
+    "enabled": true,
+    "sampleRate": 0.1,
+    "trackResources": true,
+    "trackLongTasks": true,
+    "trackLayoutShifts": true
+  }
+}

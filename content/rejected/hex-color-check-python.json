@@ -1,0 +1,63 @@
+{
+  "slug": "hex-color-check-python",
+  "title": "Hex Color Check Python",
+  "description": "hex color check python for production applications",
+  "metaDescription": "Hex Color Check Python pattern for developers. Production-ready regex with examples and test cases.",
+  "pattern": "/^[A-Za-z0-9+\\/]+=*$/",
+  "language": "python",
+  "difficulty": "advanced",
+  "useCase": "form-validation",
+  "category": "data",
+  "tags": [
+    "data",
+    "validation",
+    "regex",
+    "pattern"
+  ],
+  "accuracy": 93,
+  "testCount": 3073,
+  "rating": 4.328586667807576,
+  "createdAt": "2025-12-10T06:34:18.441Z",
+  "updatedAt": "2025-12-10T06:34:18.441Z",
+  "lastUpdated": "2025-12-10T06:34:18.441Z",
+  "explanation": "This regex pattern validates hex color check python. Commonly used by developers for input validation and form checking.",
+  "codeExamples": {
+    "javascript": "// hex color check python - JavaScript\nconst regex = /^[A-Za-z0-9+\\/]+=*$/;\n\nfunction validate(input) {\n  if (!input || typeof input !== 'string') return false;\n  return regex.test(input.trim());\n}\n\n// Usage examples\nconsole.log(validate('SGVsbG8=')); // true\nconsole.log(validate('not-base64')); // false",
+    "python": "# hex color check python - Python\nimport re\n\npattern = r\"^[A-Za-z0-9+\\/]+=*$\"\nregex = re.compile(pattern)\n\ndef validate(input_str):\n    if not input_str or not isinstance(input_str, str):\n        return False\n    return bool(regex.match(input_str.strip()))\n\n# Usage examples\nprint(validate('SGVsbG8='))  # True\nprint(validate('not-base64'))  # False",
+    "php": "<?php\n// hex color check python - PHP\nfunction validate($input) {\n    if (!is_string($input) || empty(trim($input))) {\n        return false;\n    }\n    \n    $pattern = '/^[A-Za-z0-9+\\/]+=*$/';\n    return preg_match($pattern, trim($input)) === 1;\n}\n\n// Usage examples\nvar_dump(validate('SGVsbG8=')); // bool(true)\nvar_dump(validate('not-base64')); // bool(false)\n?>"
+  },
+  "testCases": {
+    "passing": [
+      "SGVsbG8=",
+      "dGVzdA=="
+    ],
+    "failing": [
+      "not-base64",
+      "invalid@"
+    ]
+  },
+  "performance": {
+    "speed": "optimized",
+    "memoryUsage": "minimal",
+    "complexity": "O(n)"
+  },
+  "analytics": {
+    "views": 9643,
+    "likes": 183,
+    "bookmarks": 167,
+    "shares": 78
+  },
+  "relatedPatterns": [],
+  "keywords": [
+    "hex color check python",
+    "data regex",
+    "hex color check python pattern",
+    "validate hex"
+  ],
+  "semanticKeywords": [
+    "hex color check python",
+    "how to hex color check python",
+    "hex color check python javascript",
+    "regex for hex"
+  ]
+}

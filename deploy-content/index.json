@@ -1,0 +1,727 @@
+{
+  "totalPatterns": 102,
+  "categories": [
+    "credit",
+    "validation",
+    "data",
+    "email"
+  ],
+  "lastUpdated": "2025-12-10T06:26:25.290Z",
+  "deploymentVersion": "1.0.0",
+  "patterns": [
+    {
+      "slug": "credit-card-validation",
+      "title": "Credit Card Validation",
+      "category": "credit",
+      "difficulty": "intermediate",
+      "language": "javascript"
+    },
+    {
+      "slug": "credit-card",
+      "title": "Credit Card Number Pattern",
+      "category": "validation",
+      "difficulty": "beginner",
+      "language": "javascript"
+    },
+    {
+      "slug": "data-base64 encoding-legacy-v10-1765347434658",
+      "title": "Base64 Encoding (Legacy v10)",
+      "category": "data",
+      "difficulty": "intermediate",
+      "language": "java"
+    },
+    {
+      "slug": "data-base64 encoding-legacy-v100-1765347439637",
+      "title": "Base64 Encoding (Legacy v100)",
+      "category": "data",
+      "difficulty": "intermediate",
+      "language": "java"
+    },
+    {
+      "slug": "data-base64 encoding-legacy-v102-1765347439747",
+      "title": "Base64 Encoding (Legacy v102)",
+      "category": "data",
+      "difficulty": "beginner",
+      "language": "java"
+    },
+    {
+      "slug": "data-base64 encoding-legacy-v104-1765347439857",
+      "title": "Base64 Encoding (Legacy v104)",
+      "category": "data",
+      "difficulty": "advanced",
+      "language": "java"
+    },
+    {
+      "slug": "data-base64 encoding-legacy-v106-1765347439967",
+      "title": "Base64 Encoding (Legacy v106)",
+      "category": "data",
+      "difficulty": "intermediate",
+      "language": "java"
+    },
+    {
+      "slug": "data-base64 encoding-legacy-v108-1765347440077",
+      "title": "Base64 Encoding (Legacy v108)",
+      "category": "data",
+      "difficulty": "beginner",
+      "language": "java"
+    },
+    {
+      "slug": "data-base64 encoding-legacy-v110-1765347440188",
+      "title": "Base64 Encoding (Legacy v110)",
+      "category": "data",
+      "difficulty": "advanced",
+      "language": "java"
+    },
+    {
+      "slug": "data-base64 encoding-legacy-v112-1765347440298",
+      "title": "Base64 Encoding (Legacy v112)",
+      "category": "data",
+      "difficulty": "intermediate",
+      "language": "java"
+    },
+    {
+      "slug": "data-base64 encoding-legacy-v114-1765347440408",
+      "title": "Base64 Encoding (Legacy v114)",
+      "category": "data",
+      "difficulty": "beginner",
+      "language": "java"
+    },
+    {
+      "slug": "data-base64 encoding-legacy-v116-1765347440518",
+      "title": "Base64 Encoding (Legacy v116)",
+      "category": "data",
+      "difficulty": "advanced",
+      "language": "java"
+    },
+    {
+      "slug": "data-base64 encoding-legacy-v118-1765347440628",
+      "title": "Base64 Encoding (Legacy v118)",
+      "category": "data",
+      "difficulty": "intermediate",
+      "language": "java"
+    },
+    {
+      "slug": "data-base64 encoding-legacy-v12-1765347434769",
+      "title": "Base64 Encoding (Legacy v12)",
+      "category": "data",
+      "difficulty": "beginner",
+      "language": "java"
+    },
+    {
+      "slug": "data-base64 encoding-legacy-v120-1765347440741",
+      "title": "Base64 Encoding (Legacy v120)",
+      "category": "data",
+      "difficulty": "beginner",
+      "language": "java"
+    },
+    {
+      "slug": "data-base64 encoding-legacy-v122-1765347440852",
+      "title": "Base64 Encoding (Legacy v122)",
+      "category": "data",
+      "difficulty": "advanced",
+      "language": "java"
+    },
+    {
+      "slug": "data-base64 encoding-legacy-v124-1765347440962",
+      "title": "Base64 Encoding (Legacy v124)",
+      "category": "data",
+      "difficulty": "intermediate",
+      "language": "java"
+    },
+    {
+      "slug": "data-base64 encoding-legacy-v126-1765347441072",
+      "title": "Base64 Encoding (Legacy v126)",
+      "category": "data",
+      "difficulty": "beginner",
+      "language": "java"
+    },
+    {
+      "slug": "data-base64 encoding-legacy-v128-1765347441182",
+      "title": "Base64 Encoding (Legacy v128)",
+      "category": "data",
+      "difficulty": "advanced",
+      "language": "java"
+    },
+    {
+      "slug": "data-base64 encoding-legacy-v130-1765347441292",
+      "title": "Base64 Encoding (Legacy v130)",
+      "category": "data",
+      "difficulty": "intermediate",
+      "language": "java"
+    },
+    {
+      "slug": "data-base64 encoding-legacy-v132-1765347441402",
+      "title": "Base64 Encoding (Legacy v132)",
+      "category": "data",
+      "difficulty": "beginner",
+      "language": "java"
+    },
+    {
+      "slug": "data-base64 encoding-legacy-v134-1765347441513",
+      "title": "Base64 Encoding (Legacy v134)",
+      "category": "data",
+      "difficulty": "advanced",
+      "language": "java"
+    },
+    {
+      "slug": "data-base64 encoding-legacy-v136-1765347441623",
+      "title": "Base64 Encoding (Legacy v136)",
+      "category": "data",
+      "difficulty": "intermediate",
+      "language": "java"
+    },
+    {
+      "slug": "data-base64 encoding-legacy-v138-1765347441733",
+      "title": "Base64 Encoding (Legacy v138)",
+      "category": "data",
+      "difficulty": "beginner",
+      "language": "java"
+    },
+    {
+      "slug": "data-base64 encoding-legacy-v14-1765347434880",
+      "title": "Base64 Encoding (Legacy v14)",
+      "category": "data",
+      "difficulty": "advanced",
+      "language": "java"
+    },
+    {
+      "slug": "data-base64 encoding-legacy-v140-1765347441843",
+      "title": "Base64 Encoding (Legacy v140)",
+      "category": "data",
+      "difficulty": "advanced",
+      "language": "java"
+    },
+    {
+      "slug": "data-base64 encoding-legacy-v142-1765347441953",
+      "title": "Base64 Encoding (Legacy v142)",
+      "category": "data",
+      "difficulty": "intermediate",
+      "language": "java"
+    },
+    {
+      "slug": "data-base64 encoding-legacy-v144-1765347442063",
+      "title": "Base64 Encoding (Legacy v144)",
+      "category": "data",
+      "difficulty": "beginner",
+      "language": "java"
+    },
+    {
+      "slug": "data-base64 encoding-legacy-v146-1765347442174",
+      "title": "Base64 Encoding (Legacy v146)",
+      "category": "data",
+      "difficulty": "advanced",
+      "language": "java"
+    },
+    {
+      "slug": "data-base64 encoding-legacy-v148-1765347442284",
+      "title": "Base64 Encoding (Legacy v148)",
+      "category": "data",
+      "difficulty": "intermediate",
+      "language": "java"
+    },
+    {
+      "slug": "data-base64 encoding-legacy-v150-1765347442394",
+      "title": "Base64 Encoding (Legacy v150)",
+      "category": "data",
+      "difficulty": "beginner",
+      "language": "java"
+    },
+    {
+      "slug": "data-base64 encoding-legacy-v152-1765347442504",
+      "title": "Base64 Encoding (Legacy v152)",
+      "category": "data",
+      "difficulty": "advanced",
+      "language": "java"
+    },
+    {
+      "slug": "data-base64 encoding-legacy-v154-1765347442616",
+      "title": "Base64 Encoding (Legacy v154)",
+      "category": "data",
+      "difficulty": "intermediate",
+      "language": "java"
+    },
+    {
+      "slug": "data-base64 encoding-legacy-v156-1765347442727",
+      "title": "Base64 Encoding (Legacy v156)",
+      "category": "data",
+      "difficulty": "beginner",
+      "language": "java"
+    },
+    {
+      "slug": "data-base64 encoding-legacy-v158-1765347442837",
+      "title": "Base64 Encoding (Legacy v158)",
+      "category": "data",
+      "difficulty": "advanced",
+      "language": "java"
+    },
+    {
+      "slug": "data-base64 encoding-legacy-v16-1765347434990",
+      "title": "Base64 Encoding (Legacy v16)",
+      "category": "data",
+      "difficulty": "intermediate",
+      "language": "java"
+    },
+    {
+      "slug": "data-base64 encoding-legacy-v160-1765347442947",
+      "title": "Base64 Encoding (Legacy v160)",
+      "category": "data",
+      "difficulty": "intermediate",
+      "language": "java"
+    },
+    {
+      "slug": "data-base64 encoding-legacy-v162-1765347443057",
+      "title": "Base64 Encoding (Legacy v162)",
+      "category": "data",
+      "difficulty": "beginner",
+      "language": "java"
+    },
+    {
+      "slug": "data-base64 encoding-legacy-v164-1765347443167",
+      "title": "Base64 Encoding (Legacy v164)",
+      "category": "data",
+      "difficulty": "advanced",
+      "language": "java"
+    },
+    {
+      "slug": "data-base64 encoding-legacy-v166-1765347443278",
+      "title": "Base64 Encoding (Legacy v166)",
+      "category": "data",
+      "difficulty": "intermediate",
+      "language": "java"
+    },
+    {
+      "slug": "data-base64 encoding-legacy-v168-1765347443388",
+      "title": "Base64 Encoding (Legacy v168)",
+      "category": "data",
+      "difficulty": "beginner",
+      "language": "java"
+    },
+    {
+      "slug": "data-base64 encoding-legacy-v170-1765347443498",
+      "title": "Base64 Encoding (Legacy v170)",
+      "category": "data",
+      "difficulty": "advanced",
+      "language": "java"
+    },
+    {
+      "slug": "data-base64 encoding-legacy-v172-1765347443608",
+      "title": "Base64 Encoding (Legacy v172)",
+      "category": "data",
+      "difficulty": "intermediate",
+      "language": "java"
+    },
+    {
+      "slug": "data-base64 encoding-legacy-v174-1765347443718",
+      "title": "Base64 Encoding (Legacy v174)",
+      "category": "data",
+      "difficulty": "beginner",
+      "language": "java"
+    },
+    {
+      "slug": "data-base64 encoding-legacy-v176-1765347443828",
+      "title": "Base64 Encoding (Legacy v176)",
+      "category": "data",
+      "difficulty": "advanced",
+      "language": "java"
+    },
+    {
+      "slug": "data-base64 encoding-legacy-v178-1765347443939",
+      "title": "Base64 Encoding (Legacy v178)",
+      "category": "data",
+      "difficulty": "intermediate",
+      "language": "java"
+    },
+    {
+      "slug": "data-base64 encoding-legacy-v18-1765347435101",
+      "title": "Base64 Encoding (Legacy v18)",
+      "category": "data",
+      "difficulty": "beginner",
+      "language": "java"
+    },
+    {
+      "slug": "data-base64 encoding-legacy-v180-1765347444051",
+      "title": "Base64 Encoding (Legacy v180)",
+      "category": "data",
+      "difficulty": "beginner",
+      "language": "java"
+    },
+    {
+      "slug": "data-base64 encoding-legacy-v182-1765347444161",
+      "title": "Base64 Encoding (Legacy v182)",
+      "category": "data",
+      "difficulty": "advanced",
+      "language": "java"
+    },
+    {
+      "slug": "data-base64 encoding-legacy-v2-1765347434216",
+      "title": "Base64 Encoding (Legacy v2)",
+      "category": "data",
+      "difficulty": "advanced",
+      "language": "java"
+    },
+    {
+      "slug": "data-base64 encoding-legacy-v20-1765347435211",
+      "title": "Base64 Encoding (Legacy v20)",
+      "category": "data",
+      "difficulty": "advanced",
+      "language": "java"
+    },
+    {
+      "slug": "data-base64 encoding-legacy-v22-1765347435322",
+      "title": "Base64 Encoding (Legacy v22)",
+      "category": "data",
+      "difficulty": "intermediate",
+      "language": "java"
+    },
+    {
+      "slug": "email-corporate email validation-database-v10-1765347434630",
+      "title": "Corporate Email Validation (Database v10)",
+      "category": "email",
+      "difficulty": "beginner",
+      "language": "javascript"
+    },
+    {
+      "slug": "email-corporate email validation-database-v100-1765347439607",
+      "title": "Corporate Email Validation (Database v100)",
+      "category": "email",
+      "difficulty": "beginner",
+      "language": "javascript"
+    },
+    {
+      "slug": "email-corporate email validation-database-v102-1765347439719",
+      "title": "Corporate Email Validation (Database v102)",
+      "category": "email",
+      "difficulty": "advanced",
+      "language": "javascript"
+    },
+    {
+      "slug": "email-corporate email validation-database-v104-1765347439829",
+      "title": "Corporate Email Validation (Database v104)",
+      "category": "email",
+      "difficulty": "intermediate",
+      "language": "javascript"
+    },
+    {
+      "slug": "email-corporate email validation-database-v106-1765347439939",
+      "title": "Corporate Email Validation (Database v106)",
+      "category": "email",
+      "difficulty": "beginner",
+      "language": "javascript"
+    },
+    {
+      "slug": "email-corporate email validation-database-v108-1765347440049",
+      "title": "Corporate Email Validation (Database v108)",
+      "category": "email",
+      "difficulty": "advanced",
+      "language": "javascript"
+    },
+    {
+      "slug": "email-corporate email validation-database-v110-1765347440160",
+      "title": "Corporate Email Validation (Database v110)",
+      "category": "email",
+      "difficulty": "intermediate",
+      "language": "javascript"
+    },
+    {
+      "slug": "email-corporate email validation-database-v112-1765347440270",
+      "title": "Corporate Email Validation (Database v112)",
+      "category": "email",
+      "difficulty": "beginner",
+      "language": "javascript"
+    },
+    {
+      "slug": "email-corporate email validation-database-v114-1765347440380",
+      "title": "Corporate Email Validation (Database v114)",
+      "category": "email",
+      "difficulty": "advanced",
+      "language": "javascript"
+    },
+    {
+      "slug": "email-corporate email validation-database-v116-1765347440490",
+      "title": "Corporate Email Validation (Database v116)",
+      "category": "email",
+      "difficulty": "intermediate",
+      "language": "javascript"
+    },
+    {
+      "slug": "email-corporate email validation-database-v118-1765347440600",
+      "title": "Corporate Email Validation (Database v118)",
+      "category": "email",
+      "difficulty": "beginner",
+      "language": "javascript"
+    },
+    {
+      "slug": "email-corporate email validation-database-v12-1765347434741",
+      "title": "Corporate Email Validation (Database v12)",
+      "category": "email",
+      "difficulty": "advanced",
+      "language": "javascript"
+    },
+    {
+      "slug": "email-corporate email validation-database-v120-1765347440713",
+      "title": "Corporate Email Validation (Database v120)",
+      "category": "email",
+      "difficulty": "advanced",
+      "language": "javascript"
+    },
+    {
+      "slug": "email-corporate email validation-database-v122-1765347440824",
+      "title": "Corporate Email Validation (Database v122)",
+      "category": "email",
+      "difficulty": "intermediate",
+      "language": "javascript"
+    },
+    {
+      "slug": "email-corporate email validation-database-v124-1765347440934",
+      "title": "Corporate Email Validation (Database v124)",
+      "category": "email",
+      "difficulty": "beginner",
+      "language": "javascript"
+    },
+    {
+      "slug": "email-corporate email validation-database-v126-1765347441044",
+      "title": "Corporate Email Validation (Database v126)",
+      "category": "email",
+      "difficulty": "advanced",
+      "language": "javascript"
+    },
+    {
+      "slug": "email-corporate email validation-database-v128-1765347441154",
+      "title": "Corporate Email Validation (Database v128)",
+      "category": "email",
+      "difficulty": "intermediate",
+      "language": "javascript"
+    },
+    {
+      "slug": "email-corporate email validation-database-v130-1765347441264",
+      "title": "Corporate Email Validation (Database v130)",
+      "category": "email",
+      "difficulty": "beginner",
+      "language": "javascript"
+    },
+    {
+      "slug": "email-corporate email validation-database-v132-1765347441374",
+      "title": "Corporate Email Validation (Database v132)",
+      "category": "email",
+      "difficulty": "advanced",
+      "language": "javascript"
+    },
+    {
+      "slug": "email-corporate email validation-database-v134-1765347441485",
+      "title": "Corporate Email Validation (Database v134)",
+      "category": "email",
+      "difficulty": "intermediate",
+      "language": "javascript"
+    },
+    {
+      "slug": "email-corporate email validation-database-v136-1765347441595",
+      "title": "Corporate Email Validation (Database v136)",
+      "category": "email",
+      "difficulty": "beginner",
+      "language": "javascript"
+    },
+    {
+      "slug": "email-corporate email validation-database-v138-1765347441705",
+      "title": "Corporate Email Validation (Database v138)",
+      "category": "email",
+      "difficulty": "advanced",
+      "language": "javascript"
+    },
+    {
+      "slug": "email-corporate email validation-database-v14-1765347434852",
+      "title": "Corporate Email Validation (Database v14)",
+      "category": "email",
+      "difficulty": "intermediate",
+      "language": "javascript"
+    },
+    {
+      "slug": "email-corporate email validation-database-v140-1765347441815",
+      "title": "Corporate Email Validation (Database v140)",
+      "category": "email",
+      "difficulty": "intermediate",
+      "language": "javascript"
+    },
+    {
+      "slug": "email-corporate email validation-database-v142-1765347441925",
+      "title": "Corporate Email Validation (Database v142)",
+      "category": "email",
+      "difficulty": "beginner",
+      "language": "javascript"
+    },
+    {
+      "slug": "email-corporate email validation-database-v144-1765347442035",
+      "title": "Corporate Email Validation (Database v144)",
+      "category": "email",
+      "difficulty": "advanced",
+      "language": "javascript"
+    },
+    {
+      "slug": "email-corporate email validation-database-v146-1765347442146",
+      "title": "Corporate Email Validation (Database v146)",
+      "category": "email",
+      "difficulty": "intermediate",
+      "language": "javascript"
+    },
+    {
+      "slug": "email-corporate email validation-database-v148-1765347442256",
+      "title": "Corporate Email Validation (Database v148)",
+      "category": "email",
+      "difficulty": "beginner",
+      "language": "javascript"
+    },
+    {
+      "slug": "email-corporate email validation-database-v150-1765347442366",
+      "title": "Corporate Email Validation (Database v150)",
+      "category": "email",
+      "difficulty": "advanced",
+      "language": "javascript"
+    },
+    {
+      "slug": "email-corporate email validation-database-v152-1765347442476",
+      "title": "Corporate Email Validation (Database v152)",
+      "category": "email",
+      "difficulty": "intermediate",
+      "language": "javascript"
+    },
+    {
+      "slug": "email-corporate email validation-database-v154-1765347442586",
+      "title": "Corporate Email Validation (Database v154)",
+      "category": "email",
+      "difficulty": "beginner",
+      "language": "javascript"
+    },
+    {
+      "slug": "email-corporate email validation-database-v156-1765347442699",
+      "title": "Corporate Email Validation (Database v156)",
+      "category": "email",
+      "difficulty": "advanced",
+      "language": "javascript"
+    },
+    {
+      "slug": "email-corporate email validation-database-v158-1765347442809",
+      "title": "Corporate Email Validation (Database v158)",
+      "category": "email",
+      "difficulty": "intermediate",
+      "language": "javascript"
+    },
+    {
+      "slug": "email-corporate email validation-database-v16-1765347434962",
+      "title": "Corporate Email Validation (Database v16)",
+      "category": "email",
+      "difficulty": "beginner",
+      "language": "javascript"
+    },
+    {
+      "slug": "email-corporate email validation-database-v160-1765347442919",
+      "title": "Corporate Email Validation (Database v160)",
+      "category": "email",
+      "difficulty": "beginner",
+      "language": "javascript"
+    },
+    {
+      "slug": "email-corporate email validation-database-v162-1765347443029",
+      "title": "Corporate Email Validation (Database v162)",
+      "category": "email",
+      "difficulty": "advanced",
+      "language": "javascript"
+    },
+    {
+      "slug": "email-corporate email validation-database-v164-1765347443139",
+      "title": "Corporate Email Validation (Database v164)",
+      "category": "email",
+      "difficulty": "intermediate",
+      "language": "javascript"
+    },
+    {
+      "slug": "email-corporate email validation-database-v166-1765347443249",
+      "title": "Corporate Email Validation (Database v166)",
+      "category": "email",
+      "difficulty": "beginner",
+      "language": "javascript"
+    },
+    {
+      "slug": "email-corporate email validation-database-v168-1765347443360",
+      "title": "Corporate Email Validation (Database v168)",
+      "category": "email",
+      "difficulty": "advanced",
+      "language": "javascript"
+    },
+    {
+      "slug": "email-corporate email validation-database-v170-1765347443470",
+      "title": "Corporate Email Validation (Database v170)",
+      "category": "email",
+      "difficulty": "intermediate",
+      "language": "javascript"
+    },
+    {
+      "slug": "email-corporate email validation-database-v172-1765347443580",
+      "title": "Corporate Email Validation (Database v172)",
+      "category": "email",
+      "difficulty": "beginner",
+      "language": "javascript"
+    },
+    {
+      "slug": "email-corporate email validation-database-v174-1765347443690",
+      "title": "Corporate Email Validation (Database v174)",
+      "category": "email",
+      "difficulty": "advanced",
+      "language": "javascript"
+    },
+    {
+      "slug": "email-corporate email validation-database-v176-1765347443800",
+      "title": "Corporate Email Validation (Database v176)",
+      "category": "email",
+      "difficulty": "intermediate",
+      "language": "javascript"
+    },
+    {
+      "slug": "email-corporate email validation-database-v178-1765347443911",
+      "title": "Corporate Email Validation (Database v178)",
+      "category": "email",
+      "difficulty": "beginner",
+      "language": "javascript"
+    },
+    {
+      "slug": "email-corporate email validation-database-v18-1765347435073",
+      "title": "Corporate Email Validation (Database v18)",
+      "category": "email",
+      "difficulty": "advanced",
+      "language": "javascript"
+    },
+    {
+      "slug": "email-corporate email validation-database-v180-1765347444023",
+      "title": "Corporate Email Validation (Database v180)",
+      "category": "email",
+      "difficulty": "advanced",
+      "language": "javascript"
+    },
+    {
+      "slug": "email-corporate email validation-database-v182-1765347444133",
+      "title": "Corporate Email Validation (Database v182)",
+      "category": "email",
+      "difficulty": "intermediate",
+      "language": "javascript"
+    },
+    {
+      "slug": "email-corporate email validation-database-v2-1765347434188",
+      "title": "Corporate Email Validation (Database v2)",
+      "category": "email",
+      "difficulty": "intermediate",
+      "language": "javascript"
+    },
+    {
+      "slug": "email-corporate email validation-database-v20-1765347435183",
+      "title": "Corporate Email Validation (Database v20)",
+      "category": "email",
+      "difficulty": "intermediate",
+      "language": "javascript"
+    },
+    {
+      "slug": "email-corporate email validation-database-v22-1765347435294",
+      "title": "Corporate Email Validation (Database v22)",
+      "category": "email",
+      "difficulty": "beginner",
+      "language": "javascript"
+    }
+  ]
+}

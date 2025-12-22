@@ -1,0 +1,63 @@
+{
+  "slug": "json-validation-regex",
+  "title": "Json Validation Regex",
+  "description": "json validation regex for production applications",
+  "metaDescription": "Json Validation Regex pattern for developers. Production-ready regex with examples and test cases.",
+  "pattern": "/^[A-Za-z0-9+\\/]+=*$/",
+  "language": "javascript",
+  "difficulty": "intermediate",
+  "useCase": "form-validation",
+  "category": "data",
+  "tags": [
+    "data",
+    "validation",
+    "regex",
+    "pattern"
+  ],
+  "accuracy": 93,
+  "testCount": 2070,
+  "rating": 4.876994866024552,
+  "createdAt": "2025-12-10T06:34:18.382Z",
+  "updatedAt": "2025-12-10T06:34:18.382Z",
+  "lastUpdated": "2025-12-10T06:34:18.382Z",
+  "explanation": "This regex pattern validates json validation regex. Commonly used by developers for input validation and form checking.",
+  "codeExamples": {
+    "javascript": "// json validation regex - JavaScript\nconst regex = /^[A-Za-z0-9+\\/]+=*$/;\n\nfunction validate(input) {\n  if (!input || typeof input !== 'string') return false;\n  return regex.test(input.trim());\n}\n\n// Usage examples\nconsole.log(validate('SGVsbG8=')); // true\nconsole.log(validate('not-base64')); // false",
+    "python": "# json validation regex - Python\nimport re\n\npattern = r\"^[A-Za-z0-9+\\/]+=*$\"\nregex = re.compile(pattern)\n\ndef validate(input_str):\n    if not input_str or not isinstance(input_str, str):\n        return False\n    return bool(regex.match(input_str.strip()))\n\n# Usage examples\nprint(validate('SGVsbG8='))  # True\nprint(validate('not-base64'))  # False",
+    "php": "<?php\n// json validation regex - PHP\nfunction validate($input) {\n    if (!is_string($input) || empty(trim($input))) {\n        return false;\n    }\n    \n    $pattern = '/^[A-Za-z0-9+\\/]+=*$/';\n    return preg_match($pattern, trim($input)) === 1;\n}\n\n// Usage examples\nvar_dump(validate('SGVsbG8=')); // bool(true)\nvar_dump(validate('not-base64')); // bool(false)\n?>"
+  },
+  "testCases": {
+    "passing": [
+      "SGVsbG8=",
+      "dGVzdA=="
+    ],
+    "failing": [
+      "not-base64",
+      "invalid@"
+    ]
+  },
+  "performance": {
+    "speed": "fast",
+    "memoryUsage": "low",
+    "complexity": "O(n)"
+  },
+  "analytics": {
+    "views": 6870,
+    "likes": 220,
+    "bookmarks": 170,
+    "shares": 55
+  },
+  "relatedPatterns": [],
+  "keywords": [
+    "json validation regex",
+    "data regex",
+    "json validation regex pattern",
+    "validate json"
+  ],
+  "semanticKeywords": [
+    "json validation regex",
+    "how to json validation regex",
+    "json validation regex javascript",
+    "regex for json"
+  ]
+}

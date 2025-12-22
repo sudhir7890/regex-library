@@ -1,0 +1,11 @@
+{
+  "title": "#email",
+  "patterns": [
+    "email-validation-strict"
+  ],
+  "description": "All regex patterns tagged with email",
+  "language": "javascript",
+  "difficulty": "intermediate",
+  "pattern": "/^.*$/",
+  "metaDescription": "#email pattern for developers. Production-ready regex with examples and test cases."
+}

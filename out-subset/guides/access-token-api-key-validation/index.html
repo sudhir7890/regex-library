@@ -1,0 +1,1526 @@
+<!DOCTYPE html><html lang="en" class="__variable_37ef13 __variable_6d24ac"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="preload" href="/_next/static/media/558ca1a6aa3cb55e-s.p.woff2" as="font" crossorigin="" type="font/woff2"/><link rel="preload" href="/_next/static/media/e4af272ccee01ff0-s.p.woff2" as="font" crossorigin="" type="font/woff2"/><link rel="stylesheet" href="/_next/static/css/bffd2f723d6d5889.css" data-precedence="next"/><link rel="preload" as="script" fetchPriority="low" href="/_next/static/chunks/webpack-61a67e390bb86992.js"/><script src="/_next/static/chunks/f28872f0-59f2bfcc0250cbab.js" async=""></script><script src="/_next/static/chunks/844-4a8b701937110a06.js" async=""></script><script src="/_next/static/chunks/main-app-25d13ef24ca32926.js" async=""></script><script src="/_next/static/chunks/749-27f6405845e9b0aa.js" async=""></script><script src="/_next/static/chunks/235-cb99f9ac1617a058.js" async=""></script><script src="/_next/static/chunks/95-ca63cff632cefcce.js" async=""></script><script src="/_next/static/chunks/app/layout-f1fb92131ff7375c.js" async=""></script><script src="/_next/static/chunks/593-d1e69e0c3fa4d454.js" async=""></script><script src="/_next/static/chunks/app/page-7d639bce45f2fd2a.js" async=""></script><script src="/_next/static/chunks/app/guides/page-11a0d155ffc6c478.js" async=""></script><script src="/_next/static/chunks/app/guides/%5Bslug%5D/page-04667a58b782b451.js" async=""></script><title>Access Token &amp; API Key Validation with Regex – When to Use and When to Avoid - Regex Guide | RegexLibrary | RegexLibrary</title><meta name="description" content="Master API authentication patterns with comprehensive guidance on when regex is appropriate for token validation, security implications, and best practices for modern authentication systems."/><meta name="author" content="DevTools Network"/><link rel="manifest" href="/site.webmanifest" crossorigin="use-credentials"/><meta name="keywords" content="regex,regular expressions,patterns,validation,javascript,python,php,email validation,phone number,url validation,date format,credit card,security"/><meta name="creator" content="DevTools Network"/><meta name="publisher" content="DevTools Network"/><meta name="robots" content="index, follow"/><meta name="googlebot" content="index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1"/><link rel="canonical" href="https://regexlibrary.io/guides/access-token-api-key-validation/"/><meta property="og:title" content="Access Token &amp; API Key Validation with Regex – When to Use and When to Avoid - Regex Guide | RegexLibrary"/><meta property="og:description" content="Master API authentication patterns with comprehensive guidance on when regex is appropriate for token validation, security implications, and best practices for modern authentication systems."/><meta property="og:url" content="https://regexlibrary.io/guides/access-token-api-key-validation/"/><meta property="og:site_name" content="RegexLibrary"/><meta property="og:type" content="article"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:site" content="@regexlibrary"/><meta name="twitter:creator" content="@regexlibrary"/><meta name="twitter:title" content="RegexLibrary - 10,000+ Production-Ready Regex Patterns"/><meta name="twitter:description" content="Battle-tested regex patterns with test cases and examples. Used by 47k+ developers."/><meta name="twitter:image" content="https://regexlibrary.io/twitter-image.png"/><link rel="icon" href="/favicon-16x16.png" sizes="16x16" type="image/png"/><link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png"/><link rel="icon" href="/favicon.ico"/><link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" type="image/png"/><link rel="icon" href="/android-chrome-192x192.png" sizes="192x192" type="image/png"/><link rel="icon" href="/android-chrome-512x512.png" sizes="512x512" type="image/png"/><meta name="next-size-adjust"/><script src="/_next/static/chunks/polyfills-42372ed130431b0a.js" noModule=""></script></head><body class="font-sans antialiased bg-background text-foreground"><div class="bg-muted border-b"><div class="container mx-auto px-4"><div class="flex items-center justify-between h-10 text-sm"><div class="flex items-center gap-6"><span class="text-muted-foreground">DevTools Network:</span><a href="https://regex-library.pages.dev" class="text-primary font-medium">Regex Library</a><a href="https://cli-vault.pages.dev" class="hover:text-primary">CLI Vault</a><a href="https://error-graph.pages.dev" class="hover:text-primary">Error Graph</a><a href="https://api-compass.pages.dev" class="hover:text-primary">API Compass</a><span class="text-muted-foreground">+5 more</span></div><div class="flex items-center gap-4"><span class="text-muted-foreground">Last updated: 3 min ago</span></div></div></div></div><main class="min-h-screen"><div class="min-h-screen bg-gray-900"><div class="container mx-auto px-4 py-8 max-w-4xl"><article class="prose prose-slate dark:prose-invert max-w-none"><h1 class="scroll-m-20 text-4xl font-bold tracking-tight lg:text-5xl bg-gradient-to-br from-foreground to-foreground/70 bg-clip-text text-transparent">Access Token &amp; API Key Validation with Regex – When to Use and When to Avoid</h1><p class="text-xl text-muted-foreground">Master API authentication patterns with comprehensive guidance on when regex is appropriate for token validation, security implications, and best practices for modern authentication systems.</p><div><h1>Access Token & API Key Validation with Regex – When to Use and When to Avoid</h1>
+
+<p>API authentication is critical for securing modern applications, but choosing the right validation approach for tokens and API keys requires careful consideration. This guide provides comprehensive insights into when regex patterns are appropriate for token validation, security implications, and best practices for implementing robust authentication systems.</p>
+
+<h2>Table of Contents</h2>
+<ol>
+<li><a href="#fundamentals">Token Validation Fundamentals</a></li>
+<li><a href="#when-to-use-regex">When to Use Regex for Token Validation</a></li>
+<li><a href="#when-to-avoid-regex">When to Avoid Regex for Token Validation</a></li>
+<li><a href="#api-key-patterns">API Key Format Patterns</a></li>
+<li><a href="#jwt-considerations">JWT Token Considerations</a></li>
+<li><a href="#security-implications">Security Implications and Best Practices</a></li>
+<li><a href="#implementation-examples">Implementation Examples</a></li>
+<li><a href="#performance-considerations">Performance and Scalability</a></li>
+<li><a href="#compliance-standards">Compliance and Standards</a></li>
+</ol>
+
+<h2 id="fundamentals">Token Validation Fundamentals</h2>
+
+<h3>Understanding Token Types</h3>
+<p>Modern applications use various token types, each with different validation requirements:</p>
+
+<h4>1. API Keys</h4>
+<ul>
+<li><strong>Format:</strong> Usually fixed-length alphanumeric strings</li>
+<li><strong>Structure:</strong> Often have recognizable patterns or prefixes</li>
+<li><strong>Validation:</strong> Format validation is typically sufficient</li>
+<li><strong>Example:</strong> <code>ak_1234567890abcdef1234567890abcdef</code></li>
+</ul>
+
+<h4>2. Bearer Tokens</h4>
+<ul>
+<li><strong>Format:</strong> Opaque strings with variable length</li>
+<li><strong>Structure:</strong> No standardized format</li>
+<li><strong>Validation:</strong> Format validation may be insufficient</li>
+<li><strong>Example:</strong> <code>eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...</code></li>
+</ul>
+
+<h4>3. JWT Tokens</h4>
+<ul>
+<li><strong>Format:</strong> Three base64url-encoded parts separated by dots</li>
+<li><strong>Structure:</strong> Well-defined standard (RFC 7519)</li>
+<li><strong>Validation:</strong> Format validation is just the first step</li>
+<li><strong>Example:</strong> <code>header.payload.signature</code></li>
+</ul>
+
+<h4>4. OAuth Tokens</h4>
+<ul>
+<li><strong>Format:</strong> Varies by implementation</li>
+<li><strong>Structure:</strong> Defined by OAuth 2.0 specification</li>
+<li><strong>Validation:</strong> Requires introspection or verification</li>
+<li><strong>Example:</strong> <code>2YotnFZFEjr1zCsicMWpAA</code></li>
+</ul>
+
+<h3>Validation Layers</h3>
+<pre><code>// Multi-layer validation approach
+class TokenValidator {
+  static validateToken(token, type) {
+    // Layer 1: Format validation (regex appropriate)
+    if (!this.validateFormat(token, type)) {
+      return { valid: false, reason: 'Invalid format' };
+    }
+    
+    // Layer 2: Structure validation (regex may be appropriate)
+    if (!this.validateStructure(token, type)) {
+      return { valid: false, reason: 'Invalid structure' };
+    }
+    
+    // Layer 3: Cryptographic validation (regex not appropriate)
+    if (!this.validateSignature(token, type)) {
+      return { valid: false, reason: 'Invalid signature' };
+    }
+    
+    // Layer 4: Business logic validation (regex not appropriate)
+    if (!this.validateClaims(token, type)) {
+      return { valid: false, reason: 'Invalid claims' };
+    }
+    
+    return { valid: true };
+  }
+}</code></pre>
+
+<h2 id="when-to-use-regex">When to Use Regex for Token Validation</h2>
+
+<h3>✅ Appropriate Use Cases</h3>
+
+<h4>1. Format Validation</h4>
+<p>Regex is excellent for initial format checks:</p>
+<pre><code>// API Key format validation
+const apiKeyPatterns = {
+  // Stripe-style API keys
+  stripe: /^sk_live_[a-zA-Z0-9]{24}$|^sk_test_[a-zA-Z0-9]{24}$/,
+  
+  // GitHub personal access tokens
+  github: /^ghp_[a-zA-Z0-9]{36}$/,
+  
+  // AWS access keys
+  aws: /^AKIA[0-9A-Z]{16}$/,
+  
+  // Generic API key with prefix
+  generic: /^[a-z]{2,}_[a-zA-Z0-9]{32,128}$/
+};
+
+// Usage
+function validateAPIKeyFormat(key, provider = 'generic') {
+  const pattern = apiKeyPatterns[provider];
+  if (!pattern) {
+    throw new Error(`Unknown provider: ${provider}`);
+  }
+  
+  return {
+    valid: pattern.test(key),
+    provider,
+    format: 'api_key'
+  };
+}</code></pre>
+
+<h4>2. Structure Validation</h4>
+<p>For tokens with well-defined structures:</p>
+<pre><code>// JWT structure validation
+class JWTStructureValidator {
+  static validateStructure(token) {
+    // Check basic JWT format: header.payload.signature
+    const jwtPattern = /^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/;
+    
+    if (!jwtPattern.test(token)) {
+      return { valid: false, reason: 'Invalid JWT structure' };
+    }
+    
+    const parts = token.split('.');
+    
+    // Validate each part is base64url encoded
+    const base64urlPattern = /^[A-Za-z0-9_-]+$/;
+    
+    for (let i = 0; i < parts.length; i++) {
+      if (!base64urlPattern.test(parts[i])) {
+        return { valid: false, reason: `Invalid encoding in part ${i + 1}` };
+      }
+      
+      // Check minimum length for security
+      if (parts[i].length < 4) {
+        return { valid: false, reason: `Part ${i + 1} too short` };
+      }
+    }
+    
+    return { valid: true, parts };
+  }
+  
+  static validateHeader(headerB64) {
+    try {
+      const header = JSON.parse(atob(headerB64));
+      
+      // Validate required fields
+      const requiredFields = ['alg', 'typ'];
+      for (const field of requiredFields) {
+        if (!header[field]) {
+          return { valid: false, reason: `Missing ${field} in header` };
+        }
+      }
+      
+      // Validate algorithm format
+      const algPattern = /^(HS256|HS384|HS512|RS256|RS384|RS512|ES256|ES384|ES512|none)$/;
+      if (!algPattern.test(header.alg)) {
+        return { valid: false, reason: 'Invalid algorithm' };
+      }
+      
+      // Validate type
+      if (header.typ && header.typ !== 'JWT') {
+        return { valid: false, reason: 'Invalid token type' };
+      }
+      
+      return { valid: true, header };
+    } catch (error) {
+      return { valid: false, reason: 'Invalid header encoding' };
+    }
+  }
+}</code></pre>
+
+<h4>3. Input Sanitization</h4>
+<p>Regex for cleaning and normalizing token input:</p>
+<pre><code>class TokenSanitizer {
+  static sanitizeToken(token) {
+    if (!token || typeof token !== 'string') {
+      return { valid: false, reason: 'Token must be a string' };
+    }
+    
+    // Remove common formatting
+    let cleaned = token
+      .trim()
+      .replace(/^Bearer\s+/i, '')  // Remove Bearer prefix
+      .replace(/\s+/g, '')         // Remove all whitespace
+      .replace(/["']/g, '');       // Remove quotes
+    
+    // Check for suspicious characters
+    const suspiciousChars = /[<>"'&\x00-\x1f\x7f-\x9f]/;
+    if (suspiciousChars.test(cleaned)) {
+      return { valid: false, reason: 'Token contains suspicious characters' };
+    }
+    
+    // Validate length
+    if (cleaned.length === 0) {
+      return { valid: false, reason: 'Empty token' };
+    }
+    
+    if (cleaned.length > 8192) {  // Reasonable maximum
+      return { valid: false, reason: 'Token too long' };
+    }
+    
+    return { valid: true, token: cleaned };
+  }
+  
+  static extractBearerToken(authHeader) {
+    if (!authHeader) {
+      return { valid: false, reason: 'No authorization header' };
+    }
+    
+    const bearerPattern = /^Bearer\s+([A-Za-z0-9\-._~+\/]+=*)$/;
+    const match = authHeader.match(bearerPattern);
+    
+    if (!match) {
+      return { valid: false, reason: 'Invalid Bearer token format' };
+    }
+    
+    return { valid: true, token: match[1] };
+  }
+}</code></pre>
+
+<h4>4. Rate Limiting and Logging</h4>
+<p>Regex for extracting token identifiers for rate limiting:</p>
+<pre><code>class TokenIdentifier {
+  static extractTokenIdentifier(token, type) {
+    const patterns = {
+      // Extract first 8 characters for API keys
+      apiKey: /^([a-zA-Z0-9]{8})/,
+      
+      // Extract JWT ID from payload (if present)
+      jwt: token => {
+        try {
+          const payload = JSON.parse(atob(token.split('.')[1]));
+          return payload.jti || payload.sub || token.substring(0, 12);
+        } catch {
+          return token.substring(0, 12);
+        }
+      },
+      
+      // Extract prefix for prefixed tokens
+      prefixed: /^([a-z]{2,}_[a-zA-Z0-9]{8})/
+    };
+    
+    const pattern = patterns[type];
+    
+    if (typeof pattern === 'function') {
+      return pattern(token);
+    }
+    
+    const match = token.match(pattern);
+    return match ? match[1] : token.substring(0, 8);
+  }
+}</code></pre>
+
+<h2 id="when-to-avoid-regex">When to Avoid Regex for Token Validation</h2>
+
+<h3>❌ Inappropriate Use Cases</h3>
+
+<h4>1. Cryptographic Validation</h4>
+<p>Never use regex for cryptographic validation:</p>
+<pre><code>// ❌ WRONG: Using regex for JWT signature validation
+const invalidJWTValidation = (token) => {
+  // This is completely wrong and insecure!
+  const pattern = /^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]{43}$/;
+  return pattern.test(token);
+};
+
+// ✅ CORRECT: Proper JWT validation
+import jwt from 'jsonwebtoken';
+
+const validJWTValidation = (token, secret) => {
+  try {
+    // First, check structure with regex (appropriate use)
+    const structureValid = /^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(token);
+    if (!structureValid) {
+      return { valid: false, reason: 'Invalid structure' };
+    }
+    
+    // Then, verify cryptographically (NOT with regex)
+    const decoded = jwt.verify(token, secret);
+    return { valid: true, payload: decoded };
+  } catch (error) {
+    return { valid: false, reason: error.message };
+  }
+};</code></pre>
+
+<h4>2. Token Expiration</h4>
+<p>Don't use regex for time-based validation:</p>
+<pre><code>// ❌ WRONG: Trying to parse expiration with regex
+const badExpirationCheck = (token) => {
+  // This doesn't work and is insecure
+  const expPattern = /"exp":(\d+)/;
+  const match = token.match(expPattern);
+  if (match) {
+    const exp = parseInt(match[1]);
+    return Date.now() / 1000 < exp;
+  }
+  return false;
+};
+
+// ✅ CORRECT: Proper expiration validation
+const goodExpirationCheck = (token) => {
+  try {
+    // Decode JWT payload properly
+    const payload = JSON.parse(atob(token.split('.')[1]));
+    
+    if (!payload.exp) {
+      return { valid: false, reason: 'No expiration claim' };
+    }
+    
+    const now = Math.floor(Date.now() / 1000);
+    return {
+      valid: payload.exp > now,
+      expiresAt: new Date(payload.exp * 1000),
+      timeRemaining: payload.exp - now
+    };
+  } catch (error) {
+    return { valid: false, reason: 'Invalid token format' };
+  }
+};</code></pre>
+
+<h4>3. Scope and Permission Validation</h4>
+<p>Business logic validation requires proper parsing:</p>
+<pre><code>// ❌ WRONG: Using regex for scope validation
+const badScopeValidation = (token, requiredScope) => {
+  const pattern = new RegExp(`"scope".*"[^"]*${requiredScope}[^"]*"`);
+  return pattern.test(token);
+};
+
+// ✅ CORRECT: Proper scope validation
+class ScopeValidator {
+  static validateScope(token, requiredScopes) {
+    try {
+      let payload;
+      
+      // Handle different token types
+      if (token.includes('.')) {
+        // JWT token
+        payload = JSON.parse(atob(token.split('.')[1]));
+      } else {
+        // Need to introspect opaque token
+        payload = await this.introspectToken(token);
+      }
+      
+      const tokenScopes = payload.scope ? payload.scope.split(' ') : [];
+      
+      // Check if all required scopes are present
+      const hasAllScopes = requiredScopes.every(scope => 
+        tokenScopes.includes(scope)
+      );
+      
+      return {
+        valid: hasAllScopes,
+        tokenScopes,
+        requiredScopes,
+        missingScopes: requiredScopes.filter(scope => 
+          !tokenScopes.includes(scope)
+        )
+      };
+    } catch (error) {
+      return { valid: false, reason: error.message };
+    }
+  }
+  
+  static async introspectToken(token) {
+    // Call token introspection endpoint
+    const response = await fetch('/oauth/introspect', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: `token=${encodeURIComponent(token)}`
+    });
+    
+    return await response.json();
+  }
+}</code></pre>
+
+<h4>4. Real-time Revocation</h4>
+<p>Token revocation requires database or cache lookups:</p>
+<pre><code>// ❌ WRONG: Cannot check revocation with regex
+const cannotCheckRevocation = (token) => {
+  // No regex pattern can tell you if a token is revoked
+  return /^[A-Za-z0-9_-]+$/.test(token);
+};
+
+// ✅ CORRECT: Proper revocation checking
+class RevocationChecker {
+  constructor(revokedTokenStore) {
+    this.revokedTokenStore = revokedTokenStore;
+  }
+  
+  async isTokenRevoked(token) {
+    try {
+      // Extract token identifier (regex is appropriate here)
+      const tokenId = this.extractTokenId(token);
+      
+      // Check against revocation list (database/cache lookup)
+      const isRevoked = await this.revokedTokenStore.has(tokenId);
+      
+      return {
+        revoked: isRevoked,
+        tokenId,
+        checkedAt: new Date().toISOString()
+      };
+    } catch (error) {
+      return { revoked: true, reason: error.message };
+    }
+  }
+  
+  extractTokenId(token) {
+    if (token.includes('.')) {
+      // JWT: use jti claim or generate from token
+      try {
+        const payload = JSON.parse(atob(token.split('.')[1]));
+        return payload.jti || this.hashToken(token);
+      } catch {
+        return this.hashToken(token);
+      }
+    }
+    
+    // API key: use the key itself or a hash
+    return this.hashToken(token);
+  }
+  
+  hashToken(token) {
+    // Create a consistent hash for the token
+    return require('crypto')
+      .createHash('sha256')
+      .update(token)
+      .digest('hex')
+      .substring(0, 16);
+  }
+}</code></pre>
+
+<h2 id="api-key-patterns">API Key Format Patterns</h2>
+
+<h3>Industry-Standard Patterns</h3>
+<pre><code>const APIKeyPatterns = {
+  // Stripe API keys
+  stripe: {
+    live: /^sk_live_[a-zA-Z0-9]{24}$/,
+    test: /^sk_test_[a-zA-Z0-9]{24}$/,
+    publishable: /^pk_(live|test)_[a-zA-Z0-9]{24}$/
+  },
+  
+  // GitHub tokens
+  github: {
+    personalAccessToken: /^ghp_[a-zA-Z0-9]{36}$/,
+    oauthToken: /^gho_[a-zA-Z0-9]{36}$/,
+    appToken: /^ghs_[a-zA-Z0-9]{36}$/,
+    refreshToken: /^ghr_[a-zA-Z0-9]{76}$/
+  },
+  
+  // AWS access keys
+  aws: {
+    accessKey: /^AKIA[0-9A-Z]{16}$/,
+    temporaryKey: /^ASIA[0-9A-Z]{16}$/,
+    secretKey: /^[A-Za-z0-9\/+]{40}$/
+  },
+  
+  // Google Cloud
+  googleCloud: {
+    apiKey: /^AIza[a-zA-Z0-9_-]{35}$/,
+    serviceAccount: /^[a-z0-9._-]+@[a-z0-9.-]+\.iam\.gserviceaccount\.com$/
+  },
+  
+  // SendGrid
+  sendgrid: /^SG\.[a-zA-Z0-9_-]{22}\.[a-zA-Z0-9_-]{43}$/,
+  
+  // Twilio
+  twilio: {
+    accountSid: /^AC[a-fA-F0-9]{32}$/,
+    authToken: /^[a-fA-F0-9]{32}$/,
+    apiKey: /^SK[a-fA-F0-9]{32}$/
+  },
+  
+  // Custom patterns
+  custom: {
+    prefixed: /^[a-z]{2,10}_[a-zA-Z0-9]{32,128}$/,
+    uuid: /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i,
+    base64: /^[A-Za-z0-9+\/]{43}=$/,
+    hex: /^[a-fA-F0-9]{64}$/
+  }
+};
+
+class APIKeyValidator {
+  static validateFormat(key, provider, type = null) {
+    const patterns = APIKeyPatterns[provider];
+    
+    if (!patterns) {
+      return { valid: false, reason: `Unknown provider: ${provider}` };
+    }
+    
+    let pattern;
+    if (type && patterns[type]) {
+      pattern = patterns[type];
+    } else if (patterns instanceof RegExp) {
+      pattern = patterns;
+    } else {
+      // Try all patterns for the provider
+      for (const [patternType, patternRegex] of Object.entries(patterns)) {
+        if (patternRegex.test(key)) {
+          return {
+            valid: true,
+            provider,
+            type: patternType,
+            masked: this.maskKey(key)
+          };
+        }
+      }
+      return { valid: false, reason: 'No matching pattern found' };
+    }
+    
+    const isValid = pattern.test(key);
+    
+    return {
+      valid: isValid,
+      provider,
+      type: type || 'default',
+      masked: isValid ? this.maskKey(key) : null,
+      reason: isValid ? null : 'Invalid format for specified type'
+    };
+  }
+  
+  static maskKey(key) {
+    if (key.length <= 8) {
+      return '*'.repeat(key.length);
+    }
+    
+    const start = key.substring(0, 4);
+    const end = key.substring(key.length - 4);
+    const middle = '*'.repeat(key.length - 8);
+    
+    return start + middle + end;
+  }
+  
+  static generateKeyPattern(options = {}) {
+    const {
+      prefix = '',
+      length = 32,
+      charset = 'alphanumeric',
+      separator = '_'
+    } = options;
+    
+    const charsets = {
+      alphanumeric: '[a-zA-Z0-9]',
+      lowercase: '[a-z0-9]',
+      hex: '[a-fA-F0-9]',
+      base64: '[A-Za-z0-9+\/]'
+    };
+    
+    const charPattern = charsets[charset] || charsets.alphanumeric;
+    
+    let pattern = '^';
+    
+    if (prefix) {
+      pattern += prefix.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); // Escape regex chars
+      pattern += separator;
+    }
+    
+    pattern += charPattern + `{${length}}`;
+    
+    if (charset === 'base64' && length % 4 === 3) {
+      pattern += '=';
+    }
+    
+    pattern += '$';
+    
+    return new RegExp(pattern);
+  }
+}
+
+// Usage examples
+const stripeKey = 'sk_test_1234567890abcdef1234';
+console.log(APIKeyValidator.validateFormat(stripeKey, 'stripe', 'test'));
+
+const githubToken = 'ghp_1234567890abcdef1234567890abcdef12345678';
+console.log(APIKeyValidator.validateFormat(githubToken, 'github', 'personalAccessToken'));</code></pre>
+
+<h2 id="jwt-considerations">JWT Token Considerations</h2>
+
+<h3>JWT Structure Validation</h3>
+<pre><code>class JWTValidator {
+  static validateJWTStructure(token) {
+    // Step 1: Basic structure validation (regex appropriate)
+    const structurePattern = /^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/;
+    
+    if (!structurePattern.test(token)) {
+      return { valid: false, reason: 'Invalid JWT structure' };
+    }
+    
+    const [headerB64, payloadB64, signatureB64] = token.split('.');
+    
+    // Step 2: Validate base64url encoding (regex appropriate)
+    const base64urlPattern = /^[A-Za-z0-9_-]+$/;
+    
+    if (!base64urlPattern.test(headerB64) || 
+        !base64urlPattern.test(payloadB64) || 
+        !base64urlPattern.test(signatureB64)) {
+      return { valid: false, reason: 'Invalid base64url encoding' };
+    }
+    
+    // Step 3: Validate minimum lengths for security
+    if (headerB64.length < 4 || payloadB64.length < 4 || signatureB64.length < 4) {
+      return { valid: false, reason: 'Token parts too short' };
+    }
+    
+    // Step 4: Validate header content (NOT with regex)
+    try {
+      const header = JSON.parse(atob(headerB64));
+      
+      // Check required fields
+      if (!header.alg || !header.typ) {
+        return { valid: false, reason: 'Missing required header fields' };
+      }
+      
+      // Validate algorithm (regex appropriate for enum validation)
+      const validAlgorithms = /^(HS256|HS384|HS512|RS256|RS384|RS512|ES256|ES384|ES512|PS256|PS384|PS512)$/;
+      if (!validAlgorithms.test(header.alg)) {
+        return { valid: false, reason: 'Unsupported algorithm' };
+      }
+      
+      // Check for dangerous algorithms
+      if (header.alg === 'none') {
+        return { valid: false, reason: 'Algorithm "none" is not allowed' };
+      }
+      
+    } catch (error) {
+      return { valid: false, reason: 'Invalid header JSON' };
+    }
+    
+    // Step 5: Basic payload validation (NOT with regex)
+    try {
+      const payload = JSON.parse(atob(payloadB64));
+      
+      // Check for required claims (optional, depending on your requirements)
+      const now = Math.floor(Date.now() / 1000);
+      
+      if (payload.exp && payload.exp < now) {
+        return { valid: false, reason: 'Token expired' };
+      }
+      
+      if (payload.nbf && payload.nbf > now) {
+        return { valid: false, reason: 'Token not yet valid' };
+      }
+      
+      if (payload.iat && payload.iat > now + 300) { // 5 minute clock skew tolerance
+        return { valid: false, reason: 'Token issued in the future' };
+      }
+      
+    } catch (error) {
+      return { valid: false, reason: 'Invalid payload JSON' };
+    }
+    
+    return {
+      valid: true,
+      header: headerB64,
+      payload: payloadB64,
+      signature: signatureB64
+    };
+  }
+  
+  // Extract claims safely (NOT with regex)
+  static extractClaims(token) {
+    try {
+      const payload = JSON.parse(atob(token.split('.')[1]));
+      
+      return {
+        issuer: payload.iss,
+        subject: payload.sub,
+        audience: payload.aud,
+        expiration: payload.exp ? new Date(payload.exp * 1000) : null,
+        notBefore: payload.nbf ? new Date(payload.nbf * 1000) : null,
+        issuedAt: payload.iat ? new Date(payload.iat * 1000) : null,
+        jwtId: payload.jti,
+        scopes: payload.scope ? payload.scope.split(' ') : [],
+        customClaims: Object.fromEntries(
+          Object.entries(payload).filter(([key]) => 
+            !['iss', 'sub', 'aud', 'exp', 'nbf', 'iat', 'jti', 'scope'].includes(key)
+          )
+        )
+      };
+    } catch (error) {
+      return { error: 'Invalid token format' };
+    }
+  }
+}</code></pre>
+
+<h2 id="security-implications">Security Implications and Best Practices</h2>
+
+<h3>Security-First Token Validation</h3>
+<pre><code>class SecureTokenValidator {
+  constructor(options = {}) {
+    this.maxTokenLength = options.maxTokenLength || 8192;
+    this.allowedAlgorithms = options.allowedAlgorithms || ['HS256', 'RS256'];
+    this.clockSkewTolerance = options.clockSkewTolerance || 300; // 5 minutes
+    this.revokedTokens = options.revokedTokens || new Set();
+  }
+  
+  async validateToken(token, secret, options = {}) {
+    const validation = {
+      steps: [],
+      security: [],
+      performance: {}
+    };
+    
+    const startTime = process.hrtime.bigint();
+    
+    try {
+      // Step 1: Input sanitization and basic security checks
+      const sanitized = this.sanitizeAndValidateInput(token);
+      validation.steps.push({ step: 'sanitization', ...sanitized });
+      
+      if (!sanitized.valid) {
+        return { valid: false, validation };
+      }
+      
+      token = sanitized.token;
+      
+      // Step 2: Format validation (regex appropriate)
+      const formatValid = this.validateTokenFormat(token);
+      validation.steps.push({ step: 'format', ...formatValid });
+      
+      if (!formatValid.valid) {
+        return { valid: false, validation };
+      }
+      
+      // Step 3: Structure validation (limited regex use)
+      const structureValid = this.validateTokenStructure(token);
+      validation.steps.push({ step: 'structure', ...structureValid });
+      
+      if (!structureValid.valid) {
+        return { valid: false, validation };
+      }
+      
+      // Step 4: Cryptographic validation (NO regex)
+      const cryptoValid = await this.validateTokenCryptographically(token, secret);
+      validation.steps.push({ step: 'cryptographic', ...cryptoValid });
+      
+      if (!cryptoValid.valid) {
+        return { valid: false, validation };
+      }
+      
+      // Step 5: Business logic validation (NO regex)
+      const businessValid = await this.validateTokenBusinessLogic(token, options);
+      validation.steps.push({ step: 'business_logic', ...businessValid });
+      
+      if (!businessValid.valid) {
+        return { valid: false, validation };
+      }
+      
+      // Step 6: Revocation check (NO regex)
+      const revocationValid = await this.checkTokenRevocation(token);
+      validation.steps.push({ step: 'revocation', ...revocationValid });
+      
+      if (!revocationValid.valid) {
+        return { valid: false, validation };
+      }
+      
+      const endTime = process.hrtime.bigint();
+      validation.performance.totalTime = Number(endTime - startTime) / 1000000; // Convert to milliseconds
+      
+      return {
+        valid: true,
+        payload: cryptoValid.payload,
+        validation
+      };
+      
+    } catch (error) {
+      validation.steps.push({ step: 'error', error: error.message });
+      return { valid: false, validation };
+    }
+  }
+  
+  sanitizeAndValidateInput(token) {
+    // Input validation and sanitization
+    if (!token || typeof token !== 'string') {
+      return { valid: false, reason: 'Token must be a non-empty string' };
+    }
+    
+    // Remove potential formatting
+    let cleaned = token.trim();
+    
+    // Check for Bearer prefix and remove if present
+    const bearerPattern = /^Bearer\s+(.+)$/i;
+    const bearerMatch = cleaned.match(bearerPattern);
+    if (bearerMatch) {
+      cleaned = bearerMatch[1];
+    }
+    
+    // Security checks
+    if (cleaned.length > this.maxTokenLength) {
+      return { valid: false, reason: 'Token exceeds maximum allowed length' };
+    }
+    
+    // Check for suspicious characters that shouldn't be in tokens
+    const suspiciousChars = /[\x00-\x1f\x7f-\x9f<>"'&(){}\[\]]/;
+    if (suspiciousChars.test(cleaned)) {
+      return { valid: false, reason: 'Token contains suspicious characters' };
+    }
+    
+    return { valid: true, token: cleaned };
+  }
+  
+  validateTokenFormat(token) {
+    // Detect token type and validate accordingly
+    if (token.includes('.')) {
+      // JWT-like token
+      const jwtPattern = /^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/;
+      return {
+        valid: jwtPattern.test(token),
+        type: 'jwt',
+        reason: jwtPattern.test(token) ? null : 'Invalid JWT format'
+      };
+    }
+    
+    // API key or opaque token
+    const tokenPattern = /^[A-Za-z0-9_\-+=\/]{16,}$/;
+    return {
+      valid: tokenPattern.test(token),
+      type: 'opaque',
+      reason: tokenPattern.test(token) ? null : 'Invalid token format'
+    };
+  }
+  
+  validateTokenStructure(token) {
+    if (token.includes('.')) {
+      return JWTValidator.validateJWTStructure(token);
+    }
+    
+    // For opaque tokens, structure validation is limited
+    return { valid: true, type: 'opaque' };
+  }
+  
+  async validateTokenCryptographically(token, secret) {
+    if (token.includes('.')) {
+      // JWT cryptographic validation
+      try {
+        const jwt = require('jsonwebtoken');
+        const payload = jwt.verify(token, secret, {
+          algorithms: this.allowedAlgorithms,
+          clockTolerance: this.clockSkewTolerance
+        });
+        
+        return { valid: true, payload };
+      } catch (error) {
+        return { valid: false, reason: error.message };
+      }
+    } else {
+      // Opaque token validation (requires external service)
+      return await this.introspectOpaqueToken(token);
+    }
+  }
+  
+  async validateTokenBusinessLogic(token, options) {
+    const payload = JSON.parse(atob(token.split('.')[1]));
+    
+    // Validate required scopes
+    if (options.requiredScopes) {
+      const tokenScopes = payload.scope ? payload.scope.split(' ') : [];
+      const hasRequiredScopes = options.requiredScopes.every(scope => 
+        tokenScopes.includes(scope)
+      );
+      
+      if (!hasRequiredScopes) {
+        return {
+          valid: false,
+          reason: 'Insufficient scopes',
+          required: options.requiredScopes,
+          present: tokenScopes
+        };
+      }
+    }
+    
+    // Validate audience
+    if (options.expectedAudience) {
+      const audiences = Array.isArray(payload.aud) ? payload.aud : [payload.aud];
+      if (!audiences.includes(options.expectedAudience)) {
+        return {
+          valid: false,
+          reason: 'Invalid audience',
+          expected: options.expectedAudience,
+          present: payload.aud
+        };
+      }
+    }
+    
+    // Validate issuer
+    if (options.expectedIssuer && payload.iss !== options.expectedIssuer) {
+      return {
+        valid: false,
+        reason: 'Invalid issuer',
+        expected: options.expectedIssuer,
+        present: payload.iss
+      };
+    }
+    
+    return { valid: true };
+  }
+  
+  async checkTokenRevocation(token) {
+    try {
+      // Extract token identifier
+      const tokenId = this.extractTokenIdentifier(token);
+      
+      // Check against revocation list
+      if (this.revokedTokens.has(tokenId)) {
+        return { valid: false, reason: 'Token has been revoked' };
+      }
+      
+      // For production, check against persistent store
+      // const isRevoked = await redis.sismember('revoked_tokens', tokenId);
+      
+      return { valid: true };
+    } catch (error) {
+      return { valid: false, reason: 'Revocation check failed' };
+    }
+  }
+  
+  extractTokenIdentifier(token) {
+    if (token.includes('.')) {
+      // For JWTs, use jti claim or hash of token
+      try {
+        const payload = JSON.parse(atob(token.split('.')[1]));
+        return payload.jti || this.hashToken(token);
+      } catch {
+        return this.hashToken(token);
+      }
+    }
+    
+    // For opaque tokens, use hash of token
+    return this.hashToken(token);
+  }
+  
+  hashToken(token) {
+    const crypto = require('crypto');
+    return crypto.createHash('sha256').update(token).digest('hex').substring(0, 16);
+  }
+  
+  async introspectOpaqueToken(token) {
+    // Implement OAuth 2.0 token introspection
+    try {
+      const response = await fetch('/oauth2/introspect', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded',
+          'Authorization': 'Basic ' + Buffer.from('client_id:client_secret').toString('base64')
+        },
+        body: `token=${encodeURIComponent(token)}`
+      });
+      
+      const introspection = await response.json();
+      
+      if (!introspection.active) {
+        return { valid: false, reason: 'Token is not active' };
+      }
+      
+      return { valid: true, payload: introspection };
+    } catch (error) {
+      return { valid: false, reason: 'Token introspection failed' };
+    }
+  }
+}</code></pre>
+
+<h2 id="implementation-examples">Implementation Examples</h2>
+
+<h3>Complete API Authentication Middleware</h3>
+<pre><code>class APIAuthenticationMiddleware {
+  constructor(config) {
+    this.tokenValidator = new SecureTokenValidator(config.tokenValidation);
+    this.config = config;
+  }
+  
+  // Express.js middleware
+  authenticate(options = {}) {
+    return async (req, res, next) => {
+      try {
+        // Extract token from request
+        const token = this.extractTokenFromRequest(req);
+        
+        if (!token) {
+          return res.status(401).json({
+            error: 'unauthorized',
+            message: 'No authentication token provided'
+          });
+        }
+        
+        // Validate token
+        const validation = await this.tokenValidator.validateToken(
+          token.value,
+          this.config.secret,
+          {
+            requiredScopes: options.scopes,
+            expectedAudience: options.audience,
+            expectedIssuer: this.config.issuer
+          }
+        );
+        
+        if (!validation.valid) {
+          return res.status(401).json({
+            error: 'invalid_token',
+            message: validation.validation.steps
+              .filter(step => !step.valid)
+              .map(step => step.reason)
+              .join(', ')
+          });
+        }
+        
+        // Attach user/token info to request
+        req.auth = {
+          token: token.value,
+          payload: validation.payload,
+          type: token.type,
+          validation: validation.validation
+        };
+        
+        next();
+      } catch (error) {
+        res.status(500).json({
+          error: 'authentication_error',
+          message: 'Token validation failed'
+        });
+      }
+    };
+  }
+  
+  extractTokenFromRequest(req) {
+    // Check Authorization header
+    const authHeader = req.headers.authorization;
+    if (authHeader) {
+      const bearerMatch = authHeader.match(/^Bearer\s+(.+)$/i);
+      if (bearerMatch) {
+        return { value: bearerMatch[1], type: 'bearer', source: 'header' };
+      }
+    }
+    
+    // Check query parameter (less secure, not recommended for production)
+    if (req.query.access_token) {
+      return { value: req.query.access_token, type: 'query', source: 'query' };
+    }
+    
+    // Check cookie (for web applications)
+    if (req.cookies && req.cookies.access_token) {
+      return { value: req.cookies.access_token, type: 'cookie', source: 'cookie' };
+    }
+    
+    return null;
+  }
+  
+  // Rate limiting by token
+  rateLimit(options = {}) {
+    const { windowMs = 900000, maxRequests = 100 } = options; // 15 minutes, 100 requests
+    const tokenRequests = new Map();
+    
+    return (req, res, next) => {
+      if (!req.auth) {
+        return next(); // No auth, skip rate limiting
+      }
+      
+      const tokenId = req.auth.payload.sub || req.auth.payload.jti || 'anonymous';
+      const now = Date.now();
+      const windowStart = now - windowMs;
+      
+      // Clean old entries
+      const requests = tokenRequests.get(tokenId) || [];
+      const recentRequests = requests.filter(time => time > windowStart);
+      
+      if (recentRequests.length >= maxRequests) {
+        return res.status(429).json({
+          error: 'rate_limit_exceeded',
+          message: `Maximum ${maxRequests} requests per ${windowMs / 60000} minutes exceeded`,
+          resetAt: new Date(recentRequests[0] + windowMs).toISOString()
+        });
+      }
+      
+      recentRequests.push(now);
+      tokenRequests.set(tokenId, recentRequests);
+      
+      // Add rate limit headers
+      res.setHeader('X-RateLimit-Limit', maxRequests);
+      res.setHeader('X-RateLimit-Remaining', maxRequests - recentRequests.length);
+      res.setHeader('X-RateLimit-Reset', Math.ceil((recentRequests[0] + windowMs) / 1000));
+      
+      next();
+    };
+  }
+}
+
+// Usage example
+const express = require('express');
+const app = express();
+
+const authMiddleware = new APIAuthenticationMiddleware({
+  secret: process.env.JWT_SECRET,
+  issuer: 'https://api.example.com',
+  tokenValidation: {
+    maxTokenLength: 4096,
+    allowedAlgorithms: ['HS256', 'RS256'],
+    clockSkewTolerance: 300
+  }
+});
+
+// Public endpoint
+app.get('/public', (req, res) => {
+  res.json({ message: 'Public endpoint' });
+});
+
+// Protected endpoint with basic authentication
+app.get('/protected', 
+  authMiddleware.authenticate(),
+  authMiddleware.rateLimit({ maxRequests: 50 }),
+  (req, res) => {
+    res.json({ 
+      message: 'Protected endpoint',
+      user: req.auth.payload.sub
+    });
+  }
+);
+
+// Admin endpoint with scope requirements
+app.get('/admin',
+  authMiddleware.authenticate({ scopes: ['admin'] }),
+  authMiddleware.rateLimit({ maxRequests: 20 }),
+  (req, res) => {
+    res.json({ 
+      message: 'Admin endpoint',
+      admin: req.auth.payload.sub
+    });
+  }
+);</code></pre>
+
+<h2 id="performance-considerations">Performance and Scalability</h2>
+
+<h3>Optimizing Token Validation Performance</h3>
+<pre><code>class HighPerformanceTokenValidator {
+  constructor(options = {}) {
+    this.cache = new Map();
+    this.cacheSize = options.cacheSize || 10000;
+    this.cacheTTL = options.cacheTTL || 300000; // 5 minutes
+    this.precompiledPatterns = this.compilePatterns();
+  }
+  
+  compilePatterns() {
+    // Pre-compile regex patterns for better performance
+    return {
+      jwt: /^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/,
+      apiKey: /^[A-Za-z0-9_\-+=\/]{16,}$/,
+      bearer: /^Bearer\s+([A-Za-z0-9\-._~+\/]+=*)$/i,
+      base64url: /^[A-Za-z0-9_-]+$/,
+      suspicious: /[\x00-\x1f\x7f-\x9f<>"'&(){}\[\]]/
+    };
+  }
+  
+  async validateWithCache(token, secret, options = {}) {
+    const cacheKey = this.generateCacheKey(token, options);
+    
+    // Check cache first
+    const cached = this.cache.get(cacheKey);
+    if (cached && Date.now() < cached.expiresAt) {
+      return { ...cached.result, fromCache: true };
+    }
+    
+    // Perform validation
+    const result = await this.performValidation(token, secret, options);
+    
+    // Cache successful validations only
+    if (result.valid) {
+      this.cacheValidation(cacheKey, result);
+    }
+    
+    return { ...result, fromCache: false };
+  }
+  
+  generateCacheKey(token, options) {
+    const crypto = require('crypto');
+    
+    // Hash token for privacy
+    const tokenHash = crypto
+      .createHash('sha256')
+      .update(token)
+      .digest('hex')
+      .substring(0, 16);
+    
+    // Include validation options in cache key
+    const optionsString = JSON.stringify({
+      scopes: options.requiredScopes,
+      audience: options.expectedAudience,
+      issuer: options.expectedIssuer
+    });
+    
+    const optionsHash = crypto
+      .createHash('sha256')
+      .update(optionsString)
+      .digest('hex')
+      .substring(0, 8);
+    
+    return `${tokenHash}:${optionsHash}`;
+  }
+  
+  cacheValidation(cacheKey, result) {
+    // Implement LRU cache behavior
+    if (this.cache.size >= this.cacheSize) {
+      const firstKey = this.cache.keys().next().value;
+      this.cache.delete(firstKey);
+    }
+    
+    this.cache.set(cacheKey, {
+      result,
+      expiresAt: Date.now() + this.cacheTTL
+    });
+  }
+  
+  async performValidation(token, secret, options) {
+    const startTime = process.hrtime.bigint();
+    
+    // Fast path: Format validation with pre-compiled patterns
+    const formatCheck = this.fastFormatValidation(token);
+    if (!formatCheck.valid) {
+      return formatCheck;
+    }
+    
+    // Detailed validation based on token type
+    let result;
+    if (formatCheck.type === 'jwt') {
+      result = await this.validateJWTFast(token, secret, options);
+    } else {
+      result = await this.validateOpaqueTokenFast(token, options);
+    }
+    
+    const endTime = process.hrtime.bigint();
+    result.performance = {
+      durationMs: Number(endTime - startTime) / 1000000
+    };
+    
+    return result;
+  }
+  
+  fastFormatValidation(token) {
+    // Quick security checks
+    if (!token || typeof token !== 'string' || token.length > 8192) {
+      return { valid: false, reason: 'Invalid token format' };
+    }
+    
+    // Check for suspicious characters (fastest check first)
+    if (this.precompiledPatterns.suspicious.test(token)) {
+      return { valid: false, reason: 'Suspicious characters detected' };
+    }
+    
+    // Determine token type quickly
+    if (this.precompiledPatterns.jwt.test(token)) {
+      // Quick JWT structure validation
+      const parts = token.split('.');
+      if (parts.length === 3 && 
+          parts.every(part => this.precompiledPatterns.base64url.test(part))) {
+        return { valid: true, type: 'jwt' };
+      }
+    }
+    
+    if (this.precompiledPatterns.apiKey.test(token)) {
+      return { valid: true, type: 'opaque' };
+    }
+    
+    return { valid: false, reason: 'Unrecognized token format' };
+  }
+  
+  async validateJWTFast(token, secret, options) {
+    try {
+      const jwt = require('jsonwebtoken');
+      
+      // Fast verification with minimal options
+      const payload = jwt.verify(token, secret, {
+        algorithms: ['HS256', 'RS256'], // Limit to common algorithms
+        clockTolerance: 300,
+        ignoreExpiration: false,
+        ignoreNotBefore: false
+      });
+      
+      // Quick business logic validation
+      if (options.requiredScopes) {
+        const tokenScopes = payload.scope ? payload.scope.split(' ') : [];
+        const hasScopes = options.requiredScopes.every(scope => 
+          tokenScopes.includes(scope)
+        );
+        if (!hasScopes) {
+          return { valid: false, reason: 'Insufficient scopes' };
+        }
+      }
+      
+      return { valid: true, payload, type: 'jwt' };
+    } catch (error) {
+      return { valid: false, reason: error.message, type: 'jwt' };
+    }
+  }
+  
+  async validateOpaqueTokenFast(token, options) {
+    // For opaque tokens, implement fast lookup
+    // This could be a Redis lookup, database query, etc.
+    try {
+      // Example: Fast Redis lookup
+      // const tokenInfo = await redis.hget('tokens', token);
+      // if (!tokenInfo) {
+      //   return { valid: false, reason: 'Token not found' };
+      // }
+      // const payload = JSON.parse(tokenInfo);
+      
+      // For demo purposes, assume validation passes
+      return { valid: true, type: 'opaque' };
+    } catch (error) {
+      return { valid: false, reason: 'Token lookup failed', type: 'opaque' };
+    }
+  }
+  
+  // Batch validation for multiple tokens
+  async validateBatch(tokens, secret, options = {}) {
+    const results = await Promise.allSettled(
+      tokens.map(token => this.validateWithCache(token, secret, options))
+    );
+    
+    return results.map((result, index) => ({
+      token: tokens[index].substring(0, 16) + '...', // Mask for logging
+      success: result.status === 'fulfilled',
+      validation: result.status === 'fulfilled' ? result.value : null,
+      error: result.status === 'rejected' ? result.reason.message : null
+    }));
+  }
+  
+  getPerformanceStats() {
+    return {
+      cacheSize: this.cache.size,
+      maxCacheSize: this.cacheSize,
+      cacheUtilization: (this.cache.size / this.cacheSize * 100).toFixed(2) + '%'
+    };
+  }
+}</code></pre>
+
+<h2 id="compliance-standards">Compliance and Standards</h2>
+
+<h3>Industry Standards and Best Practices</h3>
+<pre><code>// OAuth 2.0 / RFC 6749 compliance
+class OAuth2TokenValidator {
+  static validateAccessTokenRequest(request) {
+    // OAuth 2.0 access token request validation
+    const requiredFields = {
+      grant_type: /^(authorization_code|refresh_token|client_credentials|password)$/,
+      client_id: /^[a-zA-Z0-9._~-]{1,128}$/
+    };
+    
+    const validation = {};
+    
+    for (const [field, pattern] of Object.entries(requiredFields)) {
+      const value = request[field];
+      validation[field] = {
+        present: !!value,
+        valid: value ? pattern.test(value) : false
+      };
+    }
+    
+    // Grant type specific validation
+    if (request.grant_type === 'authorization_code') {
+      const authCodePattern = /^[a-zA-Z0-9._~-]{10,128}$/;
+      validation.code = {
+        present: !!request.code,
+        valid: request.code ? authCodePattern.test(request.code) : false
+      };
+    }
+    
+    return validation;
+  }
+  
+  static validateTokenResponse(response) {
+    // OAuth 2.0 token response validation
+    const tokenResponse = {
+      access_token: /^[a-zA-Z0-9\-._~+\/]+=*$/,
+      token_type: /^(Bearer|bearer)$/,
+      expires_in: /^\d+$/
+    };
+    
+    const validation = {};
+    
+    for (const [field, pattern] of Object.entries(tokenResponse)) {
+      const value = response[field];
+      validation[field] = {
+        present: !!value,
+        valid: value ? pattern.test(value.toString()) : false
+      };
+    }
+    
+    // Optional fields
+    if (response.refresh_token) {
+      const refreshPattern = /^[a-zA-Z0-9\-._~+\/]+=*$/;
+      validation.refresh_token = {
+        present: true,
+        valid: refreshPattern.test(response.refresh_token)
+      };
+    }
+    
+    if (response.scope) {
+      const scopePattern = /^[a-zA-Z0-9._-]+(\s+[a-zA-Z0-9._-]+)*$/;
+      validation.scope = {
+        present: true,
+        valid: scopePattern.test(response.scope)
+      };
+    }
+    
+    return validation;
+  }
+}
+
+// OpenID Connect / RFC 7519 (JWT) compliance
+class OIDCTokenValidator {
+  static validateIDToken(token) {
+    try {
+      const [headerB64, payloadB64, signature] = token.split('.');
+      const header = JSON.parse(atob(headerB64));
+      const payload = JSON.parse(atob(payloadB64));
+      
+      // OpenID Connect required claims
+      const requiredClaims = ['iss', 'sub', 'aud', 'exp', 'iat'];
+      const missingClaims = requiredClaims.filter(claim => !payload[claim]);
+      
+      if (missingClaims.length > 0) {
+        return {
+          valid: false,
+          reason: `Missing required claims: ${missingClaims.join(', ')}`
+        };
+      }
+      
+      // Validate claim formats
+      const claimValidation = {
+        iss: /^https:\/\/[a-zA-Z0-9.-]+(:\d+)?(\/[a-zA-Z0-9._~!$&'()*+,;=:@-]+)*\/?$/,
+        sub: /^.{1,255}$/,
+        aud: /^.{1,255}$/,
+        nonce: /^[a-zA-Z0-9._~-]{8,}$/  // If present
+      };
+      
+      const claimErrors = [];
+      
+      for (const [claim, pattern] of Object.entries(claimValidation)) {
+        if (payload[claim] && !pattern.test(payload[claim])) {
+          claimErrors.push(`Invalid ${claim} format`);
+        }
+      }
+      
+      if (claimErrors.length > 0) {
+        return {
+          valid: false,
+          reason: claimErrors.join(', ')
+        };
+      }
+      
+      return { valid: true, header, payload };
+    } catch (error) {
+      return { valid: false, reason: 'Invalid token structure' };
+    }
+  }
+}
+
+// PKCE (RFC 7636) compliance
+class PKCEValidator {
+  static validateCodeChallenge(challenge, method = 'S256') {
+    const methods = {
+      plain: /^[a-zA-Z0-9._~-]{43,128}$/,
+      S256: /^[a-zA-Z0-9._~-]{43}$/  // Base64url encoded SHA256
+    };
+    
+    const pattern = methods[method];
+    if (!pattern) {
+      return { valid: false, reason: `Unknown challenge method: ${method}` };
+    }
+    
+    return {
+      valid: pattern.test(challenge),
+      method,
+      reason: pattern.test(challenge) ? null : 'Invalid challenge format'
+    };
+  }
+  
+  static validateCodeVerifier(verifier) {
+    // PKCE code verifier: 43-128 characters from [A-Z] / [a-z] / [0-9] / "-" / "." / "_" / "~"
+    const verifierPattern = /^[a-zA-Z0-9._~-]{43,128}$/;
+    
+    return {
+      valid: verifierPattern.test(verifier),
+      length: verifier.length,
+      reason: verifierPattern.test(verifier) ? null : 'Invalid verifier format'
+    };
+  }
+}</code></pre>
+
+<h2>Conclusion</h2>
+
+<p>Token validation with regex requires careful consideration of where regex is appropriate and where it falls short. Key takeaways:</p>
+
+<h3>✅ Use Regex For:</h3>
+<ul>
+<li><strong>Format validation:</strong> Initial structure and character set validation</li>
+<li><strong>Input sanitization:</strong> Cleaning and normalizing token input</li>
+<li><strong>Pattern recognition:</strong> Identifying token types and extracting components</li>
+<li><strong>Performance optimization:</strong> Fast pre-filtering before expensive operations</li>
+</ul>
+
+<h3>❌ Don't Use Regex For:</h3>
+<ul>
+<li><strong>Cryptographic validation:</strong> Signature verification and integrity checks</li>
+<li><strong>Business logic:</strong> Scope validation, expiration checks, revocation status</li>
+<li><strong>Security decisions:</strong> Authentication and authorization logic</li>
+<li><strong>Dynamic validation:</strong> Real-time checks against external systems</li>
+</ul>
+
+<h3>Security Best Practices:</h3>
+<ul>
+<li><strong>Defense in depth:</strong> Use regex as the first layer, not the only layer</li>
+<li><strong>Fail securely:</strong> Default to denial when validation is uncertain</li>
+<li><strong>Regular audits:</strong> Review and update patterns regularly</li>
+<li><strong>Performance monitoring:</strong> Watch for ReDoS vulnerabilities</li>
+<li><strong>Compliance adherence:</strong> Follow industry standards (OAuth 2.0, OpenID Connect)</li>
+</ul>
+
+<p>Remember that effective API authentication combines multiple validation techniques. Regex provides fast, efficient format validation, but must be complemented with proper cryptographic verification, business logic validation, and security monitoring to create a robust authentication system.</p>
+
+<p>Always stay updated with the latest security best practices and consider using established libraries rather than implementing token validation from scratch when possible.</p></div></article></div></div></main><footer class="border-t border-border bg-muted/30 mt-20"><div class="container mx-auto px-4 py-12 max-w-7xl"><div class="grid md:grid-cols-4 gap-8 mb-8"><div><h3 class="font-bold mb-4">DevTools Network</h3><p class="text-sm text-muted-foreground">Production-ready tools and patterns for developers</p></div><div><h4 class="font-semibold mb-4">Quick Links</h4><ul class="space-y-2 text-sm"><li><a class="text-muted-foreground hover:text-foreground" href="/">Home</a></li><li><a class="text-muted-foreground hover:text-foreground" href="/categories/">Categories</a></li><li><a class="text-muted-foreground hover:text-foreground" href="/about/">About</a></li></ul></div><div class="md:col-span-2"><h4 class="font-semibold mb-4">Other Sites in Network</h4><div class="grid grid-cols-2 gap-2 text-sm"><a href="https://regexlibrary.io" class="text-muted-foreground hover:text-primary transition" target="_blank" rel="noopener noreferrer">RegexLibrary<!-- --> →</a><a href="https://clivault.dev" class="text-muted-foreground hover:text-primary transition" target="_blank" rel="noopener noreferrer">CLIVault<!-- --> →</a><a href="https://errorgraph.dev" class="text-muted-foreground hover:text-primary transition" target="_blank" rel="noopener noreferrer">ErrorGraph<!-- --> →</a><a href="https://configgraph.dev" class="text-muted-foreground hover:text-primary transition" target="_blank" rel="noopener noreferrer">ConfigGraph<!-- --> →</a><a href="https://sqlqueryhub.dev" class="text-muted-foreground hover:text-primary transition" target="_blank" rel="noopener noreferrer">SQLQueryHub<!-- --> →</a><a href="https://apicompass.dev" class="text-muted-foreground hover:text-primary transition" target="_blank" rel="noopener noreferrer">APICompass<!-- --> →</a></div></div></div><div class="pt-8 border-t border-border text-center text-sm text-muted-foreground"><p>© <!-- -->2025<!-- --> DevTools Network. All rights reserved.</p></div></div></footer><footer class="bg-muted border-t mt-20"><div class="container mx-auto px-4 py-12"><div class="grid md:grid-cols-4 gap-8"><div><h3 class="font-bold mb-4">Regex Library</h3><ul class="space-y-2 text-sm"><li><a href="/patterns" class="text-muted-foreground hover:text-foreground">Browse Patterns</a></li><li><a href="/categories" class="text-muted-foreground hover:text-foreground">Categories</a></li><li><a href="/languages" class="text-muted-foreground hover:text-foreground">Languages</a></li><li><a href="/dashboard" class="text-muted-foreground hover:text-foreground">Your Dashboard</a></li><li><a href="/contributors" class="text-muted-foreground hover:text-foreground">Contributors</a></li></ul></div><div><h3 class="font-bold mb-4">DevTools Network</h3><ul class="space-y-2 text-sm"><li><a href="https://cli-vault.pages.dev" class="text-muted-foreground hover:text-foreground">CLI Vault</a></li><li><a href="https://error-graph.pages.dev" class="text-muted-foreground hover:text-foreground">Error Graph</a></li><li><a href="https://api-compass.pages.dev" class="text-muted-foreground hover:text-foreground">API Compass</a></li><li><a href="https://sql-query-hub.pages.dev" class="text-muted-foreground hover:text-foreground">SQL Query Hub</a></li></ul></div><div><h3 class="font-bold mb-4">Resources</h3><ul class="space-y-2 text-sm"><li><a href="/quality" class="text-muted-foreground hover:text-foreground">Quality &amp; Validation</a></li><li><a href="/guides" class="text-muted-foreground hover:text-foreground">Guides</a></li><li><a href="/api" class="text-muted-foreground hover:text-foreground">API Documentation</a></li><li><a href="/changelog" class="text-muted-foreground hover:text-foreground">Changelog</a></li><li><a href="/status" class="text-muted-foreground hover:text-foreground">Status Page</a></li></ul></div><div><h3 class="font-bold mb-4">Community</h3><ul class="space-y-2 text-sm"><li><a href="/discord" class="text-muted-foreground hover:text-foreground">Discord (12k members)</a></li><li><a href="/github" class="text-muted-foreground hover:text-foreground">GitHub</a></li><li><a href="/newsletter" class="text-muted-foreground hover:text-foreground">Newsletter</a></li><li><a href="/contribute" class="text-muted-foreground hover:text-foreground">Contribute</a></li></ul></div></div><div class="border-t mt-8 pt-8 flex justify-between items-center text-sm text-muted-foreground"><div>© 2024 DevTools Network. Used by 47k+ developers worldwide.</div><div class="flex gap-4"><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/security">Security</a></div></div></div></footer><div class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm"></div><script src="/_next/static/chunks/webpack-61a67e390bb86992.js" async=""></script><script>(self.__next_f=self.__next_f||[]).push([0]);self.__next_f.push([2,null])</script><script>self.__next_f.push([1,"1:HL[\"/_next/static/media/558ca1a6aa3cb55e-s.p.woff2\",\"font\",{\"crossOrigin\":\"\",\"type\":\"font/woff2\"}]\n2:HL[\"/_next/static/media/e4af272ccee01ff0-s.p.woff2\",\"font\",{\"crossOrigin\":\"\",\"type\":\"font/woff2\"}]\n3:HL[\"/_next/static/css/bffd2f723d6d5889.css\",\"style\"]\n"])</script><script>self.__next_f.push([1,"4:I[8614,[],\"\"]\n7:I[8074,[],\"\"]\n9:I[8191,[],\"\"]\na:I[518,[\"749\",\"static/chunks/749-27f6405845e9b0aa.js\",\"235\",\"static/chunks/235-cb99f9ac1617a058.js\",\"95\",\"static/chunks/95-ca63cff632cefcce.js\",\"185\",\"static/chunks/app/layout-f1fb92131ff7375c.js\"],\"AnalyticsProvider\"]\nb:I[8742,[\"749\",\"static/chunks/749-27f6405845e9b0aa.js\",\"235\",\"static/chunks/235-cb99f9ac1617a058.js\",\"95\",\"static/chunks/95-ca63cff632cefcce.js\",\"185\",\"static/chunks/app/layout-f1fb92131ff7375c.js\"],\"ToastProvider\"]\nc:I[8549,[\"749\",\"static/chunks/749-27f6405845e9b0aa.js\",\"235\",\"static/chunks/235-cb99f9ac1617a058.js\",\"95\",\"static/chunks/95-ca63cff632cefcce.js\",\"185\",\"static/chunks/app/layout-f1fb92131ff7375c.js\"],\"Header\"]\nd:I[7389,[\"749\",\"static/chunks/749-27f6405845e9b0aa.js\",\"235\",\"static/chunks/235-cb99f9ac1617a058.js\",\"593\",\"static/chunks/593-d1e69e0c3fa4d454.js\",\"931\",\"static/chunks/app/page-7d639bce45f2fd2a.js\"],\"SearchBar\"]\ne:I[6235,[\"749\",\"static/chunks/749-27f6405845e9b0aa.js\",\"235\",\"static/chunks/235-cb99f9ac1617a058.js\",\"906\",\"static/chunks/app/guides/page-11a0d155ffc6c478.js\"],\"\"]\nf:I[9538,[\"749\",\"static/chunks/749-27f6405845e9b0aa.js\",\"235\",\"static/chunks/235-cb99f9ac1617a058.js\",\"906\",\"static/chunks/app/guides/page-11a0d155ffc6c478.js\"],\"Button\"]\n11:I[4993,[],\"\"]\n8:[\"slug\",\"access-token-api-key-validation\",\"d\"]\n12:[]\n"])</script><script>self.__next_f.push([1,"0:[\"$\",\"$L4\",null,{\"buildId\":\"YedDdIyG5Honlcu_gUn27\",\"assetPrefix\":\"\",\"urlParts\":[\"\",\"guides\",\"access-token-api-key-validation\",\"\"],\"initialTree\":[\"\",{\"children\":[\"guides\",{\"children\":[[\"slug\",\"access-token-api-key-validation\",\"d\"],{\"children\":[\"__PAGE__?{\\\"slug\\\":\\\"access-token-api-key-validation\\\"}\",{}]}]}]},\"$undefined\",\"$undefined\",true],\"initialSeedData\":[\"\",{\"children\":[\"guides\",{\"children\":[[\"slug\",\"access-token-api-key-validation\",\"d\"],{\"children\":[\"__PAGE__\",{},[[\"$L5\",\"$L6\",null],null],null]},[null,[\"$\",\"$L7\",null,{\"parallelRouterKey\":\"children\",\"segmentPath\":[\"children\",\"guides\",\"children\",\"$8\",\"children\"],\"error\":\"$undefined\",\"errorStyles\":\"$undefined\",\"errorScripts\":\"$undefined\",\"template\":[\"$\",\"$L9\",null,{}],\"templateStyles\":\"$undefined\",\"templateScripts\":\"$undefined\",\"notFound\":\"$undefined\",\"notFoundStyles\":\"$undefined\"}]],null]},[null,[\"$\",\"$L7\",null,{\"parallelRouterKey\":\"children\",\"segmentPath\":[\"children\",\"guides\",\"children\"],\"error\":\"$undefined\",\"errorStyles\":\"$undefined\",\"errorScripts\":\"$undefined\",\"template\":[\"$\",\"$L9\",null,{}],\"templateStyles\":\"$undefined\",\"templateScripts\":\"$undefined\",\"notFound\":\"$undefined\",\"notFoundStyles\":\"$undefined\"}]],null]},[[[[\"$\",\"link\",\"0\",{\"rel\":\"stylesheet\",\"href\":\"/_next/static/css/bffd2f723d6d5889.css\",\"precedence\":\"next\",\"crossOrigin\":\"$undefined\"}]],[\"$\",\"html\",null,{\"lang\":\"en\",\"className\":\"__variable_37ef13 __variable_6d24ac\",\"suppressHydrationWarning\":true,\"children\":[\"$\",\"body\",null,{\"className\":\"font-sans antialiased bg-background text-foreground\",\"children\":[\"$\",\"$La\",null,{\"children\":[\"$\",\"$Lb\",null,{\"children\":[[\"$\",\"div\",null,{\"className\":\"bg-muted border-b\",\"children\":[\"$\",\"div\",null,{\"className\":\"container mx-auto px-4\",\"children\":[\"$\",\"div\",null,{\"className\":\"flex items-center justify-between h-10 text-sm\",\"children\":[[\"$\",\"div\",null,{\"className\":\"flex items-center gap-6\",\"children\":[[\"$\",\"span\",null,{\"className\":\"text-muted-foreground\",\"children\":\"DevTools Network:\"}],[\"$\",\"a\",null,{\"href\":\"https://regex-library.pages.dev\",\"className\":\"text-primary font-medium\",\"children\":\"Regex Library\"}],[\"$\",\"a\",null,{\"href\":\"https://cli-vault.pages.dev\",\"className\":\"hover:text-primary\",\"children\":\"CLI Vault\"}],[\"$\",\"a\",null,{\"href\":\"https://error-graph.pages.dev\",\"className\":\"hover:text-primary\",\"children\":\"Error Graph\"}],[\"$\",\"a\",null,{\"href\":\"https://api-compass.pages.dev\",\"className\":\"hover:text-primary\",\"children\":\"API Compass\"}],[\"$\",\"span\",null,{\"className\":\"text-muted-foreground\",\"children\":\"+5 more\"}]]}],[\"$\",\"div\",null,{\"className\":\"flex items-center gap-4\",\"children\":[\"$\",\"span\",null,{\"className\":\"text-muted-foreground\",\"children\":\"Last updated: 3 min ago\"}]}]]}]}]}],[\"$\",\"$Lc\",null,{\"siteName\":\"RegexLibrary\",\"tagline\":\"Battle-tested regex patterns\"}],[\"$\",\"main\",null,{\"className\":\"min-h-screen\",\"children\":[\"$\",\"$L7\",null,{\"parallelRouterKey\":\"children\",\"segmentPath\":[\"children\"],\"error\":\"$undefined\",\"errorStyles\":\"$undefined\",\"errorScripts\":\"$undefined\",\"template\":[\"$\",\"$L9\",null,{}],\"templateStyles\":\"$undefined\",\"templateScripts\":\"$undefined\",\"notFound\":[\"$\",\"div\",null,{\"className\":\"min-h-screen bg-background\",\"children\":[\"$\",\"div\",null,{\"className\":\"container mx-auto px-4 py-16 max-w-4xl\",\"children\":[[\"$\",\"div\",null,{\"className\":\"text-center mb-12\",\"children\":[[\"$\",\"div\",null,{\"className\":\"text-6xl mb-6\",\"children\":\"🔍\"}],[\"$\",\"h1\",null,{\"className\":\"text-4xl font-bold mb-4\",\"children\":\"Pattern Not Deployed\"}],[\"$\",\"p\",null,{\"className\":\"text-xl text-muted-foreground mb-6 max-w-2xl mx-auto\",\"children\":\"This pattern exists in our library but isn't included in the current static deployment. We're working with platform constraints while serving 9,400+ patterns.\"}],[\"$\",\"div\",null,{\"className\":\"bg-blue-50 border border-blue-200 rounded-lg p-4 mb-8 text-left max-w-2xl mx-auto\",\"children\":[[\"$\",\"h3\",null,{\"className\":\"font-semibold text-blue-900 mb-2\",\"children\":\"What happened?\"}],[\"$\",\"p\",null,{\"className\":\"text-blue-800 text-sm\",\"children\":\"Due to Cloudflare Pages' 20,000 file limit, we deploy a curated subset of our 38,531+ patterns. This pattern exists but wasn't included in the current deployment batch.\"}]]}]]}],[\"$\",\"div\",null,{\"className\":\"mb-12\",\"children\":[[\"$\",\"h2\",null,{\"className\":\"text-2xl font-semibold mb-4 text-center\",\"children\":\"Search for Available Patterns\"}],[\"$\",\"$Ld\",null,{}]]}],[\"$\",\"div\",null,{\"className\":\"mb-12\",\"children\":[[\"$\",\"h2\",null,{\"className\":\"text-2xl font-semibold mb-6 text-center\",\"children\":\"Try These Popular Patterns\"}],[\"$\",\"div\",null,{\"className\":\"grid md:grid-cols-2 gap-4\",\"children\":[[\"$\",\"$Le\",\"access-token-check-security\",{\"href\":\"/access-token-check-security\",\"className\":\"block p-4 border border-border rounded-lg hover:border-primary/50 hover:shadow-md transition-all bg-card\",\"children\":[[\"$\",\"h3\",null,{\"className\":\"font-medium text-primary hover:underline\",\"children\":\"Access Token Security Validation\"}],[\"$\",\"p\",null,{\"className\":\"text-sm text-muted-foreground mt-1\",\"children\":[\"/\",\"access-token-check-security\"]}]]}],[\"$\",\"$Le\",\"email-validation-basic\",{\"href\":\"/email-validation-basic\",\"className\":\"block p-4 border border-border rounded-lg hover:border-primary/50 hover:shadow-md transition-all bg-card\",\"children\":[[\"$\",\"h3\",null,{\"className\":\"font-medium text-primary hover:underline\",\"children\":\"Email Validation Basic\"}],[\"$\",\"p\",null,{\"className\":\"text-sm text-muted-foreground mt-1\",\"children\":[\"/\",\"email-validation-basic\"]}]]}],[\"$\",\"$Le\",\"phone-number-validation\",{\"href\":\"/phone-number-validation\",\"className\":\"block p-4 border border-border rounded-lg hover:border-primary/50 hover:shadow-md transition-all bg-card\",\"children\":[[\"$\",\"h3\",null,{\"className\":\"font-medium text-primary hover:underline\",\"children\":\"Phone Number Validation\"}],[\"$\",\"p\",null,{\"className\":\"text-sm text-muted-foreground mt-1\",\"children\":[\"/\",\"phone-number-validation\"]}]]}],[\"$\",\"$Le\",\"url-validation\",{\"href\":\"/url-validation\",\"className\":\"block p-4 border border-border rounded-lg hover:border-primary/50 hover:shadow-md transition-all bg-card\",\"children\":[[\"$\",\"h3\",null,{\"className\":\"font-medium text-primary hover:underline\",\"children\":\"URL Validation\"}],[\"$\",\"p\",null,{\"className\":\"text-sm text-muted-foreground mt-1\",\"children\":[\"/\",\"url-validation\"]}]]}],[\"$\",\"$Le\",\"password-strength\",{\"href\":\"/password-strength\",\"className\":\"block p-4 border border-border rounded-lg hover:border-primary/50 hover:shadow-md transition-all bg-card\",\"children\":[[\"$\",\"h3\",null,{\"className\":\"font-medium text-primary hover:underline\",\"children\":\"Password Strength Check\"}],[\"$\",\"p\",null,{\"className\":\"text-sm text-muted-foreground mt-1\",\"children\":[\"/\",\"password-strength\"]}]]}],[\"$\",\"$Le\",\"api-key-validation\",{\"href\":\"/api-key-validation\",\"className\":\"block p-4 border border-border rounded-lg hover:border-primary/50 hover:shadow-md transition-all bg-card\",\"children\":[[\"$\",\"h3\",null,{\"className\":\"font-medium text-primary hover:underline\",\"children\":\"API Key Validation\"}],[\"$\",\"p\",null,{\"className\":\"text-sm text-muted-foreground mt-1\",\"children\":[\"/\",\"api-key-validation\"]}]]}]]}]]}],[\"$\",\"div\",null,{\"className\":\"text-center space-y-4\",\"children\":[[\"$\",\"div\",null,{\"className\":\"flex flex-col sm:flex-row gap-4 justify-center\",\"children\":[[\"$\",\"$Lf\",null,{\"asChild\":true,\"children\":[\"$\",\"$Le\",null,{\"href\":\"/patterns\",\"children\":\"Browse All Available Patterns\"}]}],[\"$\",\"$Lf\",null,{\"variant\":\"outline\",\"asChild\":true,\"children\":[\"$\",\"$Le\",null,{\"href\":\"/categories\",\"children\":\"Browse by Category\"}]}]]}],[\"$\",\"div\",null,{\"className\":\"pt-4\",\"children\":[\"$\",\"$Lf\",null,{\"variant\":\"ghost\",\"asChild\":true,\"children\":[\"$\",\"$Le\",null,{\"href\":\"/\",\"children\":\"← Back to Homepage\"}]}]}]]}],[\"$\",\"div\",null,{\"className\":\"mt-16 p-6 bg-muted rounded-lg\",\"children\":[[\"$\",\"h3\",null,{\"className\":\"font-semibold mb-3\",\"children\":\"Need this specific pattern?\"}],[\"$\",\"p\",null,{\"className\":\"text-muted-foreground text-sm mb-4\",\"children\":\"We're continuously expanding our deployed patterns. This pattern may be included in future deployments, or you can check our GitHub repository for the pattern file.\"}],[\"$\",\"div\",null,{\"className\":\"flex flex-wrap gap-2\",\"children\":[[\"$\",\"$Lf\",null,{\"size\":\"sm\",\"variant\":\"outline\",\"asChild\":true,\"children\":[\"$\",\"$Le\",null,{\"href\":\"/categories\",\"children\":\"Browse Categories\"}]}],[\"$\",\"$Lf\",null,{\"size\":\"sm\",\"variant\":\"outline\",\"asChild\":true,\"children\":[\"$\",\"$Le\",null,{\"href\":\"/guides\",\"children\":\"View Guides\"}]}]]}]]}]]}]}],\"notFoundStyles\":[]}]}],[\"$\",\"footer\",null,{\"className\":\"border-t border-border bg-muted/30 mt-20\",\"children\":[\"$\",\"div\",null,{\"className\":\"container mx-auto px-4 py-12 max-w-7xl\",\"children\":[[\"$\",\"div\",null,{\"className\":\"grid md:grid-cols-4 gap-8 mb-8\",\"children\":[[\"$\",\"div\",null,{\"children\":[[\"$\",\"h3\",null,{\"className\":\"font-bold mb-4\",\"children\":\"DevTools Network\"}],[\"$\",\"p\",null,{\"className\":\"text-sm text-muted-foreground\",\"children\":\"Production-ready tools and patterns for developers\"}]]}],[\"$\",\"div\",null,{\"children\":[[\"$\",\"h4\",null,{\"className\":\"font-semibold mb-4\",\"children\":\"Quick Links\"}],[\"$\",\"ul\",null,{\"className\":\"space-y-2 text-sm\",\"children\":[[\"$\",\"li\",null,{\"children\":[\"$\",\"$Le\",null,{\"href\":\"/\",\"className\":\"text-muted-foreground hover:text-foreground\",\"children\":\"Home\"}]}],[\"$\",\"li\",null,{\"children\":[\"$\",\"$Le\",null,{\"href\":\"/categories\",\"className\":\"text-muted-foreground hover:text-foreground\",\"children\":\"Categories\"}]}],[\"$\",\"li\",null,{\"children\":[\"$\",\"$Le\",null,{\"href\":\"/about\",\"className\":\"text-muted-foreground hover:text-foreground\",\"children\":\"About\"}]}]]}]]}],[\"$\",\"div\",null,{\"className\":\"md:col-span-2\",\"children\":[[\"$\",\"h4\",null,{\"className\":\"font-semibold mb-4\",\"children\":\"Other Sites in Network\"}],[\"$\",\"div\",null,{\"className\":\"grid grid-cols-2 gap-2 text-sm\",\"children\":[[\"$\",\"a\",\"https://regexlibrary.io\",{\"href\":\"https://regexlibrary.io\",\"className\":\"text-muted-foreground hover:text-primary transition\",\"target\":\"_blank\",\"rel\":\"noopener noreferrer\",\"children\":[\"RegexLibrary\",\" →\"]}],[\"$\",\"a\",\"https://clivault.dev\",{\"href\":\"https://clivault.dev\",\"className\":\"text-muted-foreground hover:text-primary transition\",\"target\":\"_blank\",\"rel\":\"noopener noreferrer\",\"children\":[\"CLIVault\",\" →\"]}],[\"$\",\"a\",\"https://errorgraph.dev\",{\"href\":\"https://errorgraph.dev\",\"className\":\"text-muted-foreground hover:text-primary transition\",\"target\":\"_blank\",\"rel\":\"noopener noreferrer\",\"children\":[\"ErrorGraph\",\" →\"]}],[\"$\",\"a\",\"https://configgraph.dev\",{\"href\":\"https://configgraph.dev\",\"className\":\"text-muted-foreground hover:text-primary transition\",\"target\":\"_blank\",\"rel\":\"noopener noreferrer\",\"children\":[\"ConfigGraph\",\" →\"]}],[\"$\",\"a\",\"https://sqlqueryhub.dev\",{\"href\":\"https://sqlqueryhub.dev\",\"className\":\"text-muted-foreground hover:text-primary transition\",\"target\":\"_blank\",\"rel\":\"noopener noreferrer\",\"children\":[\"SQLQueryHub\",\" →\"]}],[\"$\",\"a\",\"https://apicompass.dev\",{\"href\":\"https://apicompass.dev\",\"className\":\"text-muted-foreground hover:text-primary transition\",\"target\":\"_blank\",\"rel\":\"noopener noreferrer\",\"children\":[\"APICompass\",\" →\"]}]]}]]}]]}],[\"$\",\"div\",null,{\"className\":\"pt-8 border-t border-border text-center text-sm text-muted-foreground\",\"children\":[\"$\",\"p\",null,{\"children\":[\"© \",2025,\" DevTools Network. All rights reserved.\"]}]}]]}]}],[\"$\",\"footer\",null,{\"className\":\"bg-muted border-t mt-20\",\"children\":[\"$\",\"div\",null,{\"className\":\"container mx-auto px-4 py-12\",\"children\":[[\"$\",\"div\",null,{\"className\":\"grid md:grid-cols-4 gap-8\",\"children\":[[\"$\",\"div\",null,{\"children\":[[\"$\",\"h3\",null,{\"className\":\"font-bold mb-4\",\"children\":\"Regex Library\"}],[\"$\",\"ul\",null,{\"className\":\"space-y-2 text-sm\",\"children\":[[\"$\",\"li\",null,{\"children\":[\"$\",\"a\",null,{\"href\":\"/patterns\",\"className\":\"text-muted-foreground hover:text-foreground\",\"children\":\"Browse Patterns\"}]}],[\"$\",\"li\",null,{\"children\":[\"$\",\"a\",null,{\"href\":\"/categories\",\"className\":\"text-muted-foreground hover:text-foreground\",\"children\":\"Categories\"}]}],[\"$\",\"li\",null,{\"children\":[\"$\",\"a\",null,{\"href\":\"/languages\",\"className\":\"text-muted-foreground hover:text-foreground\",\"children\":\"Languages\"}]}],[\"$\",\"li\",null,{\"children\":[\"$\",\"a\",null,{\"href\":\"/dashboard\",\"className\":\"text-muted-foreground hover:text-foreground\",\"children\":\"Your Dashboard\"}]}],[\"$\",\"li\",null,{\"children\":[\"$\",\"a\",null,{\"href\":\"/contributors\",\"className\":\"text-muted-foreground hover:text-foreground\",\"children\":\"Contributors\"}]}]]}]]}],[\"$\",\"div\",null,{\"children\":[[\"$\",\"h3\",null,{\"className\":\"font-bold mb-4\",\"children\":\"DevTools Network\"}],[\"$\",\"ul\",null,{\"className\":\"space-y-2 text-sm\",\"children\":[[\"$\",\"li\",null,{\"children\":[\"$\",\"a\",null,{\"href\":\"https://cli-vault.pages.dev\",\"className\":\"text-muted-foreground hover:text-foreground\",\"children\":\"CLI Vault\"}]}],[\"$\",\"li\",null,{\"children\":[\"$\",\"a\",null,{\"href\":\"https://error-graph.pages.dev\",\"className\":\"text-muted-foreground hover:text-foreground\",\"children\":\"Error Graph\"}]}],[\"$\",\"li\",null,{\"children\":[\"$\",\"a\",null,{\"href\":\"https://api-compass.pages.dev\",\"className\":\"text-muted-foreground hover:text-foreground\",\"children\":\"API Compass\"}]}],[\"$\",\"li\",null,{\"children\":[\"$\",\"a\",null,{\"href\":\"https://sql-query-hub.pages.dev\",\"className\":\"text-muted-foreground hover:text-foreground\",\"children\":\"SQL Query Hub\"}]}]]}]]}],[\"$\",\"div\",null,{\"children\":[[\"$\",\"h3\",null,{\"className\":\"font-bold mb-4\",\"children\":\"Resources\"}],[\"$\",\"ul\",null,{\"className\":\"space-y-2 text-sm\",\"children\":[[\"$\",\"li\",null,{\"children\":[\"$\",\"a\",null,{\"href\":\"/quality\",\"className\":\"text-muted-foreground hover:text-foreground\",\"children\":\"Quality \u0026 Validation\"}]}],[\"$\",\"li\",null,{\"children\":[\"$\",\"a\",null,{\"href\":\"/guides\",\"className\":\"text-muted-foreground hover:text-foreground\",\"children\":\"Guides\"}]}],[\"$\",\"li\",null,{\"children\":[\"$\",\"a\",null,{\"href\":\"/api\",\"className\":\"text-muted-foreground hover:text-foreground\",\"children\":\"API Documentation\"}]}],[\"$\",\"li\",null,{\"children\":[\"$\",\"a\",null,{\"href\":\"/changelog\",\"className\":\"text-muted-foreground hover:text-foreground\",\"children\":\"Changelog\"}]}],[\"$\",\"li\",null,{\"children\":[\"$\",\"a\",null,{\"href\":\"/status\",\"className\":\"text-muted-foreground hover:text-foreground\",\"children\":\"Status Page\"}]}]]}]]}],[\"$\",\"div\",null,{\"children\":[[\"$\",\"h3\",null,{\"className\":\"font-bold mb-4\",\"children\":\"Community\"}],[\"$\",\"ul\",null,{\"className\":\"space-y-2 text-sm\",\"children\":[[\"$\",\"li\",null,{\"children\":[\"$\",\"a\",null,{\"href\":\"/discord\",\"className\":\"text-muted-foreground hover:text-foreground\",\"children\":\"Discord (12k members)\"}]}],[\"$\",\"li\",null,{\"children\":[\"$\",\"a\",null,{\"href\":\"/github\",\"className\":\"text-muted-foreground hover:text-foreground\",\"children\":\"GitHub\"}]}],[\"$\",\"li\",null,{\"children\":[\"$\",\"a\",null,{\"href\":\"/newsletter\",\"className\":\"text-muted-foreground hover:text-foreground\",\"children\":\"Newsletter\"}]}],[\"$\",\"li\",null,{\"children\":[\"$\",\"a\",null,{\"href\":\"/contribute\",\"className\":\"text-muted-foreground hover:text-foreground\",\"children\":\"Contribute\"}]}]]}]]}]]}],[\"$\",\"div\",null,{\"className\":\"border-t mt-8 pt-8 flex justify-between items-center text-sm text-muted-foreground\",\"children\":[[\"$\",\"div\",null,{\"children\":\"© 2024 DevTools Network. Used by 47k+ developers worldwide.\"}],[\"$\",\"div\",null,{\"className\":\"flex gap-4\",\"children\":[[\"$\",\"a\",null,{\"href\":\"/privacy\",\"children\":\"Privacy\"}],[\"$\",\"a\",null,{\"href\":\"/terms\",\"children\":\"Terms\"}],[\"$\",\"a\",null,{\"href\":\"/security\",\"children\":\"Security\"}]]}]]}]]}]}]]}]}]}]}]],null],null],\"couldBeIntercepted\":false,\"initialHead\":[null,\"$L10\"],\"globalErrorComponent\":\"$11\",\"missingSlots\":\"$W12\"}]\n"])</script><script>self.__next_f.push([1,"13:I[3593,[\"749\",\"static/chunks/749-27f6405845e9b0aa.js\",\"593\",\"static/chunks/593-d1e69e0c3fa4d454.js\",\"125\",\"static/chunks/app/guides/%5Bslug%5D/page-04667a58b782b451.js\"],\"GuidePage\"]\n14:Tb955,"])</script><script>self.__next_f.push([1,"\u003ch1\u003eAccess Token \u0026 API Key Validation with Regex – When to Use and When to Avoid\u003c/h1\u003e\n\n\u003cp\u003eAPI authentication is critical for securing modern applications, but choosing the right validation approach for tokens and API keys requires careful consideration. This guide provides comprehensive insights into when regex patterns are appropriate for token validation, security implications, and best practices for implementing robust authentication systems.\u003c/p\u003e\n\n\u003ch2\u003eTable of Contents\u003c/h2\u003e\n\u003col\u003e\n\u003cli\u003e\u003ca href=\"#fundamentals\"\u003eToken Validation Fundamentals\u003c/a\u003e\u003c/li\u003e\n\u003cli\u003e\u003ca href=\"#when-to-use-regex\"\u003eWhen to Use Regex for Token Validation\u003c/a\u003e\u003c/li\u003e\n\u003cli\u003e\u003ca href=\"#when-to-avoid-regex\"\u003eWhen to Avoid Regex for Token Validation\u003c/a\u003e\u003c/li\u003e\n\u003cli\u003e\u003ca href=\"#api-key-patterns\"\u003eAPI Key Format Patterns\u003c/a\u003e\u003c/li\u003e\n\u003cli\u003e\u003ca href=\"#jwt-considerations\"\u003eJWT Token Considerations\u003c/a\u003e\u003c/li\u003e\n\u003cli\u003e\u003ca href=\"#security-implications\"\u003eSecurity Implications and Best Practices\u003c/a\u003e\u003c/li\u003e\n\u003cli\u003e\u003ca href=\"#implementation-examples\"\u003eImplementation Examples\u003c/a\u003e\u003c/li\u003e\n\u003cli\u003e\u003ca href=\"#performance-considerations\"\u003ePerformance and Scalability\u003c/a\u003e\u003c/li\u003e\n\u003cli\u003e\u003ca href=\"#compliance-standards\"\u003eCompliance and Standards\u003c/a\u003e\u003c/li\u003e\n\u003c/ol\u003e\n\n\u003ch2 id=\"fundamentals\"\u003eToken Validation Fundamentals\u003c/h2\u003e\n\n\u003ch3\u003eUnderstanding Token Types\u003c/h3\u003e\n\u003cp\u003eModern applications use various token types, each with different validation requirements:\u003c/p\u003e\n\n\u003ch4\u003e1. API Keys\u003c/h4\u003e\n\u003cul\u003e\n\u003cli\u003e\u003cstrong\u003eFormat:\u003c/strong\u003e Usually fixed-length alphanumeric strings\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eStructure:\u003c/strong\u003e Often have recognizable patterns or prefixes\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eValidation:\u003c/strong\u003e Format validation is typically sufficient\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eExample:\u003c/strong\u003e \u003ccode\u003eak_1234567890abcdef1234567890abcdef\u003c/code\u003e\u003c/li\u003e\n\u003c/ul\u003e\n\n\u003ch4\u003e2. Bearer Tokens\u003c/h4\u003e\n\u003cul\u003e\n\u003cli\u003e\u003cstrong\u003eFormat:\u003c/strong\u003e Opaque strings with variable length\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eStructure:\u003c/strong\u003e No standardized format\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eValidation:\u003c/strong\u003e Format validation may be insufficient\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eExample:\u003c/strong\u003e \u003ccode\u003eeyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...\u003c/code\u003e\u003c/li\u003e\n\u003c/ul\u003e\n\n\u003ch4\u003e3. JWT Tokens\u003c/h4\u003e\n\u003cul\u003e\n\u003cli\u003e\u003cstrong\u003eFormat:\u003c/strong\u003e Three base64url-encoded parts separated by dots\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eStructure:\u003c/strong\u003e Well-defined standard (RFC 7519)\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eValidation:\u003c/strong\u003e Format validation is just the first step\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eExample:\u003c/strong\u003e \u003ccode\u003eheader.payload.signature\u003c/code\u003e\u003c/li\u003e\n\u003c/ul\u003e\n\n\u003ch4\u003e4. OAuth Tokens\u003c/h4\u003e\n\u003cul\u003e\n\u003cli\u003e\u003cstrong\u003eFormat:\u003c/strong\u003e Varies by implementation\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eStructure:\u003c/strong\u003e Defined by OAuth 2.0 specification\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eValidation:\u003c/strong\u003e Requires introspection or verification\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eExample:\u003c/strong\u003e \u003ccode\u003e2YotnFZFEjr1zCsicMWpAA\u003c/code\u003e\u003c/li\u003e\n\u003c/ul\u003e\n\n\u003ch3\u003eValidation Layers\u003c/h3\u003e\n\u003cpre\u003e\u003ccode\u003e// Multi-layer validation approach\nclass TokenValidator {\n  static validateToken(token, type) {\n    // Layer 1: Format validation (regex appropriate)\n    if (!this.validateFormat(token, type)) {\n      return { valid: false, reason: 'Invalid format' };\n    }\n    \n    // Layer 2: Structure validation (regex may be appropriate)\n    if (!this.validateStructure(token, type)) {\n      return { valid: false, reason: 'Invalid structure' };\n    }\n    \n    // Layer 3: Cryptographic validation (regex not appropriate)\n    if (!this.validateSignature(token, type)) {\n      return { valid: false, reason: 'Invalid signature' };\n    }\n    \n    // Layer 4: Business logic validation (regex not appropriate)\n    if (!this.validateClaims(token, type)) {\n      return { valid: false, reason: 'Invalid claims' };\n    }\n    \n    return { valid: true };\n  }\n}\u003c/code\u003e\u003c/pre\u003e\n\n\u003ch2 id=\"when-to-use-regex\"\u003eWhen to Use Regex for Token Validation\u003c/h2\u003e\n\n\u003ch3\u003e✅ Appropriate Use Cases\u003c/h3\u003e\n\n\u003ch4\u003e1. Format Validation\u003c/h4\u003e\n\u003cp\u003eRegex is excellent for initial format checks:\u003c/p\u003e\n\u003cpre\u003e\u003ccode\u003e// API Key format validation\nconst apiKeyPatterns = {\n  // Stripe-style API keys\n  stripe: /^sk_live_[a-zA-Z0-9]{24}$|^sk_test_[a-zA-Z0-9]{24}$/,\n  \n  // GitHub personal access tokens\n  github: /^ghp_[a-zA-Z0-9]{36}$/,\n  \n  // AWS access keys\n  aws: /^AKIA[0-9A-Z]{16}$/,\n  \n  // Generic API key with prefix\n  generic: /^[a-z]{2,}_[a-zA-Z0-9]{32,128}$/\n};\n\n// Usage\nfunction validateAPIKeyFormat(key, provider = 'generic') {\n  const pattern = apiKeyPatterns[provider];\n  if (!pattern) {\n    throw new Error(`Unknown provider: ${provider}`);\n  }\n  \n  return {\n    valid: pattern.test(key),\n    provider,\n    format: 'api_key'\n  };\n}\u003c/code\u003e\u003c/pre\u003e\n\n\u003ch4\u003e2. Structure Validation\u003c/h4\u003e\n\u003cp\u003eFor tokens with well-defined structures:\u003c/p\u003e\n\u003cpre\u003e\u003ccode\u003e// JWT structure validation\nclass JWTStructureValidator {\n  static validateStructure(token) {\n    // Check basic JWT format: header.payload.signature\n    const jwtPattern = /^[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+$/;\n    \n    if (!jwtPattern.test(token)) {\n      return { valid: false, reason: 'Invalid JWT structure' };\n    }\n    \n    const parts = token.split('.');\n    \n    // Validate each part is base64url encoded\n    const base64urlPattern = /^[A-Za-z0-9_-]+$/;\n    \n    for (let i = 0; i \u003c parts.length; i++) {\n      if (!base64urlPattern.test(parts[i])) {\n        return { valid: false, reason: `Invalid encoding in part ${i + 1}` };\n      }\n      \n      // Check minimum length for security\n      if (parts[i].length \u003c 4) {\n        return { valid: false, reason: `Part ${i + 1} too short` };\n      }\n    }\n    \n    return { valid: true, parts };\n  }\n  \n  static validateHeader(headerB64) {\n    try {\n      const header = JSON.parse(atob(headerB64));\n      \n      // Validate required fields\n      const requiredFields = ['alg', 'typ'];\n      for (const field of requiredFields) {\n        if (!header[field]) {\n          return { valid: false, reason: `Missing ${field} in header` };\n        }\n      }\n      \n      // Validate algorithm format\n      const algPattern = /^(HS256|HS384|HS512|RS256|RS384|RS512|ES256|ES384|ES512|none)$/;\n      if (!algPattern.test(header.alg)) {\n        return { valid: false, reason: 'Invalid algorithm' };\n      }\n      \n      // Validate type\n      if (header.typ \u0026\u0026 header.typ !== 'JWT') {\n        return { valid: false, reason: 'Invalid token type' };\n      }\n      \n      return { valid: true, header };\n    } catch (error) {\n      return { valid: false, reason: 'Invalid header encoding' };\n    }\n  }\n}\u003c/code\u003e\u003c/pre\u003e\n\n\u003ch4\u003e3. Input Sanitization\u003c/h4\u003e\n\u003cp\u003eRegex for cleaning and normalizing token input:\u003c/p\u003e\n\u003cpre\u003e\u003ccode\u003eclass TokenSanitizer {\n  static sanitizeToken(token) {\n    if (!token || typeof token !== 'string') {\n      return { valid: false, reason: 'Token must be a string' };\n    }\n    \n    // Remove common formatting\n    let cleaned = token\n      .trim()\n      .replace(/^Bearer\\s+/i, '')  // Remove Bearer prefix\n      .replace(/\\s+/g, '')         // Remove all whitespace\n      .replace(/[\"']/g, '');       // Remove quotes\n    \n    // Check for suspicious characters\n    const suspiciousChars = /[\u003c\u003e\"'\u0026\\x00-\\x1f\\x7f-\\x9f]/;\n    if (suspiciousChars.test(cleaned)) {\n      return { valid: false, reason: 'Token contains suspicious characters' };\n    }\n    \n    // Validate length\n    if (cleaned.length === 0) {\n      return { valid: false, reason: 'Empty token' };\n    }\n    \n    if (cleaned.length \u003e 8192) {  // Reasonable maximum\n      return { valid: false, reason: 'Token too long' };\n    }\n    \n    return { valid: true, token: cleaned };\n  }\n  \n  static extractBearerToken(authHeader) {\n    if (!authHeader) {\n      return { valid: false, reason: 'No authorization header' };\n    }\n    \n    const bearerPattern = /^Bearer\\s+([A-Za-z0-9\\-._~+\\/]+=*)$/;\n    const match = authHeader.match(bearerPattern);\n    \n    if (!match) {\n      return { valid: false, reason: 'Invalid Bearer token format' };\n    }\n    \n    return { valid: true, token: match[1] };\n  }\n}\u003c/code\u003e\u003c/pre\u003e\n\n\u003ch4\u003e4. Rate Limiting and Logging\u003c/h4\u003e\n\u003cp\u003eRegex for extracting token identifiers for rate limiting:\u003c/p\u003e\n\u003cpre\u003e\u003ccode\u003eclass TokenIdentifier {\n  static extractTokenIdentifier(token, type) {\n    const patterns = {\n      // Extract first 8 characters for API keys\n      apiKey: /^([a-zA-Z0-9]{8})/,\n      \n      // Extract JWT ID from payload (if present)\n      jwt: token =\u003e {\n        try {\n          const payload = JSON.parse(atob(token.split('.')[1]));\n          return payload.jti || payload.sub || token.substring(0, 12);\n        } catch {\n          return token.substring(0, 12);\n        }\n      },\n      \n      // Extract prefix for prefixed tokens\n      prefixed: /^([a-z]{2,}_[a-zA-Z0-9]{8})/\n    };\n    \n    const pattern = patterns[type];\n    \n    if (typeof pattern === 'function') {\n      return pattern(token);\n    }\n    \n    const match = token.match(pattern);\n    return match ? match[1] : token.substring(0, 8);\n  }\n}\u003c/code\u003e\u003c/pre\u003e\n\n\u003ch2 id=\"when-to-avoid-regex\"\u003eWhen to Avoid Regex for Token Validation\u003c/h2\u003e\n\n\u003ch3\u003e❌ Inappropriate Use Cases\u003c/h3\u003e\n\n\u003ch4\u003e1. Cryptographic Validation\u003c/h4\u003e\n\u003cp\u003eNever use regex for cryptographic validation:\u003c/p\u003e\n\u003cpre\u003e\u003ccode\u003e// ❌ WRONG: Using regex for JWT signature validation\nconst invalidJWTValidation = (token) =\u003e {\n  // This is completely wrong and insecure!\n  const pattern = /^[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]{43}$/;\n  return pattern.test(token);\n};\n\n// ✅ CORRECT: Proper JWT validation\nimport jwt from 'jsonwebtoken';\n\nconst validJWTValidation = (token, secret) =\u003e {\n  try {\n    // First, check structure with regex (appropriate use)\n    const structureValid = /^[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+$/.test(token);\n    if (!structureValid) {\n      return { valid: false, reason: 'Invalid structure' };\n    }\n    \n    // Then, verify cryptographically (NOT with regex)\n    const decoded = jwt.verify(token, secret);\n    return { valid: true, payload: decoded };\n  } catch (error) {\n    return { valid: false, reason: error.message };\n  }\n};\u003c/code\u003e\u003c/pre\u003e\n\n\u003ch4\u003e2. Token Expiration\u003c/h4\u003e\n\u003cp\u003eDon't use regex for time-based validation:\u003c/p\u003e\n\u003cpre\u003e\u003ccode\u003e// ❌ WRONG: Trying to parse expiration with regex\nconst badExpirationCheck = (token) =\u003e {\n  // This doesn't work and is insecure\n  const expPattern = /\"exp\":(\\d+)/;\n  const match = token.match(expPattern);\n  if (match) {\n    const exp = parseInt(match[1]);\n    return Date.now() / 1000 \u003c exp;\n  }\n  return false;\n};\n\n// ✅ CORRECT: Proper expiration validation\nconst goodExpirationCheck = (token) =\u003e {\n  try {\n    // Decode JWT payload properly\n    const payload = JSON.parse(atob(token.split('.')[1]));\n    \n    if (!payload.exp) {\n      return { valid: false, reason: 'No expiration claim' };\n    }\n    \n    const now = Math.floor(Date.now() / 1000);\n    return {\n      valid: payload.exp \u003e now,\n      expiresAt: new Date(payload.exp * 1000),\n      timeRemaining: payload.exp - now\n    };\n  } catch (error) {\n    return { valid: false, reason: 'Invalid token format' };\n  }\n};\u003c/code\u003e\u003c/pre\u003e\n\n\u003ch4\u003e3. Scope and Permission Validation\u003c/h4\u003e\n\u003cp\u003eBusiness logic validation requires proper parsing:\u003c/p\u003e\n\u003cpre\u003e\u003ccode\u003e// ❌ WRONG: Using regex for scope validation\nconst badScopeValidation = (token, requiredScope) =\u003e {\n  const pattern = new RegExp(`\"scope\".*\"[^\"]*${requiredScope}[^\"]*\"`);\n  return pattern.test(token);\n};\n\n// ✅ CORRECT: Proper scope validation\nclass ScopeValidator {\n  static validateScope(token, requiredScopes) {\n    try {\n      let payload;\n      \n      // Handle different token types\n      if (token.includes('.')) {\n        // JWT token\n        payload = JSON.parse(atob(token.split('.')[1]));\n      } else {\n        // Need to introspect opaque token\n        payload = await this.introspectToken(token);\n      }\n      \n      const tokenScopes = payload.scope ? payload.scope.split(' ') : [];\n      \n      // Check if all required scopes are present\n      const hasAllScopes = requiredScopes.every(scope =\u003e \n        tokenScopes.includes(scope)\n      );\n      \n      return {\n        valid: hasAllScopes,\n        tokenScopes,\n        requiredScopes,\n        missingScopes: requiredScopes.filter(scope =\u003e \n          !tokenScopes.includes(scope)\n        )\n      };\n    } catch (error) {\n      return { valid: false, reason: error.message };\n    }\n  }\n  \n  static async introspectToken(token) {\n    // Call token introspection endpoint\n    const response = await fetch('/oauth/introspect', {\n      method: 'POST',\n      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },\n      body: `token=${encodeURIComponent(token)}`\n    });\n    \n    return await response.json();\n  }\n}\u003c/code\u003e\u003c/pre\u003e\n\n\u003ch4\u003e4. Real-time Revocation\u003c/h4\u003e\n\u003cp\u003eToken revocation requires database or cache lookups:\u003c/p\u003e\n\u003cpre\u003e\u003ccode\u003e// ❌ WRONG: Cannot check revocation with regex\nconst cannotCheckRevocation = (token) =\u003e {\n  // No regex pattern can tell you if a token is revoked\n  return /^[A-Za-z0-9_-]+$/.test(token);\n};\n\n// ✅ CORRECT: Proper revocation checking\nclass RevocationChecker {\n  constructor(revokedTokenStore) {\n    this.revokedTokenStore = revokedTokenStore;\n  }\n  \n  async isTokenRevoked(token) {\n    try {\n      // Extract token identifier (regex is appropriate here)\n      const tokenId = this.extractTokenId(token);\n      \n      // Check against revocation list (database/cache lookup)\n      const isRevoked = await this.revokedTokenStore.has(tokenId);\n      \n      return {\n        revoked: isRevoked,\n        tokenId,\n        checkedAt: new Date().toISOString()\n      };\n    } catch (error) {\n      return { revoked: true, reason: error.message };\n    }\n  }\n  \n  extractTokenId(token) {\n    if (token.includes('.')) {\n      // JWT: use jti claim or generate from token\n      try {\n        const payload = JSON.parse(atob(token.split('.')[1]));\n        return payload.jti || this.hashToken(token);\n      } catch {\n        return this.hashToken(token);\n      }\n    }\n    \n    // API key: use the key itself or a hash\n    return this.hashToken(token);\n  }\n  \n  hashToken(token) {\n    // Create a consistent hash for the token\n    return require('crypto')\n      .createHash('sha256')\n      .update(token)\n      .digest('hex')\n      .substring(0, 16);\n  }\n}\u003c/code\u003e\u003c/pre\u003e\n\n\u003ch2 id=\"api-key-patterns\"\u003eAPI Key Format Patterns\u003c/h2\u003e\n\n\u003ch3\u003eIndustry-Standard Patterns\u003c/h3\u003e\n\u003cpre\u003e\u003ccode\u003econst APIKeyPatterns = {\n  // Stripe API keys\n  stripe: {\n    live: /^sk_live_[a-zA-Z0-9]{24}$/,\n    test: /^sk_test_[a-zA-Z0-9]{24}$/,\n    publishable: /^pk_(live|test)_[a-zA-Z0-9]{24}$/\n  },\n  \n  // GitHub tokens\n  github: {\n    personalAccessToken: /^ghp_[a-zA-Z0-9]{36}$/,\n    oauthToken: /^gho_[a-zA-Z0-9]{36}$/,\n    appToken: /^ghs_[a-zA-Z0-9]{36}$/,\n    refreshToken: /^ghr_[a-zA-Z0-9]{76}$/\n  },\n  \n  // AWS access keys\n  aws: {\n    accessKey: /^AKIA[0-9A-Z]{16}$/,\n    temporaryKey: /^ASIA[0-9A-Z]{16}$/,\n    secretKey: /^[A-Za-z0-9\\/+]{40}$/\n  },\n  \n  // Google Cloud\n  googleCloud: {\n    apiKey: /^AIza[a-zA-Z0-9_-]{35}$/,\n    serviceAccount: /^[a-z0-9._-]+@[a-z0-9.-]+\\.iam\\.gserviceaccount\\.com$/\n  },\n  \n  // SendGrid\n  sendgrid: /^SG\\.[a-zA-Z0-9_-]{22}\\.[a-zA-Z0-9_-]{43}$/,\n  \n  // Twilio\n  twilio: {\n    accountSid: /^AC[a-fA-F0-9]{32}$/,\n    authToken: /^[a-fA-F0-9]{32}$/,\n    apiKey: /^SK[a-fA-F0-9]{32}$/\n  },\n  \n  // Custom patterns\n  custom: {\n    prefixed: /^[a-z]{2,10}_[a-zA-Z0-9]{32,128}$/,\n    uuid: /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i,\n    base64: /^[A-Za-z0-9+\\/]{43}=$/,\n    hex: /^[a-fA-F0-9]{64}$/\n  }\n};\n\nclass APIKeyValidator {\n  static validateFormat(key, provider, type = null) {\n    const patterns = APIKeyPatterns[provider];\n    \n    if (!patterns) {\n      return { valid: false, reason: `Unknown provider: ${provider}` };\n    }\n    \n    let pattern;\n    if (type \u0026\u0026 patterns[type]) {\n      pattern = patterns[type];\n    } else if (patterns instanceof RegExp) {\n      pattern = patterns;\n    } else {\n      // Try all patterns for the provider\n      for (const [patternType, patternRegex] of Object.entries(patterns)) {\n        if (patternRegex.test(key)) {\n          return {\n            valid: true,\n            provider,\n            type: patternType,\n            masked: this.maskKey(key)\n          };\n        }\n      }\n      return { valid: false, reason: 'No matching pattern found' };\n    }\n    \n    const isValid = pattern.test(key);\n    \n    return {\n      valid: isValid,\n      provider,\n      type: type || 'default',\n      masked: isValid ? this.maskKey(key) : null,\n      reason: isValid ? null : 'Invalid format for specified type'\n    };\n  }\n  \n  static maskKey(key) {\n    if (key.length \u003c= 8) {\n      return '*'.repeat(key.length);\n    }\n    \n    const start = key.substring(0, 4);\n    const end = key.substring(key.length - 4);\n    const middle = '*'.repeat(key.length - 8);\n    \n    return start + middle + end;\n  }\n  \n  static generateKeyPattern(options = {}) {\n    const {\n      prefix = '',\n      length = 32,\n      charset = 'alphanumeric',\n      separator = '_'\n    } = options;\n    \n    const charsets = {\n      alphanumeric: '[a-zA-Z0-9]',\n      lowercase: '[a-z0-9]',\n      hex: '[a-fA-F0-9]',\n      base64: '[A-Za-z0-9+\\/]'\n    };\n    \n    const charPattern = charsets[charset] || charsets.alphanumeric;\n    \n    let pattern = '^';\n    \n    if (prefix) {\n      pattern += prefix.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\$\u0026'); // Escape regex chars\n      pattern += separator;\n    }\n    \n    pattern += charPattern + `{${length}}`;\n    \n    if (charset === 'base64' \u0026\u0026 length % 4 === 3) {\n      pattern += '=';\n    }\n    \n    pattern += '$';\n    \n    return new RegExp(pattern);\n  }\n}\n\n// Usage examples\nconst stripeKey = 'sk_test_1234567890abcdef1234';\nconsole.log(APIKeyValidator.validateFormat(stripeKey, 'stripe', 'test'));\n\nconst githubToken = 'ghp_1234567890abcdef1234567890abcdef12345678';\nconsole.log(APIKeyValidator.validateFormat(githubToken, 'github', 'personalAccessToken'));\u003c/code\u003e\u003c/pre\u003e\n\n\u003ch2 id=\"jwt-considerations\"\u003eJWT Token Considerations\u003c/h2\u003e\n\n\u003ch3\u003eJWT Structure Validation\u003c/h3\u003e\n\u003cpre\u003e\u003ccode\u003eclass JWTValidator {\n  static validateJWTStructure(token) {\n    // Step 1: Basic structure validation (regex appropriate)\n    const structurePattern = /^[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+$/;\n    \n    if (!structurePattern.test(token)) {\n      return { valid: false, reason: 'Invalid JWT structure' };\n    }\n    \n    const [headerB64, payloadB64, signatureB64] = token.split('.');\n    \n    // Step 2: Validate base64url encoding (regex appropriate)\n    const base64urlPattern = /^[A-Za-z0-9_-]+$/;\n    \n    if (!base64urlPattern.test(headerB64) || \n        !base64urlPattern.test(payloadB64) || \n        !base64urlPattern.test(signatureB64)) {\n      return { valid: false, reason: 'Invalid base64url encoding' };\n    }\n    \n    // Step 3: Validate minimum lengths for security\n    if (headerB64.length \u003c 4 || payloadB64.length \u003c 4 || signatureB64.length \u003c 4) {\n      return { valid: false, reason: 'Token parts too short' };\n    }\n    \n    // Step 4: Validate header content (NOT with regex)\n    try {\n      const header = JSON.parse(atob(headerB64));\n      \n      // Check required fields\n      if (!header.alg || !header.typ) {\n        return { valid: false, reason: 'Missing required header fields' };\n      }\n      \n      // Validate algorithm (regex appropriate for enum validation)\n      const validAlgorithms = /^(HS256|HS384|HS512|RS256|RS384|RS512|ES256|ES384|ES512|PS256|PS384|PS512)$/;\n      if (!validAlgorithms.test(header.alg)) {\n        return { valid: false, reason: 'Unsupported algorithm' };\n      }\n      \n      // Check for dangerous algorithms\n      if (header.alg === 'none') {\n        return { valid: false, reason: 'Algorithm \"none\" is not allowed' };\n      }\n      \n    } catch (error) {\n      return { valid: false, reason: 'Invalid header JSON' };\n    }\n    \n    // Step 5: Basic payload validation (NOT with regex)\n    try {\n      const payload = JSON.parse(atob(payloadB64));\n      \n      // Check for required claims (optional, depending on your requirements)\n      const now = Math.floor(Date.now() / 1000);\n      \n      if (payload.exp \u0026\u0026 payload.exp \u003c now) {\n        return { valid: false, reason: 'Token expired' };\n      }\n      \n      if (payload.nbf \u0026\u0026 payload.nbf \u003e now) {\n        return { valid: false, reason: 'Token not yet valid' };\n      }\n      \n      if (payload.iat \u0026\u0026 payload.iat \u003e now + 300) { // 5 minute clock skew tolerance\n        return { valid: false, reason: 'Token issued in the future' };\n      }\n      \n    } catch (error) {\n      return { valid: false, reason: 'Invalid payload JSON' };\n    }\n    \n    return {\n      valid: true,\n      header: headerB64,\n      payload: payloadB64,\n      signature: signatureB64\n    };\n  }\n  \n  // Extract claims safely (NOT with regex)\n  static extractClaims(token) {\n    try {\n      const payload = JSON.parse(atob(token.split('.')[1]));\n      \n      return {\n        issuer: payload.iss,\n        subject: payload.sub,\n        audience: payload.aud,\n        expiration: payload.exp ? new Date(payload.exp * 1000) : null,\n        notBefore: payload.nbf ? new Date(payload.nbf * 1000) : null,\n        issuedAt: payload.iat ? new Date(payload.iat * 1000) : null,\n        jwtId: payload.jti,\n        scopes: payload.scope ? payload.scope.split(' ') : [],\n        customClaims: Object.fromEntries(\n          Object.entries(payload).filter(([key]) =\u003e \n            !['iss', 'sub', 'aud', 'exp', 'nbf', 'iat', 'jti', 'scope'].includes(key)\n          )\n        )\n      };\n    } catch (error) {\n      return { error: 'Invalid token format' };\n    }\n  }\n}\u003c/code\u003e\u003c/pre\u003e\n\n\u003ch2 id=\"security-implications\"\u003eSecurity Implications and Best Practices\u003c/h2\u003e\n\n\u003ch3\u003eSecurity-First Token Validation\u003c/h3\u003e\n\u003cpre\u003e\u003ccode\u003eclass SecureTokenValidator {\n  constructor(options = {}) {\n    this.maxTokenLength = options.maxTokenLength || 8192;\n    this.allowedAlgorithms = options.allowedAlgorithms || ['HS256', 'RS256'];\n    this.clockSkewTolerance = options.clockSkewTolerance || 300; // 5 minutes\n    this.revokedTokens = options.revokedTokens || new Set();\n  }\n  \n  async validateToken(token, secret, options = {}) {\n    const validation = {\n      steps: [],\n      security: [],\n      performance: {}\n    };\n    \n    const startTime = process.hrtime.bigint();\n    \n    try {\n      // Step 1: Input sanitization and basic security checks\n      const sanitized = this.sanitizeAndValidateInput(token);\n      validation.steps.push({ step: 'sanitization', ...sanitized });\n      \n      if (!sanitized.valid) {\n        return { valid: false, validation };\n      }\n      \n      token = sanitized.token;\n      \n      // Step 2: Format validation (regex appropriate)\n      const formatValid = this.validateTokenFormat(token);\n      validation.steps.push({ step: 'format', ...formatValid });\n      \n      if (!formatValid.valid) {\n        return { valid: false, validation };\n      }\n      \n      // Step 3: Structure validation (limited regex use)\n      const structureValid = this.validateTokenStructure(token);\n      validation.steps.push({ step: 'structure', ...structureValid });\n      \n      if (!structureValid.valid) {\n        return { valid: false, validation };\n      }\n      \n      // Step 4: Cryptographic validation (NO regex)\n      const cryptoValid = await this.validateTokenCryptographically(token, secret);\n      validation.steps.push({ step: 'cryptographic', ...cryptoValid });\n      \n      if (!cryptoValid.valid) {\n        return { valid: false, validation };\n      }\n      \n      // Step 5: Business logic validation (NO regex)\n      const businessValid = await this.validateTokenBusinessLogic(token, options);\n      validation.steps.push({ step: 'business_logic', ...businessValid });\n      \n      if (!businessValid.valid) {\n        return { valid: false, validation };\n      }\n      \n      // Step 6: Revocation check (NO regex)\n      const revocationValid = await this.checkTokenRevocation(token);\n      validation.steps.push({ step: 'revocation', ...revocationValid });\n      \n      if (!revocationValid.valid) {\n        return { valid: false, validation };\n      }\n      \n      const endTime = process.hrtime.bigint();\n      validation.performance.totalTime = Number(endTime - startTime) / 1000000; // Convert to milliseconds\n      \n      return {\n        valid: true,\n        payload: cryptoValid.payload,\n        validation\n      };\n      \n    } catch (error) {\n      validation.steps.push({ step: 'error', error: error.message });\n      return { valid: false, validation };\n    }\n  }\n  \n  sanitizeAndValidateInput(token) {\n    // Input validation and sanitization\n    if (!token || typeof token !== 'string') {\n      return { valid: false, reason: 'Token must be a non-empty string' };\n    }\n    \n    // Remove potential formatting\n    let cleaned = token.trim();\n    \n    // Check for Bearer prefix and remove if present\n    const bearerPattern = /^Bearer\\s+(.+)$/i;\n    const bearerMatch = cleaned.match(bearerPattern);\n    if (bearerMatch) {\n      cleaned = bearerMatch[1];\n    }\n    \n    // Security checks\n    if (cleaned.length \u003e this.maxTokenLength) {\n      return { valid: false, reason: 'Token exceeds maximum allowed length' };\n    }\n    \n    // Check for suspicious characters that shouldn't be in tokens\n    const suspiciousChars = /[\\x00-\\x1f\\x7f-\\x9f\u003c\u003e\"'\u0026(){}\\[\\]]/;\n    if (suspiciousChars.test(cleaned)) {\n      return { valid: false, reason: 'Token contains suspicious characters' };\n    }\n    \n    return { valid: true, token: cleaned };\n  }\n  \n  validateTokenFormat(token) {\n    // Detect token type and validate accordingly\n    if (token.includes('.')) {\n      // JWT-like token\n      const jwtPattern = /^[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+$/;\n      return {\n        valid: jwtPattern.test(token),\n        type: 'jwt',\n        reason: jwtPattern.test(token) ? null : 'Invalid JWT format'\n      };\n    }\n    \n    // API key or opaque token\n    const tokenPattern = /^[A-Za-z0-9_\\-+=\\/]{16,}$/;\n    return {\n      valid: tokenPattern.test(token),\n      type: 'opaque',\n      reason: tokenPattern.test(token) ? null : 'Invalid token format'\n    };\n  }\n  \n  validateTokenStructure(token) {\n    if (token.includes('.')) {\n      return JWTValidator.validateJWTStructure(token);\n    }\n    \n    // For opaque tokens, structure validation is limited\n    return { valid: true, type: 'opaque' };\n  }\n  \n  async validateTokenCryptographically(token, secret) {\n    if (token.includes('.')) {\n      // JWT cryptographic validation\n      try {\n        const jwt = require('jsonwebtoken');\n        const payload = jwt.verify(token, secret, {\n          algorithms: this.allowedAlgorithms,\n          clockTolerance: this.clockSkewTolerance\n        });\n        \n        return { valid: true, payload };\n      } catch (error) {\n        return { valid: false, reason: error.message };\n      }\n    } else {\n      // Opaque token validation (requires external service)\n      return await this.introspectOpaqueToken(token);\n    }\n  }\n  \n  async validateTokenBusinessLogic(token, options) {\n    const payload = JSON.parse(atob(token.split('.')[1]));\n    \n    // Validate required scopes\n    if (options.requiredScopes) {\n      const tokenScopes = payload.scope ? payload.scope.split(' ') : [];\n      const hasRequiredScopes = options.requiredScopes.every(scope =\u003e \n        tokenScopes.includes(scope)\n      );\n      \n      if (!hasRequiredScopes) {\n        return {\n          valid: false,\n          reason: 'Insufficient scopes',\n          required: options.requiredScopes,\n          present: tokenScopes\n        };\n      }\n    }\n    \n    // Validate audience\n    if (options.expectedAudience) {\n      const audiences = Array.isArray(payload.aud) ? payload.aud : [payload.aud];\n      if (!audiences.includes(options.expectedAudience)) {\n        return {\n          valid: false,\n          reason: 'Invalid audience',\n          expected: options.expectedAudience,\n          present: payload.aud\n        };\n      }\n    }\n    \n    // Validate issuer\n    if (options.expectedIssuer \u0026\u0026 payload.iss !== options.expectedIssuer) {\n      return {\n        valid: false,\n        reason: 'Invalid issuer',\n        expected: options.expectedIssuer,\n        present: payload.iss\n      };\n    }\n    \n    return { valid: true };\n  }\n  \n  async checkTokenRevocation(token) {\n    try {\n      // Extract token identifier\n      const tokenId = this.extractTokenIdentifier(token);\n      \n      // Check against revocation list\n      if (this.revokedTokens.has(tokenId)) {\n        return { valid: false, reason: 'Token has been revoked' };\n      }\n      \n      // For production, check against persistent store\n      // const isRevoked = await redis.sismember('revoked_tokens', tokenId);\n      \n      return { valid: true };\n    } catch (error) {\n      return { valid: false, reason: 'Revocation check failed' };\n    }\n  }\n  \n  extractTokenIdentifier(token) {\n    if (token.includes('.')) {\n      // For JWTs, use jti claim or hash of token\n      try {\n        const payload = JSON.parse(atob(token.split('.')[1]));\n        return payload.jti || this.hashToken(token);\n      } catch {\n        return this.hashToken(token);\n      }\n    }\n    \n    // For opaque tokens, use hash of token\n    return this.hashToken(token);\n  }\n  \n  hashToken(token) {\n    const crypto = require('crypto');\n    return crypto.createHash('sha256').update(token).digest('hex').substring(0, 16);\n  }\n  \n  async introspectOpaqueToken(token) {\n    // Implement OAuth 2.0 token introspection\n    try {\n      const response = await fetch('/oauth2/introspect', {\n        method: 'POST',\n        headers: {\n          'Content-Type': 'application/x-www-form-urlencoded',\n          'Authorization': 'Basic ' + Buffer.from('client_id:client_secret').toString('base64')\n        },\n        body: `token=${encodeURIComponent(token)}`\n      });\n      \n      const introspection = await response.json();\n      \n      if (!introspection.active) {\n        return { valid: false, reason: 'Token is not active' };\n      }\n      \n      return { valid: true, payload: introspection };\n    } catch (error) {\n      return { valid: false, reason: 'Token introspection failed' };\n    }\n  }\n}\u003c/code\u003e\u003c/pre\u003e\n\n\u003ch2 id=\"implementation-examples\"\u003eImplementation Examples\u003c/h2\u003e\n\n\u003ch3\u003eComplete API Authentication Middleware\u003c/h3\u003e\n\u003cpre\u003e\u003ccode\u003eclass APIAuthenticationMiddleware {\n  constructor(config) {\n    this.tokenValidator = new SecureTokenValidator(config.tokenValidation);\n    this.config = config;\n  }\n  \n  // Express.js middleware\n  authenticate(options = {}) {\n    return async (req, res, next) =\u003e {\n      try {\n        // Extract token from request\n        const token = this.extractTokenFromRequest(req);\n        \n        if (!token) {\n          return res.status(401).json({\n            error: 'unauthorized',\n            message: 'No authentication token provided'\n          });\n        }\n        \n        // Validate token\n        const validation = await this.tokenValidator.validateToken(\n          token.value,\n          this.config.secret,\n          {\n            requiredScopes: options.scopes,\n            expectedAudience: options.audience,\n            expectedIssuer: this.config.issuer\n          }\n        );\n        \n        if (!validation.valid) {\n          return res.status(401).json({\n            error: 'invalid_token',\n            message: validation.validation.steps\n              .filter(step =\u003e !step.valid)\n              .map(step =\u003e step.reason)\n              .join(', ')\n          });\n        }\n        \n        // Attach user/token info to request\n        req.auth = {\n          token: token.value,\n          payload: validation.payload,\n          type: token.type,\n          validation: validation.validation\n        };\n        \n        next();\n      } catch (error) {\n        res.status(500).json({\n          error: 'authentication_error',\n          message: 'Token validation failed'\n        });\n      }\n    };\n  }\n  \n  extractTokenFromRequest(req) {\n    // Check Authorization header\n    const authHeader = req.headers.authorization;\n    if (authHeader) {\n      const bearerMatch = authHeader.match(/^Bearer\\s+(.+)$/i);\n      if (bearerMatch) {\n        return { value: bearerMatch[1], type: 'bearer', source: 'header' };\n      }\n    }\n    \n    // Check query parameter (less secure, not recommended for production)\n    if (req.query.access_token) {\n      return { value: req.query.access_token, type: 'query', source: 'query' };\n    }\n    \n    // Check cookie (for web applications)\n    if (req.cookies \u0026\u0026 req.cookies.access_token) {\n      return { value: req.cookies.access_token, type: 'cookie', source: 'cookie' };\n    }\n    \n    return null;\n  }\n  \n  // Rate limiting by token\n  rateLimit(options = {}) {\n    const { windowMs = 900000, maxRequests = 100 } = options; // 15 minutes, 100 requests\n    const tokenRequests = new Map();\n    \n    return (req, res, next) =\u003e {\n      if (!req.auth) {\n        return next(); // No auth, skip rate limiting\n      }\n      \n      const tokenId = req.auth.payload.sub || req.auth.payload.jti || 'anonymous';\n      const now = Date.now();\n      const windowStart = now - windowMs;\n      \n      // Clean old entries\n      const requests = tokenRequests.get(tokenId) || [];\n      const recentRequests = requests.filter(time =\u003e time \u003e windowStart);\n      \n      if (recentRequests.length \u003e= maxRequests) {\n        return res.status(429).json({\n          error: 'rate_limit_exceeded',\n          message: `Maximum ${maxRequests} requests per ${windowMs / 60000} minutes exceeded`,\n          resetAt: new Date(recentRequests[0] + windowMs).toISOString()\n        });\n      }\n      \n      recentRequests.push(now);\n      tokenRequests.set(tokenId, recentRequests);\n      \n      // Add rate limit headers\n      res.setHeader('X-RateLimit-Limit', maxRequests);\n      res.setHeader('X-RateLimit-Remaining', maxRequests - recentRequests.length);\n      res.setHeader('X-RateLimit-Reset', Math.ceil((recentRequests[0] + windowMs) / 1000));\n      \n      next();\n    };\n  }\n}\n\n// Usage example\nconst express = require('express');\nconst app = express();\n\nconst authMiddleware = new APIAuthenticationMiddleware({\n  secret: process.env.JWT_SECRET,\n  issuer: 'https://api.example.com',\n  tokenValidation: {\n    maxTokenLength: 4096,\n    allowedAlgorithms: ['HS256', 'RS256'],\n    clockSkewTolerance: 300\n  }\n});\n\n// Public endpoint\napp.get('/public', (req, res) =\u003e {\n  res.json({ message: 'Public endpoint' });\n});\n\n// Protected endpoint with basic authentication\napp.get('/protected', \n  authMiddleware.authenticate(),\n  authMiddleware.rateLimit({ maxRequests: 50 }),\n  (req, res) =\u003e {\n    res.json({ \n      message: 'Protected endpoint',\n      user: req.auth.payload.sub\n    });\n  }\n);\n\n// Admin endpoint with scope requirements\napp.get('/admin',\n  authMiddleware.authenticate({ scopes: ['admin'] }),\n  authMiddleware.rateLimit({ maxRequests: 20 }),\n  (req, res) =\u003e {\n    res.json({ \n      message: 'Admin endpoint',\n      admin: req.auth.payload.sub\n    });\n  }\n);\u003c/code\u003e\u003c/pre\u003e\n\n\u003ch2 id=\"performance-considerations\"\u003ePerformance and Scalability\u003c/h2\u003e\n\n\u003ch3\u003eOptimizing Token Validation Performance\u003c/h3\u003e\n\u003cpre\u003e\u003ccode\u003eclass HighPerformanceTokenValidator {\n  constructor(options = {}) {\n    this.cache = new Map();\n    this.cacheSize = options.cacheSize || 10000;\n    this.cacheTTL = options.cacheTTL || 300000; // 5 minutes\n    this.precompiledPatterns = this.compilePatterns();\n  }\n  \n  compilePatterns() {\n    // Pre-compile regex patterns for better performance\n    return {\n      jwt: /^[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+$/,\n      apiKey: /^[A-Za-z0-9_\\-+=\\/]{16,}$/,\n      bearer: /^Bearer\\s+([A-Za-z0-9\\-._~+\\/]+=*)$/i,\n      base64url: /^[A-Za-z0-9_-]+$/,\n      suspicious: /[\\x00-\\x1f\\x7f-\\x9f\u003c\u003e\"'\u0026(){}\\[\\]]/\n    };\n  }\n  \n  async validateWithCache(token, secret, options = {}) {\n    const cacheKey = this.generateCacheKey(token, options);\n    \n    // Check cache first\n    const cached = this.cache.get(cacheKey);\n    if (cached \u0026\u0026 Date.now() \u003c cached.expiresAt) {\n      return { ...cached.result, fromCache: true };\n    }\n    \n    // Perform validation\n    const result = await this.performValidation(token, secret, options);\n    \n    // Cache successful validations only\n    if (result.valid) {\n      this.cacheValidation(cacheKey, result);\n    }\n    \n    return { ...result, fromCache: false };\n  }\n  \n  generateCacheKey(token, options) {\n    const crypto = require('crypto');\n    \n    // Hash token for privacy\n    const tokenHash = crypto\n      .createHash('sha256')\n      .update(token)\n      .digest('hex')\n      .substring(0, 16);\n    \n    // Include validation options in cache key\n    const optionsString = JSON.stringify({\n      scopes: options.requiredScopes,\n      audience: options.expectedAudience,\n      issuer: options.expectedIssuer\n    });\n    \n    const optionsHash = crypto\n      .createHash('sha256')\n      .update(optionsString)\n      .digest('hex')\n      .substring(0, 8);\n    \n    return `${tokenHash}:${optionsHash}`;\n  }\n  \n  cacheValidation(cacheKey, result) {\n    // Implement LRU cache behavior\n    if (this.cache.size \u003e= this.cacheSize) {\n      const firstKey = this.cache.keys().next().value;\n      this.cache.delete(firstKey);\n    }\n    \n    this.cache.set(cacheKey, {\n      result,\n      expiresAt: Date.now() + this.cacheTTL\n    });\n  }\n  \n  async performValidation(token, secret, options) {\n    const startTime = process.hrtime.bigint();\n    \n    // Fast path: Format validation with pre-compiled patterns\n    const formatCheck = this.fastFormatValidation(token);\n    if (!formatCheck.valid) {\n      return formatCheck;\n    }\n    \n    // Detailed validation based on token type\n    let result;\n    if (formatCheck.type === 'jwt') {\n      result = await this.validateJWTFast(token, secret, options);\n    } else {\n      result = await this.validateOpaqueTokenFast(token, options);\n    }\n    \n    const endTime = process.hrtime.bigint();\n    result.performance = {\n      durationMs: Number(endTime - startTime) / 1000000\n    };\n    \n    return result;\n  }\n  \n  fastFormatValidation(token) {\n    // Quick security checks\n    if (!token || typeof token !== 'string' || token.length \u003e 8192) {\n      return { valid: false, reason: 'Invalid token format' };\n    }\n    \n    // Check for suspicious characters (fastest check first)\n    if (this.precompiledPatterns.suspicious.test(token)) {\n      return { valid: false, reason: 'Suspicious characters detected' };\n    }\n    \n    // Determine token type quickly\n    if (this.precompiledPatterns.jwt.test(token)) {\n      // Quick JWT structure validation\n      const parts = token.split('.');\n      if (parts.length === 3 \u0026\u0026 \n          parts.every(part =\u003e this.precompiledPatterns.base64url.test(part))) {\n        return { valid: true, type: 'jwt' };\n      }\n    }\n    \n    if (this.precompiledPatterns.apiKey.test(token)) {\n      return { valid: true, type: 'opaque' };\n    }\n    \n    return { valid: false, reason: 'Unrecognized token format' };\n  }\n  \n  async validateJWTFast(token, secret, options) {\n    try {\n      const jwt = require('jsonwebtoken');\n      \n      // Fast verification with minimal options\n      const payload = jwt.verify(token, secret, {\n        algorithms: ['HS256', 'RS256'], // Limit to common algorithms\n        clockTolerance: 300,\n        ignoreExpiration: false,\n        ignoreNotBefore: false\n      });\n      \n      // Quick business logic validation\n      if (options.requiredScopes) {\n        const tokenScopes = payload.scope ? payload.scope.split(' ') : [];\n        const hasScopes = options.requiredScopes.every(scope =\u003e \n          tokenScopes.includes(scope)\n        );\n        if (!hasScopes) {\n          return { valid: false, reason: 'Insufficient scopes' };\n        }\n      }\n      \n      return { valid: true, payload, type: 'jwt' };\n    } catch (error) {\n      return { valid: false, reason: error.message, type: 'jwt' };\n    }\n  }\n  \n  async validateOpaqueTokenFast(token, options) {\n    // For opaque tokens, implement fast lookup\n    // This could be a Redis lookup, database query, etc.\n    try {\n      // Example: Fast Redis lookup\n      // const tokenInfo = await redis.hget('tokens', token);\n      // if (!tokenInfo) {\n      //   return { valid: false, reason: 'Token not found' };\n      // }\n      // const payload = JSON.parse(tokenInfo);\n      \n      // For demo purposes, assume validation passes\n      return { valid: true, type: 'opaque' };\n    } catch (error) {\n      return { valid: false, reason: 'Token lookup failed', type: 'opaque' };\n    }\n  }\n  \n  // Batch validation for multiple tokens\n  async validateBatch(tokens, secret, options = {}) {\n    const results = await Promise.allSettled(\n      tokens.map(token =\u003e this.validateWithCache(token, secret, options))\n    );\n    \n    return results.map((result, index) =\u003e ({\n      token: tokens[index].substring(0, 16) + '...', // Mask for logging\n      success: result.status === 'fulfilled',\n      validation: result.status === 'fulfilled' ? result.value : null,\n      error: result.status === 'rejected' ? result.reason.message : null\n    }));\n  }\n  \n  getPerformanceStats() {\n    return {\n      cacheSize: this.cache.size,\n      maxCacheSize: this.cacheSize,\n      cacheUtilization: (this.cache.size / this.cacheSize * 100).toFixed(2) + '%'\n    };\n  }\n}\u003c/code\u003e\u003c/pre\u003e\n\n\u003ch2 id=\"compliance-standards\"\u003eCompliance and Standards\u003c/h2\u003e\n\n\u003ch3\u003eIndustry Standards and Best Practices\u003c/h3\u003e\n\u003cpre\u003e\u003ccode\u003e// OAuth 2.0 / RFC 6749 compliance\nclass OAuth2TokenValidator {\n  static validateAccessTokenRequest(request) {\n    // OAuth 2.0 access token request validation\n    const requiredFields = {\n      grant_type: /^(authorization_code|refresh_token|client_credentials|password)$/,\n      client_id: /^[a-zA-Z0-9._~-]{1,128}$/\n    };\n    \n    const validation = {};\n    \n    for (const [field, pattern] of Object.entries(requiredFields)) {\n      const value = request[field];\n      validation[field] = {\n        present: !!value,\n        valid: value ? pattern.test(value) : false\n      };\n    }\n    \n    // Grant type specific validation\n    if (request.grant_type === 'authorization_code') {\n      const authCodePattern = /^[a-zA-Z0-9._~-]{10,128}$/;\n      validation.code = {\n        present: !!request.code,\n        valid: request.code ? authCodePattern.test(request.code) : false\n      };\n    }\n    \n    return validation;\n  }\n  \n  static validateTokenResponse(response) {\n    // OAuth 2.0 token response validation\n    const tokenResponse = {\n      access_token: /^[a-zA-Z0-9\\-._~+\\/]+=*$/,\n      token_type: /^(Bearer|bearer)$/,\n      expires_in: /^\\d+$/\n    };\n    \n    const validation = {};\n    \n    for (const [field, pattern] of Object.entries(tokenResponse)) {\n      const value = response[field];\n      validation[field] = {\n        present: !!value,\n        valid: value ? pattern.test(value.toString()) : false\n      };\n    }\n    \n    // Optional fields\n    if (response.refresh_token) {\n      const refreshPattern = /^[a-zA-Z0-9\\-._~+\\/]+=*$/;\n      validation.refresh_token = {\n        present: true,\n        valid: refreshPattern.test(response.refresh_token)\n      };\n    }\n    \n    if (response.scope) {\n      const scopePattern = /^[a-zA-Z0-9._-]+(\\s+[a-zA-Z0-9._-]+)*$/;\n      validation.scope = {\n        present: true,\n        valid: scopePattern.test(response.scope)\n      };\n    }\n    \n    return validation;\n  }\n}\n\n// OpenID Connect / RFC 7519 (JWT) compliance\nclass OIDCTokenValidator {\n  static validateIDToken(token) {\n    try {\n      const [headerB64, payloadB64, signature] = token.split('.');\n      const header = JSON.parse(atob(headerB64));\n      const payload = JSON.parse(atob(payloadB64));\n      \n      // OpenID Connect required claims\n      const requiredClaims = ['iss', 'sub', 'aud', 'exp', 'iat'];\n      const missingClaims = requiredClaims.filter(claim =\u003e !payload[claim]);\n      \n      if (missingClaims.length \u003e 0) {\n        return {\n          valid: false,\n          reason: `Missing required claims: ${missingClaims.join(', ')}`\n        };\n      }\n      \n      // Validate claim formats\n      const claimValidation = {\n        iss: /^https:\\/\\/[a-zA-Z0-9.-]+(:\\d+)?(\\/[a-zA-Z0-9._~!$\u0026'()*+,;=:@-]+)*\\/?$/,\n        sub: /^.{1,255}$/,\n        aud: /^.{1,255}$/,\n        nonce: /^[a-zA-Z0-9._~-]{8,}$/  // If present\n      };\n      \n      const claimErrors = [];\n      \n      for (const [claim, pattern] of Object.entries(claimValidation)) {\n        if (payload[claim] \u0026\u0026 !pattern.test(payload[claim])) {\n          claimErrors.push(`Invalid ${claim} format`);\n        }\n      }\n      \n      if (claimErrors.length \u003e 0) {\n        return {\n          valid: false,\n          reason: claimErrors.join(', ')\n        };\n      }\n      \n      return { valid: true, header, payload };\n    } catch (error) {\n      return { valid: false, reason: 'Invalid token structure' };\n    }\n  }\n}\n\n// PKCE (RFC 7636) compliance\nclass PKCEValidator {\n  static validateCodeChallenge(challenge, method = 'S256') {\n    const methods = {\n      plain: /^[a-zA-Z0-9._~-]{43,128}$/,\n      S256: /^[a-zA-Z0-9._~-]{43}$/  // Base64url encoded SHA256\n    };\n    \n    const pattern = methods[method];\n    if (!pattern) {\n      return { valid: false, reason: `Unknown challenge method: ${method}` };\n    }\n    \n    return {\n      valid: pattern.test(challenge),\n      method,\n      reason: pattern.test(challenge) ? null : 'Invalid challenge format'\n    };\n  }\n  \n  static validateCodeVerifier(verifier) {\n    // PKCE code verifier: 43-128 characters from [A-Z] / [a-z] / [0-9] / \"-\" / \".\" / \"_\" / \"~\"\n    const verifierPattern = /^[a-zA-Z0-9._~-]{43,128}$/;\n    \n    return {\n      valid: verifierPattern.test(verifier),\n      length: verifier.length,\n      reason: verifierPattern.test(verifier) ? null : 'Invalid verifier format'\n    };\n  }\n}\u003c/code\u003e\u003c/pre\u003e\n\n\u003ch2\u003eConclusion\u003c/h2\u003e\n\n\u003cp\u003eToken validation with regex requires careful consideration of where regex is appropriate and where it falls short. Key takeaways:\u003c/p\u003e\n\n\u003ch3\u003e✅ Use Regex For:\u003c/h3\u003e\n\u003cul\u003e\n\u003cli\u003e\u003cstrong\u003eFormat validation:\u003c/strong\u003e Initial structure and character set validation\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eInput sanitization:\u003c/strong\u003e Cleaning and normalizing token input\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003ePattern recognition:\u003c/strong\u003e Identifying token types and extracting components\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003ePerformance optimization:\u003c/strong\u003e Fast pre-filtering before expensive operations\u003c/li\u003e\n\u003c/ul\u003e\n\n\u003ch3\u003e❌ Don't Use Regex For:\u003c/h3\u003e\n\u003cul\u003e\n\u003cli\u003e\u003cstrong\u003eCryptographic validation:\u003c/strong\u003e Signature verification and integrity checks\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eBusiness logic:\u003c/strong\u003e Scope validation, expiration checks, revocation status\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eSecurity decisions:\u003c/strong\u003e Authentication and authorization logic\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eDynamic validation:\u003c/strong\u003e Real-time checks against external systems\u003c/li\u003e\n\u003c/ul\u003e\n\n\u003ch3\u003eSecurity Best Practices:\u003c/h3\u003e\n\u003cul\u003e\n\u003cli\u003e\u003cstrong\u003eDefense in depth:\u003c/strong\u003e Use regex as the first layer, not the only layer\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eFail securely:\u003c/strong\u003e Default to denial when validation is uncertain\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eRegular audits:\u003c/strong\u003e Review and update patterns regularly\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003ePerformance monitoring:\u003c/strong\u003e Watch for ReDoS vulnerabilities\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eCompliance adherence:\u003c/strong\u003e Follow industry standards (OAuth 2.0, OpenID Connect)\u003c/li\u003e\n\u003c/ul\u003e\n\n\u003cp\u003eRemember that effective API authentication combines multiple validation techniques. Regex provides fast, efficient format validation, but must be complemented with proper cryptographic verification, business logic validation, and security monitoring to create a robust authentication system.\u003c/p\u003e\n\n\u003cp\u003eAlways stay updated with the latest security best practices and consider using established libraries rather than implementing token validation from scratch when possible.\u003c/p\u003e"])</script><script>self.__next_f.push([1,"6:[\"$\",\"$L13\",null,{\"guide\":{\"title\":\"Access Token \u0026 API Key Validation with Regex – When to Use and When to Avoid\",\"description\":\"Master API authentication patterns with comprehensive guidance on when regex is appropriate for token validation, security implications, and best practices for modern authentication systems.\",\"content\":\"$14\",\"relatedPatterns\":[\"api-key-validation\",\"jwt-token-validation\",\"access-token-format\",\"bearer-token-pattern\",\"oauth-token-validation\"]}}]\n"])</script><script>self.__next_f.push([1,"10:[[\"$\",\"meta\",\"0\",{\"name\":\"viewport\",\"content\":\"width=device-width, initial-scale=1\"}],[\"$\",\"meta\",\"1\",{\"charSet\":\"utf-8\"}],[\"$\",\"title\",\"2\",{\"children\":\"Access Token \u0026 API Key Validation with Regex – When to Use and When to Avoid - Regex Guide | RegexLibrary | RegexLibrary\"}],[\"$\",\"meta\",\"3\",{\"name\":\"description\",\"content\":\"Master API authentication patterns with comprehensive guidance on when regex is appropriate for token validation, security implications, and best practices for modern authentication systems.\"}],[\"$\",\"meta\",\"4\",{\"name\":\"author\",\"content\":\"DevTools Network\"}],[\"$\",\"link\",\"5\",{\"rel\":\"manifest\",\"href\":\"/site.webmanifest\",\"crossOrigin\":\"use-credentials\"}],[\"$\",\"meta\",\"6\",{\"name\":\"keywords\",\"content\":\"regex,regular expressions,patterns,validation,javascript,python,php,email validation,phone number,url validation,date format,credit card,security\"}],[\"$\",\"meta\",\"7\",{\"name\":\"creator\",\"content\":\"DevTools Network\"}],[\"$\",\"meta\",\"8\",{\"name\":\"publisher\",\"content\":\"DevTools Network\"}],[\"$\",\"meta\",\"9\",{\"name\":\"robots\",\"content\":\"index, follow\"}],[\"$\",\"meta\",\"10\",{\"name\":\"googlebot\",\"content\":\"index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1\"}],[\"$\",\"link\",\"11\",{\"rel\":\"canonical\",\"href\":\"https://regexlibrary.io/guides/access-token-api-key-validation/\"}],[\"$\",\"meta\",\"12\",{\"property\":\"og:title\",\"content\":\"Access Token \u0026 API Key Validation with Regex – When to Use and When to Avoid - Regex Guide | RegexLibrary\"}],[\"$\",\"meta\",\"13\",{\"property\":\"og:description\",\"content\":\"Master API authentication patterns with comprehensive guidance on when regex is appropriate for token validation, security implications, and best practices for modern authentication systems.\"}],[\"$\",\"meta\",\"14\",{\"property\":\"og:url\",\"content\":\"https://regexlibrary.io/guides/access-token-api-key-validation/\"}],[\"$\",\"meta\",\"15\",{\"property\":\"og:site_name\",\"content\":\"RegexLibrary\"}],[\"$\",\"meta\",\"16\",{\"property\":\"og:type\",\"content\":\"article\"}],[\"$\",\"meta\",\"17\",{\"name\":\"twitter:card\",\"content\":\"summary_large_image\"}],[\"$\",\"meta\",\"18\",{\"name\":\"twitter:site\",\"content\":\"@regexlibrary\"}],[\"$\",\"meta\",\"19\",{\"name\":\"twitter:creator\",\"content\":\"@regexlibrary\"}],[\"$\",\"meta\",\"20\",{\"name\":\"twitter:title\",\"content\":\"RegexLibrary - 10,000+ Production-Ready Regex Patterns\"}],[\"$\",\"meta\",\"21\",{\"name\":\"twitter:description\",\"content\":\"Battle-tested regex patterns with test cases and examples. Used by 47k+ developers.\"}],[\"$\",\"meta\",\"22\",{\"name\":\"twitter:image\",\"content\":\"https://regexlibrary.io/twitter-image.png\"}],[\"$\",\"link\",\"23\",{\"rel\":\"icon\",\"href\":\"/favicon-16x16.png\",\"sizes\":\"16x16\",\"type\":\"image/png\"}],[\"$\",\"link\",\"24\",{\"rel\":\"icon\",\"href\":\"/favicon-32x32.png\",\"sizes\":\"32x32\",\"type\":\"image/png\"}],[\"$\",\"link\",\"25\",{\"rel\":\"icon\",\"href\":\"/favicon.ico\"}],[\"$\",\"link\",\"26\",{\"rel\":\"apple-touch-icon\",\"href\":\"/apple-touch-icon.png\",\"sizes\":\"180x180\",\"type\":\"image/png\"}],[\"$\",\"link\",\"27\",{\"rel\":\"icon\",\"href\":\"/android-chrome-192x192.png\",\"sizes\":\"192x192\",\"type\":\"image/png\"}],[\"$\",\"link\",\"28\",{\"rel\":\"icon\",\"href\":\"/android-chrome-512x512.png\",\"sizes\":\"512x512\",\"type\":\"image/png\"}],[\"$\",\"meta\",\"29\",{\"name\":\"next-size-adjust\"}]]\n"])</script><script>self.__next_f.push([1,"5:null\n"])</script></body></html>

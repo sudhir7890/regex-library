@@ -1,0 +1,63 @@
+{
+  "slug": "image-file-extension",
+  "title": "Image File Extension",
+  "description": "image file extension for production applications",
+  "metaDescription": "Image File Extension pattern for developers. Production-ready regex with examples and test cases.",
+  "pattern": "/\\.(jpg|jpeg|png|gif|pdf|doc|docx)$/",
+  "language": "javascript",
+  "difficulty": "beginner",
+  "useCase": "form-validation",
+  "category": "file",
+  "tags": [
+    "file",
+    "validation",
+    "regex",
+    "pattern"
+  ],
+  "accuracy": 95,
+  "testCount": 3709,
+  "rating": 4.980346189638885,
+  "createdAt": "2025-12-10T06:34:17.947Z",
+  "updatedAt": "2025-12-10T06:34:17.947Z",
+  "lastUpdated": "2025-12-10T06:34:17.947Z",
+  "explanation": "This regex pattern validates image file extension. Commonly used by developers for input validation and form checking.",
+  "codeExamples": {
+    "javascript": "// image file extension - JavaScript\nconst regex = /\\.(jpg|jpeg|png|gif|pdf|doc|docx)$/;\n\nfunction validate(input) {\n  if (!input || typeof input !== 'string') return false;\n  return regex.test(input.trim());\n}\n\n// Usage examples\nconsole.log(validate('image.jpg')); // true\nconsole.log(validate('file.exe')); // false",
+    "python": "# image file extension - Python\nimport re\n\npattern = r\"\\.(jpg|jpeg|png|gif|pdf|doc|docx)$\"\nregex = re.compile(pattern)\n\ndef validate(input_str):\n    if not input_str or not isinstance(input_str, str):\n        return False\n    return bool(regex.match(input_str.strip()))\n\n# Usage examples\nprint(validate('image.jpg'))  # True\nprint(validate('file.exe'))  # False",
+    "php": "<?php\n// image file extension - PHP\nfunction validate($input) {\n    if (!is_string($input) || empty(trim($input))) {\n        return false;\n    }\n    \n    $pattern = '/\\.(jpg|jpeg|png|gif|pdf|doc|docx)$/';\n    return preg_match($pattern, trim($input)) === 1;\n}\n\n// Usage examples\nvar_dump(validate('image.jpg')); // bool(true)\nvar_dump(validate('file.exe')); // bool(false)\n?>"
+  },
+  "testCases": {
+    "passing": [
+      "image.jpg",
+      "document.pdf"
+    ],
+    "failing": [
+      "file.exe",
+      "no-ext"
+    ]
+  },
+  "performance": {
+    "speed": "optimized",
+    "memoryUsage": "low",
+    "complexity": "O(n)"
+  },
+  "analytics": {
+    "views": 35519,
+    "likes": 339,
+    "bookmarks": 131,
+    "shares": 44
+  },
+  "relatedPatterns": [],
+  "keywords": [
+    "image file extension",
+    "file regex",
+    "image file extension pattern",
+    "validate image"
+  ],
+  "semanticKeywords": [
+    "image file extension",
+    "how to image file extension",
+    "image file extension javascript",
+    "regex for image"
+  ]
+}

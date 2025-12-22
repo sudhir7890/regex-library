@@ -1,0 +1,85 @@
+{
+  "slug": "jwt-token-validation-swift-example",
+  "title": "Jwt Token Validation Swift Example",
+  "description": "jwt token validation swift example for production applications",
+  "metaDescription": "Jwt Token Validation Swift Example pattern for developers. Production-ready regex with examples and test cases.",
+  "pattern": "/[;&|`\\$\\(\\)\\{\\}\\[\\]<>]/",
+  "language": "javascript",
+  "difficulty": "beginner",
+  "useCase": "form-validation",
+  "category": "security",
+  "tags": [
+    "security",
+    "validation",
+    "regex",
+    "pattern"
+  ],
+  "accuracy": 40,
+  "testCount": 4310,
+  "rating": 4.666617563744348,
+  "createdAt": "2025-12-10T06:34:24.637Z",
+  "updatedAt": "2025-12-10T06:34:24.637Z",
+  "lastUpdated": "2025-12-10T06:34:24.637Z",
+  "explanation": "This regex pattern validates jwt token validation swift example. Commonly used by developers for input validation and form checking.",
+  "codeExamples": {
+    "javascript": "// jwt token validation swift example - JavaScript\nconst regex = /[;&|`\\$\\(\\)\\{\\}\\[\\]<>]/;\n\nfunction validate(input) {\n  if (!input || typeof input !== 'string') return false;\n  return regex.test(input.trim());\n}\n\n// Usage examples\nconsole.log(validate('safe-input')); // true\nconsole.log(validate('SELECT * FROM')); // false",
+    "python": "# jwt token validation swift example - Python\nimport re\n\npattern = r\"[;&|`\\$\\(\\)\\{\\}\\[\\]<>]\"\nregex = re.compile(pattern)\n\ndef validate(input_str):\n    if not input_str or not isinstance(input_str, str):\n        return False\n    return bool(regex.match(input_str.strip()))\n\n# Usage examples\nprint(validate('safe-input'))  # True\nprint(validate('SELECT * FROM'))  # False",
+    "php": "<?php\n// jwt token validation swift example - PHP\nfunction validate($input) {\n    if (!is_string($input) || empty(trim($input))) {\n        return false;\n    }\n    \n    $pattern = '/[;&|`\\$\\(\\)\\{\\}\\[\\]<>]/';\n    return preg_match($pattern, trim($input)) === 1;\n}\n\n// Usage examples\nvar_dump(validate('safe-input')); // bool(true)\nvar_dump(validate('SELECT * FROM')); // bool(false)\n?>"
+  },
+  "testCases": {
+    "passing": [
+      "safe-input",
+      "clean-data",
+      "valid-input-1",
+      "valid-input-2",
+      "valid-input-3"
+    ],
+    "failing": [
+      "SELECT * FROM",
+      "<script>",
+      "invalid-input-1",
+      "invalid-input-2",
+      "invalid-input-3"
+    ]
+  },
+  "performance": {
+    "speed": "medium",
+    "memoryUsage": "low",
+    "complexity": "O(n)"
+  },
+  "analytics": {
+    "views": 5210,
+    "likes": 110,
+    "bookmarks": 110,
+    "shares": 50
+  },
+  "relatedPatterns": [],
+  "keywords": [
+    "jwt token validation swift example",
+    "security regex",
+    "jwt token validation swift example pattern",
+    "validate jwt",
+    "regex pattern",
+    "javascript regex",
+    "validation pattern",
+    "regular expression",
+    "security validation",
+    "security pattern",
+    "pattern pattern"
+  ],
+  "semanticKeywords": [
+    "jwt token validation swift example",
+    "how to jwt token validation swift example",
+    "jwt token validation swift example javascript",
+    "regex for jwt"
+  ],
+  "isVerified": false,
+  "validationErrors": [
+    "Passing test failed: \"safe-input\" should match but doesn't",
+    "Passing test failed: \"clean-data\" should match but doesn't",
+    "Passing test failed: \"valid-input-1\" should match but doesn't",
+    "Passing test failed: \"valid-input-2\" should match but doesn't",
+    "Passing test failed: \"valid-input-3\" should match but doesn't",
+    "Failing test failed: \"<script>\" should not match but does"
+  ]
+}

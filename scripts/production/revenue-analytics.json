@@ -1,0 +1,51 @@
+{
+  "metrics": {
+    "dailyRevenue": "sum(affiliate_conversions.commission)",
+    "monthlyRecurring": "sum(subscription_conversions.mrr)",
+    "averageOrderValue": "avg(conversion_value)",
+    "conversionRate": "conversions / clicks",
+    "revenuePerVisitor": "revenue / unique_visitors",
+    "lifetimeValue": "total_revenue / total_customers"
+  },
+  "segments": {
+    "byAffiliate": [
+      "jetbrains",
+      "mongodb",
+      "postman",
+      "docker",
+      "vscode"
+    ],
+    "byPattern": [
+      "email",
+      "security",
+      "validation",
+      "parsing",
+      "formatting"
+    ],
+    "byUserType": [
+      "developer",
+      "student",
+      "enterprise",
+      "hobbyist"
+    ],
+    "byGeography": [
+      "us",
+      "eu",
+      "asia",
+      "other"
+    ]
+  },
+  "reporting": {
+    "frequency": "daily",
+    "dashboards": [
+      "executive",
+      "marketing",
+      "product"
+    ],
+    "alerts": [
+      "conversion_drop",
+      "revenue_spike",
+      "affiliate_issues"
+    ]
+  }
+}

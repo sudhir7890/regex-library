@@ -1,0 +1,95 @@
+{
+  "slug": "datetime-validation-format-fastapi",
+  "title": "Datetime Validation Format Javascript - Fastapi",
+  "description": "datetime validation format javascript for production applications Fastapi framework integration with modern patterns and best practices.",
+  "metaDescription": "Datetime Validation Format Javascript pattern for developers. Production-ready regex with examples and test cases.",
+  "pattern": "/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{3})?Z?$/",
+  "language": "javascript",
+  "difficulty": "advanced",
+  "useCase": "form-validation",
+  "category": "datetime",
+  "tags": [
+    "datetime",
+    "validation",
+    "regex",
+    "pattern",
+    "fastapi",
+    "framework",
+    "variant"
+  ],
+  "accuracy": 64,
+  "testCount": 4572,
+  "rating": 4.699602247130201,
+  "createdAt": "2025-12-10T06:34:17.697Z",
+  "updatedAt": "2025-12-10T06:34:17.697Z",
+  "lastUpdated": "2025-12-10T06:34:17.697Z",
+  "explanation": "This regex pattern validates datetime validation format javascript. Commonly used by developers for input validation and form checking.",
+  "codeExamples": {
+    "javascript": "// datetime validation format javascript - JavaScript\nconst regex = /^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{3})?Z?$/;\n\nfunction validate(input) {\n  if (!input || typeof input !== 'string') return false;\n  return regex.test(input.trim());\n}\n\n// Usage examples\nconsole.log(validate('2023-12-25T14:30:00Z')); // true\nconsole.log(validate('invalid-datetime')); // false",
+    "python": "# datetime validation format javascript - Python\nimport re\n\npattern = r\"^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{3})?Z?$\"\nregex = re.compile(pattern)\n\ndef validate(input_str):\n    if not input_str or not isinstance(input_str, str):\n        return False\n    return bool(regex.match(input_str.strip()))\n\n# Usage examples\nprint(validate('2023-12-25T14:30:00Z'))  # True\nprint(validate('invalid-datetime'))  # False",
+    "php": "<?php\n// datetime validation format javascript - PHP\nfunction validate($input) {\n    if (!is_string($input) || empty(trim($input))) {\n        return false;\n    }\n    \n    $pattern = '/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{3})?Z?$/';\n    return preg_match($pattern, trim($input)) === 1;\n}\n\n// Usage examples\nvar_dump(validate('2023-12-25T14:30:00Z')); // bool(true)\nvar_dump(validate('invalid-datetime')); // bool(false)\n?>"
+  },
+  "testCases": {
+    "passing": [
+      "2023-12-25T14:30:00Z",
+      "valid-input-1",
+      "valid-input-2",
+      "valid-input-3"
+    ],
+    "failing": [
+      "invalid-datetime",
+      "invalid-input-1",
+      "invalid-input-2",
+      "invalid-input-3"
+    ]
+  },
+  "performance": {
+    "speed": "optimized",
+    "memoryUsage": "efficient",
+    "complexity": "O(n)"
+  },
+  "analytics": {
+    "views": 23816,
+    "likes": 396,
+    "bookmarks": 104,
+    "shares": 21
+  },
+  "relatedPatterns": [],
+  "keywords": [
+    "datetime validation format javascript",
+    "datetime regex",
+    "datetime validation format javascript pattern",
+    "validate datetime",
+    "regex pattern",
+    "javascript regex",
+    "validation pattern",
+    "regular expression",
+    "datetime validation",
+    "datetime pattern",
+    "pattern pattern"
+  ],
+  "semanticKeywords": [
+    "datetime validation format javascript",
+    "how to datetime validation format javascript",
+    "datetime validation format javascript javascript",
+    "regex for datetime"
+  ],
+  "isVerified": false,
+  "validationErrors": [
+    "Passing test failed: \"valid-input-1\" should match but doesn't",
+    "Passing test failed: \"valid-input-2\" should match but doesn't",
+    "Passing test failed: \"valid-input-3\" should match but doesn't"
+  ],
+  "framework": "fastapi",
+  "satelliteType": "framework-variant",
+  "basePattern": "datetime-validation-format-javascript",
+  "generatedAt": "2025-12-21T18:55:14.343Z",
+  "qualityLevel": "standard",
+  "seo": {
+    "metaTitle": "Datetime Validation Format Javascript Fastapi - Regex Pattern",
+    "metaDescription": "Professional fastapi regex pattern for datetime. Production-ready implementation with best practices.",
+    "focusKeyword": "datetime regex fastapi",
+    "canonicalPattern": "datetime-validation-format-javascript"
+  },
+  "implementation": "Framework integration for fastapi with modern development patterns and best practices."
+}

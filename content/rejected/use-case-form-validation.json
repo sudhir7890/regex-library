@@ -1,0 +1,11 @@
+{
+  "title": "Form Validation Patterns",
+  "patterns": [
+    "email-validation-strict"
+  ],
+  "description": "Form Validation Patterns pattern for production applications",
+  "language": "javascript",
+  "difficulty": "intermediate",
+  "pattern": "/^.*$/",
+  "metaDescription": "Form Validation Patterns pattern for developers. Production-ready regex with examples and test cases."
+}

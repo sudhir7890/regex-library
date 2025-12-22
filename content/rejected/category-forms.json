@@ -1,0 +1,15 @@
+{
+  "title": "Forms Patterns",
+  "description": "Comprehensive collection of forms regex patterns",
+  "patterns": [
+    "email-validation-strict"
+  ],
+  "seo": {
+    "title": "forms Regex Patterns - Complete Collection",
+    "description": "Professional forms regex patterns with examples, test cases, and implementation guides."
+  },
+  "language": "javascript",
+  "difficulty": "intermediate",
+  "pattern": "/^.*$/",
+  "metaDescription": "Forms Patterns pattern for developers. Production-ready regex with examples and test cases."
+}

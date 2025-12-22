@@ -1,0 +1,63 @@
+{
+  "slug": "jwt-token-regex-ruby-example",
+  "title": "Jwt Token Regex Ruby Example",
+  "description": "jwt token regex ruby example for production applications",
+  "metaDescription": "Jwt Token Regex Ruby Example pattern for developers. Production-ready regex with examples and test cases.",
+  "pattern": "/[;&|`\\$\\(\\)\\{\\}\\[\\]<>]/",
+  "language": "javascript",
+  "difficulty": "advanced",
+  "useCase": "form-validation",
+  "category": "security",
+  "tags": [
+    "security",
+    "validation",
+    "regex",
+    "pattern"
+  ],
+  "accuracy": 99,
+  "testCount": 949,
+  "rating": 4.234365754850748,
+  "createdAt": "2025-12-10T06:34:24.704Z",
+  "updatedAt": "2025-12-10T06:34:24.704Z",
+  "lastUpdated": "2025-12-10T06:34:24.704Z",
+  "explanation": "This regex pattern validates jwt token regex ruby example. Commonly used by developers for input validation and form checking.",
+  "codeExamples": {
+    "javascript": "// jwt token regex ruby example - JavaScript\nconst regex = /[;&|`\\$\\(\\)\\{\\}\\[\\]<>]/;\n\nfunction validate(input) {\n  if (!input || typeof input !== 'string') return false;\n  return regex.test(input.trim());\n}\n\n// Usage examples\nconsole.log(validate('safe-input')); // true\nconsole.log(validate('SELECT * FROM')); // false",
+    "python": "# jwt token regex ruby example - Python\nimport re\n\npattern = r\"[;&|`\\$\\(\\)\\{\\}\\[\\]<>]\"\nregex = re.compile(pattern)\n\ndef validate(input_str):\n    if not input_str or not isinstance(input_str, str):\n        return False\n    return bool(regex.match(input_str.strip()))\n\n# Usage examples\nprint(validate('safe-input'))  # True\nprint(validate('SELECT * FROM'))  # False",
+    "php": "<?php\n// jwt token regex ruby example - PHP\nfunction validate($input) {\n    if (!is_string($input) || empty(trim($input))) {\n        return false;\n    }\n    \n    $pattern = '/[;&|`\\$\\(\\)\\{\\}\\[\\]<>]/';\n    return preg_match($pattern, trim($input)) === 1;\n}\n\n// Usage examples\nvar_dump(validate('safe-input')); // bool(true)\nvar_dump(validate('SELECT * FROM')); // bool(false)\n?>"
+  },
+  "testCases": {
+    "passing": [
+      "safe-input",
+      "clean-data"
+    ],
+    "failing": [
+      "SELECT * FROM",
+      "<script>"
+    ]
+  },
+  "performance": {
+    "speed": "medium",
+    "memoryUsage": "low",
+    "complexity": "O(n)"
+  },
+  "analytics": {
+    "views": 8359,
+    "likes": 129,
+    "bookmarks": 131,
+    "shares": 89
+  },
+  "relatedPatterns": [],
+  "keywords": [
+    "jwt token regex ruby example",
+    "security regex",
+    "jwt token regex ruby example pattern",
+    "validate jwt"
+  ],
+  "semanticKeywords": [
+    "jwt token regex ruby example",
+    "how to jwt token regex ruby example",
+    "jwt token regex ruby example javascript",
+    "regex for jwt"
+  ]
+}

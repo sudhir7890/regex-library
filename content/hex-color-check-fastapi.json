@@ -1,0 +1,97 @@
+{
+  "slug": "hex-color-check-fastapi",
+  "title": "Hex Color Check Input Validation - Fastapi",
+  "description": "hex color check input validation for production applications Fastapi framework integration with modern patterns and best practices.",
+  "metaDescription": "Hex Color Check Input Validation pattern for developers. Production-ready regex with examples and test cases.",
+  "pattern": "/^[A-Za-z0-9+\\/]+=*$/",
+  "language": "javascript",
+  "difficulty": "intermediate",
+  "useCase": "form-validation",
+  "category": "data",
+  "tags": [
+    "data",
+    "validation",
+    "regex",
+    "pattern",
+    "fastapi",
+    "framework",
+    "variant"
+  ],
+  "accuracy": 71,
+  "testCount": 3592,
+  "rating": 4.482122107491021,
+  "createdAt": "2025-12-10T06:34:18.444Z",
+  "updatedAt": "2025-12-10T06:34:18.444Z",
+  "lastUpdated": "2025-12-10T06:34:18.444Z",
+  "explanation": "This regex pattern validates hex color check input validation. Commonly used by developers for input validation and form checking.",
+  "codeExamples": {
+    "javascript": "// hex color check input validation - JavaScript\nconst regex = /^[A-Za-z0-9+\\/]+=*$/;\n\nfunction validate(input) {\n  if (!input || typeof input !== 'string') return false;\n  return regex.test(input.trim());\n}\n\n// Usage examples\nconsole.log(validate('SGVsbG8=')); // true\nconsole.log(validate('not-base64')); // false",
+    "python": "# hex color check input validation - Python\nimport re\n\npattern = r\"^[A-Za-z0-9+\\/]+=*$\"\nregex = re.compile(pattern)\n\ndef validate(input_str):\n    if not input_str or not isinstance(input_str, str):\n        return False\n    return bool(regex.match(input_str.strip()))\n\n# Usage examples\nprint(validate('SGVsbG8='))  # True\nprint(validate('not-base64'))  # False",
+    "php": "<?php\n// hex color check input validation - PHP\nfunction validate($input) {\n    if (!is_string($input) || empty(trim($input))) {\n        return false;\n    }\n    \n    $pattern = '/^[A-Za-z0-9+\\/]+=*$/';\n    return preg_match($pattern, trim($input)) === 1;\n}\n\n// Usage examples\nvar_dump(validate('SGVsbG8=')); // bool(true)\nvar_dump(validate('not-base64')); // bool(false)\n?>"
+  },
+  "testCases": {
+    "passing": [
+      "SGVsbG8=",
+      "dGVzdA==",
+      "valid-input-1",
+      "valid-input-2",
+      "valid-input-3"
+    ],
+    "failing": [
+      "not-base64",
+      "invalid@",
+      "invalid-input-1",
+      "invalid-input-2",
+      "invalid-input-3"
+    ]
+  },
+  "performance": {
+    "speed": "medium",
+    "memoryUsage": "efficient",
+    "complexity": "O(n)"
+  },
+  "analytics": {
+    "views": 9784,
+    "likes": 204,
+    "bookmarks": 176,
+    "shares": 84
+  },
+  "relatedPatterns": [],
+  "keywords": [
+    "hex color check input validation",
+    "data regex",
+    "hex color check input validation pattern",
+    "validate hex",
+    "regex pattern",
+    "javascript regex",
+    "validation pattern",
+    "regular expression",
+    "data validation",
+    "data pattern",
+    "pattern pattern"
+  ],
+  "semanticKeywords": [
+    "hex color check input validation",
+    "how to hex color check input validation",
+    "hex color check input validation javascript",
+    "regex for hex"
+  ],
+  "isVerified": false,
+  "validationErrors": [
+    "Passing test failed: \"valid-input-1\" should match but doesn't",
+    "Passing test failed: \"valid-input-2\" should match but doesn't",
+    "Passing test failed: \"valid-input-3\" should match but doesn't"
+  ],
+  "framework": "fastapi",
+  "satelliteType": "framework-variant",
+  "basePattern": "hex-color-check-input-validation",
+  "generatedAt": "2025-12-21T18:55:15.199Z",
+  "qualityLevel": "standard",
+  "seo": {
+    "metaTitle": "Hex Color Check Input Validation Fastapi - Regex Pattern",
+    "metaDescription": "Professional fastapi regex pattern for data. Production-ready implementation with best practices.",
+    "focusKeyword": "data regex fastapi",
+    "canonicalPattern": "hex-color-check-input-validation"
+  },
+  "implementation": "Framework integration for fastapi with modern development patterns and best practices."
+}

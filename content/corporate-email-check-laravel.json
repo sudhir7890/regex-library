@@ -1,0 +1,97 @@
+{
+  "slug": "corporate-email-check-laravel",
+  "title": "Corporate Email Check Javascript - Laravel Integration",
+  "description": "corporate email check javascript for production applications Laravel validation rule patterns Includes validation, eloquent support.",
+  "metaDescription": "Corporate Email Check Javascript pattern for developers. Production-ready regex with examples and test cases.",
+  "pattern": "/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$/",
+  "language": "php",
+  "difficulty": "advanced",
+  "useCase": "form-validation",
+  "category": "email",
+  "tags": [
+    "email",
+    "validation",
+    "regex",
+    "pattern",
+    "laravel",
+    "backend",
+    "framework-specific",
+    "integration"
+  ],
+  "accuracy": 100,
+  "testCount": 2421,
+  "rating": 4.964108246062533,
+  "createdAt": "2025-12-10T06:34:16.275Z",
+  "updatedAt": "2025-12-10T06:34:16.275Z",
+  "lastUpdated": "2025-12-10T06:34:16.275Z",
+  "explanation": "This regex pattern validates corporate email check javascript. Commonly used by developers for input validation and form checking.",
+  "codeExamples": {
+    "javascript": "// corporate email check javascript - JavaScript\nconst regex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$/;\n\nfunction validate(input) {\n  if (!input || typeof input !== 'string') return false;\n  return regex.test(input.trim());\n}\n\n// Usage examples\nconsole.log(validate('user@example.com')); // true\nconsole.log(validate('invalid@')); // false",
+    "python": "# corporate email check javascript - Python\nimport re\n\npattern = r\"^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$\"\nregex = re.compile(pattern)\n\ndef validate(input_str):\n    if not input_str or not isinstance(input_str, str):\n        return False\n    return bool(regex.match(input_str.strip()))\n\n# Usage examples\nprint(validate('user@example.com'))  # True\nprint(validate('invalid@'))  # False",
+    "php": "<?php\n// corporate email check javascript - PHP\nfunction validate($input) {\n    if (!is_string($input) || empty(trim($input))) {\n        return false;\n    }\n    \n    $pattern = '/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$/';\n    return preg_match($pattern, trim($input)) === 1;\n}\n\n// Usage examples\nvar_dump(validate('user@example.com')); // bool(true)\nvar_dump(validate('invalid@')); // bool(false)\n?>"
+  },
+  "testCases": {
+    "passing": [
+      "user@example.com",
+      "test@domain.org",
+      "user.name@company.com",
+      "test+filter@domain.co.uk",
+      "name.lastname@subdomain.example.org"
+    ],
+    "failing": [
+      "invalid@",
+      "not-email",
+      "invalid.email",
+      "@domain.com",
+      "user@",
+      "spaces in@email.com"
+    ]
+  },
+  "performance": {
+    "speed": "fast",
+    "memoryUsage": "efficient",
+    "complexity": "O(n)"
+  },
+  "analytics": {
+    "views": 6311,
+    "likes": 391,
+    "bookmarks": 179,
+    "shares": 41
+  },
+  "relatedPatterns": [],
+  "keywords": [
+    "corporate email check javascript",
+    "email regex",
+    "corporate email check javascript pattern",
+    "validate corporate",
+    "regex pattern",
+    "javascript regex",
+    "validation pattern",
+    "regular expression",
+    "email validation",
+    "email pattern",
+    "pattern pattern"
+  ],
+  "semanticKeywords": [
+    "corporate email check javascript",
+    "how to corporate email check javascript",
+    "corporate email check javascript javascript",
+    "regex for corporate"
+  ],
+  "isVerified": true,
+  "validationErrors": [],
+  "framework": "laravel",
+  "ecosystem": "backend",
+  "implementation": {
+    "framework": "laravel",
+    "features": [
+      "validation",
+      "eloquent"
+    ],
+    "integration": "// laravel integration\npattern: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$/",
+    "language": "php"
+  },
+  "generatedAt": "2025-12-21T18:45:58.323Z",
+  "generationType": "framework-variant",
+  "sourcePattern": "corporate-email-check-javascript"
+}

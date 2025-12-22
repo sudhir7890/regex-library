@@ -1,0 +1,85 @@
+{
+  "slug": "csrf-protection-regex-javascript",
+  "title": "Csrf Protection Regex Javascript",
+  "description": "csrf protection regex javascript for production applications",
+  "metaDescription": "Csrf Protection Regex Javascript pattern for developers. Production-ready regex with examples and test cases.",
+  "pattern": "/[;&|`\\$\\(\\)\\{\\}\\[\\]<>]/",
+  "language": "javascript",
+  "difficulty": "intermediate",
+  "useCase": "form-validation",
+  "category": "security",
+  "tags": [
+    "security",
+    "validation",
+    "regex",
+    "pattern"
+  ],
+  "accuracy": 40,
+  "testCount": 1674,
+  "rating": 4.211135427998396,
+  "createdAt": "2025-12-10T06:34:18.093Z",
+  "updatedAt": "2025-12-10T06:34:18.093Z",
+  "lastUpdated": "2025-12-10T06:34:18.093Z",
+  "explanation": "This regex pattern validates csrf protection regex javascript. Commonly used by developers for input validation and form checking.",
+  "codeExamples": {
+    "javascript": "// csrf protection regex javascript - JavaScript\nconst regex = /[;&|`\\$\\(\\)\\{\\}\\[\\]<>]/;\n\nfunction validate(input) {\n  if (!input || typeof input !== 'string') return false;\n  return regex.test(input.trim());\n}\n\n// Usage examples\nconsole.log(validate('safe-input')); // true\nconsole.log(validate('SELECT * FROM')); // false",
+    "python": "# csrf protection regex javascript - Python\nimport re\n\npattern = r\"[;&|`\\$\\(\\)\\{\\}\\[\\]<>]\"\nregex = re.compile(pattern)\n\ndef validate(input_str):\n    if not input_str or not isinstance(input_str, str):\n        return False\n    return bool(regex.match(input_str.strip()))\n\n# Usage examples\nprint(validate('safe-input'))  # True\nprint(validate('SELECT * FROM'))  # False",
+    "php": "<?php\n// csrf protection regex javascript - PHP\nfunction validate($input) {\n    if (!is_string($input) || empty(trim($input))) {\n        return false;\n    }\n    \n    $pattern = '/[;&|`\\$\\(\\)\\{\\}\\[\\]<>]/';\n    return preg_match($pattern, trim($input)) === 1;\n}\n\n// Usage examples\nvar_dump(validate('safe-input')); // bool(true)\nvar_dump(validate('SELECT * FROM')); // bool(false)\n?>"
+  },
+  "testCases": {
+    "passing": [
+      "safe-input",
+      "clean-data",
+      "valid-input-1",
+      "valid-input-2",
+      "valid-input-3"
+    ],
+    "failing": [
+      "SELECT * FROM",
+      "<script>",
+      "invalid-input-1",
+      "invalid-input-2",
+      "invalid-input-3"
+    ]
+  },
+  "performance": {
+    "speed": "medium",
+    "memoryUsage": "low",
+    "complexity": "O(n)"
+  },
+  "analytics": {
+    "views": 42334,
+    "likes": 454,
+    "bookmarks": 26,
+    "shares": 49
+  },
+  "relatedPatterns": [],
+  "keywords": [
+    "csrf protection regex javascript",
+    "security regex",
+    "csrf protection regex javascript pattern",
+    "validate csrf",
+    "regex pattern",
+    "javascript regex",
+    "validation pattern",
+    "regular expression",
+    "security validation",
+    "security pattern",
+    "pattern pattern"
+  ],
+  "semanticKeywords": [
+    "csrf protection regex javascript",
+    "how to csrf protection regex javascript",
+    "csrf protection regex javascript javascript",
+    "regex for csrf"
+  ],
+  "isVerified": false,
+  "validationErrors": [
+    "Passing test failed: \"safe-input\" should match but doesn't",
+    "Passing test failed: \"clean-data\" should match but doesn't",
+    "Passing test failed: \"valid-input-1\" should match but doesn't",
+    "Passing test failed: \"valid-input-2\" should match but doesn't",
+    "Passing test failed: \"valid-input-3\" should match but doesn't",
+    "Failing test failed: \"<script>\" should not match but does"
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "slug": "social-media-validation-php-example",
+  "title": "Social Media Validation Php Example",
+  "description": "social media validation php example for production applications",
+  "metaDescription": "Social Media Validation Php Example pattern for developers. Production-ready regex with examples and test cases.",
+  "pattern": "/^@?[A-Za-z0-9_]{1,15}$/",
+  "language": "php",
+  "difficulty": "advanced",
+  "useCase": "form-validation",
+  "category": "social",
+  "tags": [
+    "social",
+    "validation",
+    "regex",
+    "pattern"
+  ],
+  "accuracy": 95,
+  "testCount": 804,
+  "rating": 4.471002652208816,
+  "createdAt": "2025-12-10T06:34:21.504Z",
+  "updatedAt": "2025-12-10T06:34:21.504Z",
+  "lastUpdated": "2025-12-10T06:34:21.504Z",
+  "explanation": "This regex pattern validates social media validation php example. Commonly used by developers for input validation and form checking.",
+  "codeExamples": {
+    "javascript": "// social media validation php example - JavaScript\nconst regex = /^@?[A-Za-z0-9_]{1,15}$/;\n\nfunction validate(input) {\n  if (!input || typeof input !== 'string') return false;\n  return regex.test(input.trim());\n}\n\n// Usage examples\nconsole.log(validate('@username')); // true\nconsole.log(validate('@')); // false",
+    "python": "# social media validation php example - Python\nimport re\n\npattern = r\"^@?[A-Za-z0-9_]{1,15}$\"\nregex = re.compile(pattern)\n\ndef validate(input_str):\n    if not input_str or not isinstance(input_str, str):\n        return False\n    return bool(regex.match(input_str.strip()))\n\n# Usage examples\nprint(validate('@username'))  # True\nprint(validate('@'))  # False",
+    "php": "<?php\n// social media validation php example - PHP\nfunction validate($input) {\n    if (!is_string($input) || empty(trim($input))) {\n        return false;\n    }\n    \n    $pattern = '/^@?[A-Za-z0-9_]{1,15}$/';\n    return preg_match($pattern, trim($input)) === 1;\n}\n\n// Usage examples\nvar_dump(validate('@username')); // bool(true)\nvar_dump(validate('@')); // bool(false)\n?>"
+  },
+  "testCases": {
+    "passing": [
+      "@username",
+      "validuser"
+    ],
+    "failing": [
+      "@",
+      "toolongusername"
+    ]
+  },
+  "performance": {
+    "speed": "fast",
+    "memoryUsage": "minimal",
+    "complexity": "O(n)"
+  },
+  "analytics": {
+    "views": 5664,
+    "likes": 334,
+    "bookmarks": 116,
+    "shares": 84
+  },
+  "relatedPatterns": [],
+  "keywords": [
+    "social media validation php example",
+    "social regex",
+    "social media validation php example pattern",
+    "validate social"
+  ],
+  "semanticKeywords": [
+    "social media validation php example",
+    "how to social media validation php example",
+    "social media validation php example javascript",
+    "regex for social"
+  ]
+}
