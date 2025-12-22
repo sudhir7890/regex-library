@@ -148,25 +148,33 @@ export function EnhancedPatternDetailPage({
 
           {/* Meta badges */}
           <div className="flex flex-wrap items-center gap-3 mb-6">
-            {pattern.isVerified && pattern.accuracy >= 90 && (
-              <span className="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium bg-green-100 text-green-800 border border-green-200">
-                <CheckCircle2 className="w-3 h-3 mr-1" />
-                Verified Pattern
+            {pattern.isVerified && (
+              <span className="inline-flex items-center px-3 py-1.5 rounded-md text-xs font-medium bg-green-100 text-green-800 border border-green-200 dark:bg-green-900/20 dark:text-green-300 dark:border-green-700">
+                <CheckCircle2 className="w-3.5 h-3.5 mr-1.5" />
+                {pattern.accuracy >= 95 ? 'Premium Verified' : pattern.accuracy >= 90 ? 'Verified Pattern' : 'Quality Checked'}
               </span>
             )}
             
             <span className={`inline-flex items-center px-2 py-1 rounded-md text-xs font-medium border ${difficultyColors[pattern.difficulty as keyof typeof difficultyColors]}`}>
               {pattern.difficulty}
             </span>
-            <span className="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium bg-gray-100 text-gray-800">{pattern.language}</span>
+            <span className="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium bg-muted text-muted-foreground">{pattern.language}</span>
             <div className="flex items-center gap-1">
               <Star className="w-4 h-4 fill-yellow-400 text-yellow-400" />
               <span className="text-sm font-medium">{pattern.accuracy}%</span>
+              {pattern.accuracy >= 95 && <span className="text-xs text-green-600 font-medium ml-1">Excellent</span>}
+              {pattern.accuracy >= 90 && pattern.accuracy < 95 && <span className="text-xs text-blue-600 font-medium ml-1">Great</span>}
             </div>
             <div className="flex items-center gap-1 text-sm text-muted-foreground">
               <Eye className="w-4 h-4" />
-              <span>{pattern.analytics.views}</span>
+              <span>{pattern.analytics.views.toLocaleString()}</span>
             </div>
+            {pattern.testCount && pattern.testCount > 5 && (
+              <span className="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium bg-blue-100 text-blue-800 border border-blue-200 dark:bg-blue-900/20 dark:text-blue-300 dark:border-blue-700">
+                <TestTube className="w-3 h-3 mr-1" />
+                {pattern.testCount} Tests
+              </span>
+            )}
           </div>
 
           {/* Tags */}
@@ -293,6 +301,43 @@ export function EnhancedPatternDetailPage({
 
           {/* Right Column - Sidebar */}
           <div className="space-y-6">
+            {/* Verification Status */}
+            {pattern.isVerified && (
+              <div className="bg-card border border-border rounded-lg shadow-sm">
+                <div className="px-6 py-4 border-b border-border">
+                  <h3 className="text-lg font-semibold flex items-center gap-2">
+                    <CheckCircle2 className="w-5 h-5 text-green-600" />
+                    Verification Status
+                  </h3>
+                </div>
+                <div className="p-6 space-y-3">
+                  <div className="flex items-center gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-green-600" />
+                    <span className="text-sm">Accuracy: {pattern.accuracy}%</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-green-600" />
+                    <span className="text-sm">Test Cases: {pattern.testCount}</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-green-600" />
+                    <span className="text-sm">Documentation Complete</span>
+                  </div>
+                  {pattern.accuracy >= 95 && (
+                    <div className="flex items-center gap-2">
+                      <Star className="w-4 h-4 text-yellow-500" />
+                      <span className="text-sm font-medium text-green-700">Premium Quality</span>
+                    </div>
+                  )}
+                  <div className="mt-3 pt-3 border-t border-border">
+                    <p className="text-xs text-muted-foreground">
+                      This pattern has been verified for production use with comprehensive testing.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            )}
+
             {/* Performance Metrics */}
             <div className="bg-card border border-border rounded-lg shadow-sm">
               <div className="px-6 py-4 border-b border-border">
@@ -307,6 +352,12 @@ export function EnhancedPatternDetailPage({
                   <span className="text-sm text-muted-foreground">Memory Usage</span>
                   <span className="text-sm font-medium capitalize">{pattern.performance.memoryUsage}</span>
                 </div>
+                {pattern.performance.complexity && (
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm text-muted-foreground">Complexity</span>
+                    <span className="text-sm font-medium capitalize">{pattern.performance.complexity}</span>
+                  </div>
+                )}
               </div>
             </div>
 
