@@ -12,13 +12,19 @@ export function Header({ siteName, tagline }: { siteName: string; tagline: strin
 
   useEffect(() => {
     setMounted(true);
+    // Always default to dark mode unless explicitly stored as light
     const stored = localStorage.getItem('theme') as 'light' | 'dark' | null;
-    // Default to dark mode, allow user to opt into light mode
     const initial = stored || 'dark';
     setTheme(initial);
-    // Apply light class only when explicitly choosing light mode
-    document.documentElement.classList.toggle('light', initial === 'light');
-    document.documentElement.classList.remove('dark'); // Remove any dark class
+    
+    // Apply the dark class when in dark mode
+    if (initial === 'dark') {
+      document.documentElement.classList.add('dark');
+      document.documentElement.classList.remove('light');
+    } else {
+      document.documentElement.classList.remove('dark');
+      document.documentElement.classList.add('light');
+    }
   }, []);
 
   // Global search shortcut
@@ -38,9 +44,15 @@ export function Header({ siteName, tagline }: { siteName: string; tagline: strin
     const newTheme = theme === 'light' ? 'dark' : 'light';
     setTheme(newTheme);
     localStorage.setItem('theme', newTheme);
-    // Toggle light class, remove dark class
-    document.documentElement.classList.toggle('light', newTheme === 'light');
-    document.documentElement.classList.remove('dark');
+    
+    // Apply appropriate class
+    if (newTheme === 'dark') {
+      document.documentElement.classList.add('dark');
+      document.documentElement.classList.remove('light');
+    } else {
+      document.documentElement.classList.remove('dark');
+      document.documentElement.classList.add('light');
+    }
   };
 
   if (!mounted) return null;
