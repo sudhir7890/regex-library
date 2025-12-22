@@ -13,11 +13,12 @@ export function Header({ siteName, tagline }: { siteName: string; tagline: strin
   useEffect(() => {
     setMounted(true);
     const stored = localStorage.getItem('theme') as 'light' | 'dark' | null;
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    // Prefer stored theme, then system preference, then default to dark
-    const initial = stored || (prefersDark ? 'dark' : 'dark');
+    // Default to dark mode, allow user to opt into light mode
+    const initial = stored || 'dark';
     setTheme(initial);
-    document.documentElement.classList.toggle('dark', initial === 'dark');
+    // Apply light class only when explicitly choosing light mode
+    document.documentElement.classList.toggle('light', initial === 'light');
+    document.documentElement.classList.remove('dark'); // Remove any dark class
   }, []);
 
   // Global search shortcut
@@ -37,7 +38,9 @@ export function Header({ siteName, tagline }: { siteName: string; tagline: strin
     const newTheme = theme === 'light' ? 'dark' : 'light';
     setTheme(newTheme);
     localStorage.setItem('theme', newTheme);
-    document.documentElement.classList.toggle('dark', newTheme === 'dark');
+    // Toggle light class, remove dark class
+    document.documentElement.classList.toggle('light', newTheme === 'light');
+    document.documentElement.classList.remove('dark');
   };
 
   if (!mounted) return null;
