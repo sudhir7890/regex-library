@@ -16,6 +16,8 @@ import Link from 'next/link';
 import { FAQSection } from './FAQSection';
 import { regexAnalytics } from '../lib/analytics';
 import { generateEnhancedFAQ } from '../lib/faq-generator';
+import { AffiliateBlock } from './AffiliateBlock';
+import { getRecommendedAffiliate } from '../config/affiliates';
 
 interface PatternData {
   title: string;
@@ -60,10 +62,10 @@ interface EnhancedPatternDetailPageProps {
 }
 
 const difficultyColors = {
-  beginner: 'bg-green-100 text-green-800 border-green-200',
-  intermediate: 'bg-yellow-100 text-yellow-800 border-yellow-200',
-  advanced: 'bg-red-100 text-red-800 border-red-200',
-  expert: 'bg-purple-100 text-purple-800 border-purple-200'
+  beginner: 'bg-green-100 text-green-800 border-green-200 dark:bg-green-900/20 dark:text-green-300 dark:border-green-700',
+  intermediate: 'bg-yellow-100 text-yellow-800 border-yellow-200 dark:bg-yellow-900/20 dark:text-yellow-300 dark:border-yellow-700',
+  advanced: 'bg-red-100 text-red-800 border-red-200 dark:bg-red-900/20 dark:text-red-300 dark:border-red-700',
+  expert: 'bg-purple-100 text-purple-800 border-purple-200 dark:bg-purple-900/20 dark:text-purple-300 dark:border-purple-700'
 };
 
 export function EnhancedPatternDetailPage({ 
@@ -73,6 +75,15 @@ export function EnhancedPatternDetailPage({
   affiliate 
 }: EnhancedPatternDetailPageProps) {
   const [activeCodeTab, setActiveCodeTab] = useState(Object.keys(pattern.codeExamples)[0] || 'javascript');
+
+  // Get recommended affiliate based on pattern metadata
+  const recommendedAffiliate = getRecommendedAffiliate({
+    language: pattern.language,
+    category: category,
+    tags: pattern.tags,
+    useCase: category,
+    difficulty: pattern.difficulty
+  });
 
   // Generate FAQ data for SEO
   const faqData = generateEnhancedFAQ(slug, {
@@ -121,19 +132,19 @@ export function EnhancedPatternDetailPage({
       <div className="container mx-auto px-4 py-12 max-w-6xl">
         {/* Header */}
         <div className="mb-8">
-          <div className="flex items-center gap-2 text-sm text-gray-600 mb-4">
+          <div className="flex items-center gap-2 text-sm text-muted-foreground mb-4">
             <Link href="/patterns" className="hover:text-green-600">
               Patterns
             </Link>
             <ArrowRight className="w-4 h-4" />
             <span className="capitalize">{category}</span>
             <ArrowRight className="w-4 h-4" />
-            <span className="text-gray-900">{pattern.title}</span>
+            <span className="text-card-foreground">{pattern.title}</span>
           </div>
 
           <h1 className="text-4xl font-bold mb-4">{pattern.title}</h1>
           
-          <p className="text-lg text-gray-600 mb-6 max-w-3xl">{pattern.description}</p>
+          <p className="text-lg text-muted-foreground mb-6 max-w-3xl">{pattern.description}</p>
 
           {/* Meta badges */}
           <div className="flex flex-wrap items-center gap-3 mb-6">
@@ -152,7 +163,7 @@ export function EnhancedPatternDetailPage({
               <Star className="w-4 h-4 fill-yellow-400 text-yellow-400" />
               <span className="text-sm font-medium">{pattern.accuracy}%</span>
             </div>
-            <div className="flex items-center gap-1 text-sm text-gray-600">
+            <div className="flex items-center gap-1 text-sm text-muted-foreground">
               <Eye className="w-4 h-4" />
               <span>{pattern.analytics.views}</span>
             </div>
@@ -179,8 +190,8 @@ export function EnhancedPatternDetailPage({
           {/* Left Column - Pattern and Details */}
           <div className="lg:col-span-2 space-y-6">
             {/* Pattern Display */}
-            <div className="bg-white border border-gray-200 rounded-lg shadow-sm">
-              <div className="px-6 py-4 border-b border-gray-200">
+            <div className="bg-card border border-border rounded-lg shadow-sm">
+              <div className="px-6 py-4 border-b border-border">
                 <h3 className="text-lg font-semibold flex items-center gap-2">
                   <Code className="w-5 h-5 text-green-600" />
                   Regex Pattern
@@ -189,7 +200,7 @@ export function EnhancedPatternDetailPage({
               <div className="p-6">
                 <div className="space-y-4">
                   <div className="bg-gray-100 p-4 rounded border">
-                    <code className="text-lg font-mono text-gray-900 break-all">
+                    <code className="text-lg font-mono text-card-foreground break-all">
                       {pattern.pattern}
                     </code>
                   </div>
@@ -204,7 +215,7 @@ export function EnhancedPatternDetailPage({
                     </button>
                     <button 
                       onClick={handleShare}
-                      className="inline-flex items-center px-4 py-2 border border-gray-300 bg-white text-gray-700 rounded-md hover:bg-gray-50"
+                      className="inline-flex items-center px-4 py-2 border border-gray-300 bg-card text-card-foreground rounded-md hover:bg-muted"
                     >
                       <Share2 className="w-4 h-4 mr-2" />
                       Share
@@ -215,25 +226,25 @@ export function EnhancedPatternDetailPage({
             </div>
 
             {/* Explanation */}
-            <div className="bg-white border border-gray-200 rounded-lg shadow-sm">
-              <div className="px-6 py-4 border-b border-gray-200">
+            <div className="bg-card border border-border rounded-lg shadow-sm">
+              <div className="px-6 py-4 border-b border-border">
                 <h3 className="text-lg font-semibold">How it Works</h3>
               </div>
               <div className="p-6">
-                <p className="text-gray-900 leading-relaxed">{pattern.explanation}</p>
+                <p className="text-card-foreground leading-relaxed">{pattern.explanation}</p>
               </div>
             </div>
 
             {/* Pattern Tester */}
-            <div className="bg-white border border-gray-200 rounded-lg shadow-sm">
-              <div className="px-6 py-4 border-b border-gray-200">
+            <div className="bg-card border border-border rounded-lg shadow-sm">
+              <div className="px-6 py-4 border-b border-border">
                 <h3 className="text-lg font-semibold flex items-center gap-2">
                   <TestTube className="w-5 h-5 text-green-600" />
                   Test This Pattern
                 </h3>
               </div>
               <div className="p-6">
-                <div className="text-center py-8 text-gray-600">
+                <div className="text-center py-8 text-muted-foreground">
                   Pattern tester temporarily disabled for deployment.
                   <br />
                   <span className="text-sm">Use the test cases below to validate the pattern.</span>
@@ -242,8 +253,8 @@ export function EnhancedPatternDetailPage({
             </div>
 
             {/* Test Cases */}
-            <div className="bg-white border border-gray-200 rounded-lg shadow-sm">
-              <div className="px-6 py-4 border-b border-gray-200">
+            <div className="bg-card border border-border rounded-lg shadow-sm">
+              <div className="px-6 py-4 border-b border-border">
                 <h3 className="text-lg font-semibold">Test Cases</h3>
               </div>
               <div className="p-6">
@@ -283,26 +294,31 @@ export function EnhancedPatternDetailPage({
           {/* Right Column - Sidebar */}
           <div className="space-y-6">
             {/* Performance Metrics */}
-            <div className="bg-white border border-gray-200 rounded-lg shadow-sm">
-              <div className="px-6 py-4 border-b border-gray-200">
+            <div className="bg-card border border-border rounded-lg shadow-sm">
+              <div className="px-6 py-4 border-b border-border">
                 <h3 className="text-lg font-semibold">Performance</h3>
               </div>
               <div className="p-6 space-y-4">
                 <div className="flex items-center justify-between">
-                  <span className="text-sm text-gray-600">Speed</span>
+                  <span className="text-sm text-muted-foreground">Speed</span>
                   <span className="text-sm font-medium capitalize">{pattern.performance.speed}</span>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-sm text-gray-600">Memory Usage</span>
+                  <span className="text-sm text-muted-foreground">Memory Usage</span>
                   <span className="text-sm font-medium capitalize">{pattern.performance.memoryUsage}</span>
                 </div>
               </div>
             </div>
 
+            {/* Recommended Tools */}
+            {recommendedAffiliate && (
+              <AffiliateBlock affiliate={recommendedAffiliate} />
+            )}
+
             {/* Related Patterns */}
             {pattern.relatedPatterns.length > 0 && (
-              <div className="bg-white border border-gray-200 rounded-lg shadow-sm">
-                <div className="px-6 py-4 border-b border-gray-200">
+              <div className="bg-card border border-border rounded-lg shadow-sm">
+                <div className="px-6 py-4 border-b border-border">
                   <h3 className="text-lg font-semibold">Related Patterns</h3>
                 </div>
                 <div className="p-6">
@@ -311,10 +327,10 @@ export function EnhancedPatternDetailPage({
                       <Link
                         key={index}
                         href={`/${related.slug}`}
-                        className="block p-3 border rounded hover:bg-gray-50 transition-colors"
+                        className="block p-3 border rounded hover:bg-muted transition-colors"
                       >
                         <p className="font-medium text-sm">{related.title}</p>
-                        <p className="text-xs text-gray-600">{related.reason || 'Similar pattern'}</p>
+                        <p className="text-xs text-muted-foreground">{related.reason || 'Similar pattern'}</p>
                       </Link>
                     ))}
                   </div>
