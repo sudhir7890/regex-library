@@ -70,7 +70,6 @@ export function EnhancedPatternCard({
                     <p className="text-muted-foreground text-sm mt-1 line-clamp-2">
                       {pattern.description}
                     </p>
-                  </div>
                   
                   <div className="flex items-center gap-2 shrink-0">
                     {pattern.isVerified && (
@@ -80,24 +79,22 @@ export function EnhancedPatternCard({
                       <div className="flex items-center gap-1">
                         <Star className="w-4 h-4 text-yellow-500 fill-current" />
                         <span className="text-sm font-medium">{pattern.rating.toFixed(1)}</span>
-                      </div>
                     )}
                   </div>
-                </div>
 
                 {/* Badges */}
                 <div className="flex flex-wrap items-center gap-2 mb-4">
                   {showCategory && (
-                    <span className="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium bg-gray-100 text-gray-800" variant="outline" className="capitalize">
+                    <span className="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium bg-gray-100 text-gray-800 capitalize">
                       {pattern.category.replace(/-/g, ' ')}
                     </span>
                   )}
                   
-                  <span className="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium bg-gray-100 text-gray-800" variant="outline" className="capitalize">
+                  <span className="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium bg-gray-100 text-gray-800 capitalize">
                     {pattern.language}
                   </span>
                   
-                  <span className="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium bg-gray-100 text-gray-800" variant="outline" 
+                  <span className="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium bg-gray-100 text-gray-800" 
                     className={`capitalize ${difficultyColors[pattern.difficulty as keyof typeof difficultyColors] || ''}`}
                   >
                     {pattern.difficulty}
@@ -108,13 +105,11 @@ export function EnhancedPatternCard({
                     <span className={getAccuracyColor(pattern.accuracy)}>
                       {pattern.accuracy}% accuracy
                     </span>
-                  </div>
 
                   {pattern.performance && (
                     <div className="flex items-center gap-1 px-2 py-1 bg-muted rounded text-xs">
                       {performanceIcons[pattern.performance.speed as keyof typeof performanceIcons]}
                       <span className="capitalize">{pattern.performance.speed}</span>
-                    </div>
                   )}
                 </div>
 
@@ -134,35 +129,28 @@ export function EnhancedPatternCard({
                         </span>
                       )}
                     </div>
-                  </div>
                 )}
 
                 {/* Pattern Preview */}
                 <div className="bg-muted p-3 rounded font-mono text-sm truncate">
                   {pattern.pattern}
                 </div>
-              </div>
 
               {/* Stats */}
               <div className="text-center space-y-2 shrink-0">
                 <div className="flex items-center gap-1 text-sm text-muted-foreground">
                   <Eye className="w-4 h-4" />
                   <span>{pattern.analytics.views.toLocaleString()}</span>
-                </div>
                 <div className="flex items-center gap-1 text-sm text-muted-foreground">
                   <Heart className="w-4 h-4" />
                   <span>{pattern.analytics.likes.toLocaleString()}</span>
-                </div>
                 {pattern.analytics.bookmarks && (
                   <div className="flex items-center gap-1 text-sm text-muted-foreground">
                     <Bookmark className="w-4 h-4" />
                     <span>{pattern.analytics.bookmarks.toLocaleString()}</span>
-                  </div>
                 )}
               </div>
-            </div>
           </div>
-        </div>
       </Link>
     );
   }
@@ -186,10 +174,8 @@ export function EnhancedPatternCard({
                 <div className="flex items-center gap-1">
                   <Star className="w-4 h-4 text-yellow-500 fill-current" />
                   <span className="text-sm font-medium">{pattern.rating.toFixed(1)}</span>
-                </div>
               )}
             </div>
-          </div>
 
           {/* Description */}
           <p className="text-muted-foreground text-sm mb-4 flex-1 line-clamp-3">
@@ -199,21 +185,20 @@ export function EnhancedPatternCard({
           {/* Badges */}
           <div className="flex flex-wrap items-center gap-2 mb-4">
             {showCategory && (
-              <span className="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium bg-gray-100 text-gray-800" variant="outline" className="text-xs capitalize">
+              <span className="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium bg-gray-100 text-gray-800 text-xs capitalize">
                 {pattern.category.replace(/-/g, ' ')}
               </span>
             )}
             
-            <span className="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium bg-gray-100 text-gray-800" variant="outline" className="text-xs capitalize">
+            <span className="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium bg-gray-100 text-gray-800 text-xs capitalize">
               {pattern.language}
             </span>
             
-            <span className="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium bg-gray-100 text-gray-800" variant="outline" 
+            <span className="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium bg-gray-100 text-gray-800" 
               className={`text-xs capitalize ${difficultyColors[pattern.difficulty as keyof typeof difficultyColors] || ''}`}
             >
               {pattern.difficulty}
             </span>
-          </div>
 
           {/* Pattern Preview */}
           <div className="bg-muted p-3 rounded font-mono text-xs mb-4 truncate">
@@ -228,13 +213,11 @@ export function EnhancedPatternCard({
                 <span className={getAccuracyColor(pattern.accuracy)}>
                   {pattern.accuracy}%
                 </span>
-              </div>
               
               {pattern.performance && (
                 <div className="flex items-center gap-1">
                   {performanceIcons[pattern.performance.speed as keyof typeof performanceIcons]}
                   <span className="capitalize">{pattern.performance.speed}</span>
-                </div>
               )}
             </div>
 
@@ -242,13 +225,10 @@ export function EnhancedPatternCard({
               <div className="flex items-center gap-1">
                 <Eye className="w-4 h-4" />
                 <span>{pattern.analytics.views > 999 ? `${Math.round(pattern.analytics.views / 1000)}k` : pattern.analytics.views}</span>
-              </div>
               <div className="flex items-center gap-1">
                 <Heart className="w-4 h-4" />
                 <span>{pattern.analytics.likes > 999 ? `${Math.round(pattern.analytics.likes / 1000)}k` : pattern.analytics.likes}</span>
-              </div>
             </div>
-          </div>
 
           {/* Tags */}
           {pattern.tags && pattern.tags.length > 0 && (
@@ -266,7 +246,6 @@ export function EnhancedPatternCard({
             </div>
           )}
         </div>
-      </div>
     </Link>
   );
 }

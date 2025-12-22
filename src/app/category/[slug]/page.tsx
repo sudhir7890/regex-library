@@ -99,49 +99,47 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
   const categoryTitle = categoryName.charAt(0).toUpperCase() + categoryName.slice(1);
   const description = getCategoryDescription(params.slug);
 
-  const breadcrumbItems = [
-    { label: 'Home', href: '/' },
-    { label: 'Categories', href: '/categories' },
-    { label: categoryTitle }
-  ];
-
   const difficulties = [...new Set(categoryPatterns.map((p: any) => p.difficulty || 'beginner'))] as string[];
   const languages = [...new Set(categoryPatterns.map((p: any) => p.language || 'javascript'))] as string[];
 
   return (
-    <div className="min-h-screen bg-gray-900">
+    <div className="min-h-screen bg-gray-900 text-white">
       <div className="container mx-auto px-4 py-12 max-w-6xl">
         {/* Breadcrumbs */}
-        <div className="mb-8">
-          <Breadcrumb items={breadcrumbItems} />
-        </div>
+        <nav className="text-sm text-gray-400 mb-8">
+          <Link href="/" className="hover:text-white">Home</Link>
+          <span className="mx-2">/</span>
+          <Link href="/categories" className="hover:text-white">Categories</Link>
+          <span className="mx-2">/</span>
+          <span className="text-white">{categoryTitle}</span>
+        </nav>
 
         {/* Header */}
         <div className="text-center mb-12">
-          <span className="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium bg-gray-100 text-gray-800" variant="outline" className="mb-4">
+          <span className="inline-flex items-center px-3 py-1 rounded-md text-sm font-medium bg-green-600 text-white mb-4">
             {categoryPatterns.length} patterns
           </span>
           
-          <H1 className="mb-6">
+          <h1 className="text-4xl font-bold mb-6 text-white">
             {categoryTitle} Regex Patterns
-          </H1>
+          </h1>
           
-          <Lead className="mb-8 max-w-2xl mx-auto">
+          <p className="text-lg text-gray-300 mb-8 max-w-2xl mx-auto">
             {description}
-          </Lead>
+          </p>
 
           {/* Category Stats */}
           <div className="flex justify-center gap-8 mb-8">
             <div className="text-center">
-              <div className="text-2xl font-bold">{categoryPatterns.length}</div>
+              <div className="text-2xl font-bold text-green-400">{categoryPatterns.length}</div>
               <div className="text-sm text-gray-400">Patterns</div>
             </div>
             <div className="text-center">
-              <div className="text-2xl font-bold">{difficulties.length}</div>
+              <div className="text-2xl font-bold text-green-400">{difficulties.length}</div>
               <div className="text-sm text-gray-400">Difficulties</div>
             </div>
             <div className="text-center">
-              <div className="text-2xl font-bold">{languages.length}</div>
+              <div className="text-2xl font-bold text-green-400">{languages.length}</div>
               <div className="text-sm text-gray-400">Languages</div>
             </div>
           </div>
@@ -151,7 +149,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
         <div className="mb-8 flex flex-wrap gap-3 justify-center">
           <span className="text-sm font-medium text-gray-400">Difficulties:</span>
           {difficulties.map((difficulty: string, index: number) => (
-            <span className="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium bg-gray-100 text-gray-800" key={index} variant="secondary" className="text-xs">
+            <span key={index} className="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium bg-gray-700 text-gray-300">
               {difficulty}
             </span>
           ))}
@@ -160,32 +158,34 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
         {/* Patterns Grid */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
           {categoryPatterns.map((pattern: any, index: number) => (
-            <PatternCard 
-              key={pattern.slug || index}
-              pattern={{
-                slug: pattern.slug || `pattern-${index}`,
-                title: pattern.title || 'Untitled Pattern',
-                description: pattern.description || 'No description available',
-                language: pattern.language || 'javascript',
-                difficulty: pattern.difficulty || 'intermediate',
-                accuracy: pattern.accuracy || 95,
-                tags: Array.isArray(pattern.tags) ? pattern.tags : []
-              }}
-            />
+            <Link key={index} href={`/${pattern.slug}`} className="block">
+              <div className="bg-gray-800 border border-gray-700 rounded-lg p-6 hover:bg-gray-750 transition-colors">
+                <h3 className="text-lg font-semibold mb-2 text-white">{pattern.title}</h3>
+                <p className="text-gray-300 text-sm mb-3">{pattern.description}</p>
+                <div className="flex items-center justify-between">
+                  <span className="text-xs bg-green-600 text-white px-2 py-1 rounded">
+                    {pattern.difficulty || 'beginner'}
+                  </span>
+                  <span className="text-xs text-gray-400">
+                    {pattern.analytics?.views || 0} views
+                  </span>
+                </div>
+              </div>
+            </Link>
           ))}
         </div>
 
         {/* Related Categories */}
-        <div className="border-t pt-12">
-          <h2 className="text-2xl font-bold mb-8 text-center">Related Categories</h2>
+        <div className="border-t border-gray-700 pt-12">
+          <h2 className="text-2xl font-bold mb-8 text-center text-white">Related Categories</h2>
           
           <div className="flex flex-wrap gap-3 justify-center">
             {['validation', 'security', 'forms', 'general', 'email'].map((cat) => (
               cat !== params.slug && (
-                <Link
+                <Link 
                   key={cat}
                   href={`/category/${cat}`}
-                  className="px-4 py-2 bg-gray-800 hover:bg-gray-700 rounded-lg transition-colors text-sm"
+                  className="px-4 py-2 bg-gray-800 hover:bg-gray-700 rounded-lg transition-colors text-sm text-white"
                 >
                   {cat.replace(/-/g, ' ')} →
                 </Link>

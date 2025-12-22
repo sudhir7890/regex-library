@@ -97,19 +97,18 @@ export default async function TagsPage() {
       <div className="container mx-auto px-4 py-12 max-w-6xl">
         {/* Header */}
         <div className="text-center mb-16">
-          <H1 className="mb-6">
+          <h1 className="mb-6">
             Pattern Tags
-          </H1>
+          </h1>
           
-          <Lead className="mb-8 max-w-2xl mx-auto">
+          <p className="mb-8 max-w-2xl mx-auto">
             Explore regex patterns organized by tags. Each tag represents a 
             specific use case, technology, or validation requirement.
-          </Lead>
+          </p>
           
           <div className="text-sm text-muted-foreground">
             {allTags.length} tags • {patterns.length} total patterns
           </div>
-        </div>
 
         {/* Popular Tags Cloud */}
         <section className="mb-16">
@@ -118,14 +117,12 @@ export default async function TagsPage() {
           <div className="flex flex-wrap justify-center gap-3 mb-8">
             {popularTags.map((tag: any, index: number) => (
               <Link key={index} href={`/tags/${tag.name}`} className="group">
-                <span className="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium bg-gray-100 text-gray-800" variant="secondary" className="px-4 py-2 text-sm hover:scale-105 hover:shadow-md cursor-pointer transition-all duration-200">
+                <span className="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium bg-gray-100 text-gray-800 px-4 py-2 text-sm hover:scale-105 hover:shadow-md cursor-pointer transition-all duration-200">
                   {tag.name}
                   <span className="ml-1 opacity-75">({tag.count})</span>
-                </span>
               </Link>
             ))}
           </div>
-        </section>
 
         {/* All Tags Grid */}
         <section className="mb-16">
@@ -136,13 +133,12 @@ export default async function TagsPage() {
               <Link key={index} href={`/tags/${tag.name}`} className="group block">
                 <div className="bg-white border border-gray-200 rounded-lg shadow-sm p-4 h-full hover:shadow-lg transition-all duration-200 hover:border-primary/50">
                   <div className="flex items-center justify-between mb-3">
-                    <span className="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium bg-gray-100 text-gray-800" variant="outline" className="text-xs">
+                    <span className="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium bg-gray-100 text-gray-800 text-xs">
                       {tag.name}
                     </span>
                     <span className="text-xs text-muted-foreground">
                       {tag.count} patterns
                     </span>
-                  </div>
                   
                   <p className="text-sm text-muted-foreground mb-3 line-clamp-2">
                     {tag.description}
@@ -155,12 +151,9 @@ export default async function TagsPage() {
                     <span className="text-muted-foreground group-hover:text-primary transition-colors">
                       →
                     </span>
-                  </div>
                 </div>
-              </Link>
             ))}
           </div>
-        </section>
 
         {/* Tag Categories */}
         <section className="mb-16">
@@ -178,13 +171,11 @@ export default async function TagsPage() {
               <div className="flex flex-wrap gap-2">
                 {['validation', 'forms', 'user-input', 'security'].map((tag) => (
                   <Link key={tag} href={`/tags/${tag}`}>
-                    <span className="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium bg-gray-100 text-gray-800" variant="secondary" className="text-xs hover:bg-secondary/80 cursor-pointer">
+                    <span className="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium bg-gray-100 text-gray-800 text-xs hover:bg-secondary/80 cursor-pointer">
                       {tag}
                     </span>
-                  </Link>
                 ))}
               </div>
-            </div>
 
             <div className="bg-white border border-gray-200 rounded-lg shadow-sm p-6">
               <h3 className="font-semibold text-lg mb-3 flex items-center gap-2">
@@ -197,13 +188,11 @@ export default async function TagsPage() {
               <div className="flex flex-wrap gap-2">
                 {['web', 'css', 'javascript', 'html'].map((tag) => (
                   <Link key={tag} href={`/tags/${tag}`}>
-                    <span className="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium bg-gray-100 text-gray-800" variant="secondary" className="text-xs hover:bg-secondary/80 cursor-pointer">
+                    <span className="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium bg-gray-100 text-gray-800 text-xs hover:bg-secondary/80 cursor-pointer">
                       {tag}
                     </span>
-                  </Link>
                 ))}
               </div>
-            </div>
 
             <div className="bg-white border border-gray-200 rounded-lg shadow-sm p-6">
               <h3 className="font-semibold text-lg mb-3 flex items-center gap-2">
@@ -216,15 +205,12 @@ export default async function TagsPage() {
               <div className="flex flex-wrap gap-2">
                 {['email', 'payment', 'finance'].map((tag) => (
                   <Link key={tag} href={`/tags/${tag}`}>
-                    <span className="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium bg-gray-100 text-gray-800" variant="secondary" className="text-xs hover:bg-secondary/80 cursor-pointer">
+                    <span className="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium bg-gray-100 text-gray-800 text-xs hover:bg-secondary/80 cursor-pointer">
                       {tag}
                     </span>
-                  </Link>
                 ))}
               </div>
-            </div>
           </div>
-        </section>
 
         {/* Browse Patterns CTA */}
         <section className="text-center">
@@ -241,9 +227,7 @@ export default async function TagsPage() {
             <Link href="/categories" className="inline-flex items-center justify-center px-6 py-2 border border-input bg-background hover:bg-accent hover:text-accent-foreground rounded-md transition-colors">
               View Categories
             </Link>
-          </div>
         </section>
-      </div>
     </div>
   );
 }

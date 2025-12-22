@@ -232,11 +232,10 @@ export function PatternTester({
       {/* Pattern Input */}
       <div className="bg-white border border-gray-200 rounded-lg shadow-sm">
         <div className="px-6 py-4 border-b border-gray-200">
-          <h3 className="text-lg font-semibold" className="flex items-center gap-2">
+          <h3 className="text-lg font-semibold flex items-center gap-2">
             <TestTube className="w-5 h-5 text-green-600" />
             Regex Pattern Tester
           </h3>
-        </div>
         <div className="p-6 space-y-4">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
             <div className="md:col-span-3">
@@ -258,13 +257,11 @@ export function PatternTester({
                 maxLength={10}
               />
             </div>
-          </div>
 
           {error && (
             <div className="flex items-center gap-2 p-3 bg-red-50 border border-red-200 rounded">
               <XCircle className="w-5 h-5 text-red-600" />
               <span className="text-red-800 text-sm">{error}</span>
-            </div>
           )}
 
           {pattern && isValid && (
@@ -274,13 +271,11 @@ export function PatternTester({
               <code className="ml-auto font-mono text-sm bg-muted px-2 py-1 rounded border text-foreground">
                 /{pattern}/{flags}
               </code>
-              <button className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700" size="sm" variant="outline" onClick={copyPattern}>
+              <button className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700" size="sm" onClick={copyPattern}>
                 <Copy className="w-3 h-3" />
               </button>
-            </div>
           )}
         </div>
-      </div>
 
       {/* Testing Tabs */}
       <div className="space-y-4"><!-- Tabs component removed for Vercel deployment --></div>
@@ -290,23 +285,21 @@ export function PatternTester({
         <div className="bg-white border border-gray-200 rounded-lg shadow-sm">
           <div className="px-6 py-4 border-b border-gray-200">
             <div className="flex items-center justify-between">
-              <h3 className="text-lg font-semibold" className="flex items-center gap-2">
+              <h3 className="text-lg font-semibold flex items-center gap-2">
                 <CheckCircle2 className="w-5 h-5 text-green-600" />
                 Test Results
                 {activeTab === 'predefined' && (
-                  <span className="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium bg-gray-100 text-gray-800" variant="outline" className="ml-2">
+                  <span className="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium bg-gray-100 text-gray-800 ml-2">
                     Success Rate: {getSuccessRate()}%
                   </span>
                 )}
               </h3>
               <div className="flex gap-2">
-                <button className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700" size="sm" variant="outline" onClick={clearResults}>
+                <button className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700" size="sm" onClick={clearResults}>
                   <RefreshCw className="w-3 h-3 mr-1" />
                   Clear
                 </button>
-              </div>
             </div>
-          </div>
           <div className="p-6">
             <div className="space-y-2 max-h-96 overflow-y-auto">
               {results.map((result, index) => (
@@ -338,19 +331,15 @@ export function PatternTester({
                         <XCircle className="w-4 h-4 text-gray-400 flex-shrink-0" />
                       )}
                       <code className="font-mono text-sm truncate">{result.input}</code>
-                    </div>
                     <div className="flex items-center gap-2 flex-shrink-0">
                       {result.expected !== undefined && (
-                        <span className="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium bg-gray-100 text-gray-800" variant="outline" className="text-xs">
+                        <span className="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium bg-gray-100 text-gray-800 text-xs">
                           Expected: {result.expected ? 'Match' : 'No Match'}
                         </span>
                       )}
-                      <span className="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium bg-gray-100 text-gray-800" variant={result.matches ? 'default' : 'secondary'}
-                        className="text-xs"
-                      >
+                      <span className="text-xs inline-flex items-center px-2 py-1 rounded-md text-xs font-medium bg-gray-100 text-gray-800" variant={result.matches ? 'default' : 'secondary'}>
                         {result.matches ? 'Match' : 'No Match'}
                       </span>
-                    </div>
                   </div>
                   
                   {result.error && (
@@ -363,7 +352,6 @@ export function PatternTester({
                       <code className="bg-muted px-2 py-1 rounded border text-foreground">
                         {JSON.stringify(result.match)}
                       </code>
-                    </div>
                   )}
                 </div>
               ))}
@@ -379,13 +367,10 @@ export function PatternTester({
                       <li>• Green results indicate successful matches</li>
                       <li>• Use different flags (g, i, m) to change matching behavior</li>
                       <li>• Test edge cases to ensure your pattern works correctly</li>
-                    </ul>
                   </div>
-                </div>
               </div>
             )}
           </div>
-        </div>
       )}
     </div>
   );

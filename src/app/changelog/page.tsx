@@ -186,14 +186,14 @@ export default function ChangelogPage() {
       <div className="container mx-auto px-4 py-12 max-w-4xl">
         {/* Header */}
         <div className="text-center mb-16">
-          <H1 className="mb-6">
+          <h1 className="mb-6">
             Changelog
-          </H1>
+          </h1>
           
-          <Lead className="mb-8 max-w-2xl mx-auto">
+          <p className="mb-8 max-w-2xl mx-auto">
             Stay up to date with new patterns, features, and improvements. 
             We continuously enhance RegexLibrary based on user feedback and industry best practices.
-          </Lead>
+          </p>
           
           <div className="flex justify-center gap-4 text-sm text-muted-foreground">
             <span>📧 Subscribe to updates</span>

@@ -120,7 +120,7 @@ export function EnhancedSearch({ initialResults, basePath = '/search' }: Enhance
         {/* Filter Controls */}
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <button className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700" variant="outline"
+            <button className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700"
               onClick={() => setShowFilters(!showFilters)}
               className="flex items-center gap-2"
             >
@@ -130,10 +130,8 @@ export function EnhancedSearch({ initialResults, basePath = '/search' }: Enhance
             </button>
 
             {hasActiveFilters && (
-              <button className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700" variant="ghost"
-                onClick={clearFilters}
-                className="flex items-center gap-2 text-muted-foreground hover:text-foreground"
-              >
+              <button className="flex items-center gap-2 text-muted-foreground hover:text-foreground px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700"
+                onClick={clearFilters}>
                 <X className="h-4 w-4" />
                 Clear Filters
               </button>
@@ -142,7 +140,6 @@ export function EnhancedSearch({ initialResults, basePath = '/search' }: Enhance
             <div className="text-sm text-muted-foreground">
               {results.total.toLocaleString()} patterns found
             </div>
-          </div>
 
           <div className="flex items-center gap-3">
             {/* Sort */}
@@ -174,61 +171,47 @@ export function EnhancedSearch({ initialResults, basePath = '/search' }: Enhance
               >
                 <List className="h-4 w-4" />
               </button>
-            </div>
           </div>
-        </div>
       </div>
 
       {/* Active Filters Display */}
       {hasActiveFilters && (
         <div className="flex flex-wrap gap-2">
           {currentParams.q && (
-            <span className="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium bg-gray-100 text-gray-800" variant="secondary" className="flex items-center gap-1">
+            <span className="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium bg-gray-100 text-gray-800 flex items-center gap-1">
               Search: "{currentParams.q}"
-              <button className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700" variant="ghost"
-                size="sm"
-                className="h-4 w-4 p-0 ml-1"
-                onClick={() => handleFilterChange('q', undefined)}
+              <button className="h-4 w-4 p-0 ml-1 px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700"
+                size="sm"onClick={() => handleFilterChange('q', undefined)}
               >
                 <X className="h-3 w-3" />
               </button>
-            </span>
           )}
           {currentParams.category && (
-            <span className="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium bg-gray-100 text-gray-800" variant="secondary" className="flex items-center gap-1">
+            <span className="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium bg-gray-100 text-gray-800 flex items-center gap-1">
               Category: {currentParams.category}
-              <button className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700" variant="ghost"
-                size="sm"
-                className="h-4 w-4 p-0 ml-1"
-                onClick={() => handleFilterChange('category', undefined)}
+              <button className="h-4 w-4 p-0 ml-1 px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700"
+                size="sm"onClick={() => handleFilterChange('category', undefined)}
               >
                 <X className="h-3 w-3" />
               </button>
-            </span>
           )}
           {currentParams.language && (
-            <span className="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium bg-gray-100 text-gray-800" variant="secondary" className="flex items-center gap-1">
+            <span className="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium bg-gray-100 text-gray-800 flex items-center gap-1">
               Language: {currentParams.language}
-              <button className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700" variant="ghost"
-                size="sm"
-                className="h-4 w-4 p-0 ml-1"
-                onClick={() => handleFilterChange('language', undefined)}
+              <button className="h-4 w-4 p-0 ml-1 px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700"
+                size="sm"onClick={() => handleFilterChange('language', undefined)}
               >
                 <X className="h-3 w-3" />
               </button>
-            </span>
           )}
           {currentParams.difficulty && (
-            <span className="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium bg-gray-100 text-gray-800" variant="secondary" className="flex items-center gap-1">
+            <span className="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium bg-gray-100 text-gray-800 flex items-center gap-1">
               Difficulty: {currentParams.difficulty}
-              <button className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700" variant="ghost"
-                size="sm"
-                className="h-4 w-4 p-0 ml-1"
-                onClick={() => handleFilterChange('difficulty', undefined)}
+              <button className="h-4 w-4 p-0 ml-1 px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700"
+                size="sm"onClick={() => handleFilterChange('difficulty', undefined)}
               >
                 <X className="h-3 w-3" />
               </button>
-            </span>
           )}
         </div>
       )}
@@ -237,11 +220,10 @@ export function EnhancedSearch({ initialResults, basePath = '/search' }: Enhance
       {showFilters && (
         <div className="bg-white border border-gray-200 rounded-lg shadow-sm">
           <div className="px-6 py-4 border-b border-gray-200">
-            <h3 className="text-lg font-semibold" className="flex items-center gap-2">
+            <h3 className="text-lg font-semibold flex items-center gap-2">
               <Filter className="h-5 w-5" />
               Filter Options
             </h3>
-          </div>
           <div className="p-6">
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
               {/* Categories */}
@@ -259,10 +241,8 @@ export function EnhancedSearch({ initialResults, basePath = '/search' }: Enhance
                       />
                       <span className="text-sm flex-1">{category.label}</span>
                       <span className="text-xs text-muted-foreground">({category.count})</span>
-                    </label>
                   ))}
                 </div>
-              </div>
 
               {/* Languages */}
               <div>
@@ -279,10 +259,8 @@ export function EnhancedSearch({ initialResults, basePath = '/search' }: Enhance
                       />
                       <span className="text-sm flex-1">{language.label}</span>
                       <span className="text-xs text-muted-foreground">({language.count})</span>
-                    </label>
                   ))}
                 </div>
-              </div>
 
               {/* Difficulties */}
               <div>
@@ -299,10 +277,8 @@ export function EnhancedSearch({ initialResults, basePath = '/search' }: Enhance
                       />
                       <span className="text-sm flex-1">{difficulty.label}</span>
                       <span className="text-xs text-muted-foreground">({difficulty.count})</span>
-                    </label>
                   ))}
                 </div>
-              </div>
 
               {/* Accuracy */}
               <div>
@@ -319,12 +295,9 @@ export function EnhancedSearch({ initialResults, basePath = '/search' }: Enhance
                       />
                       <span className="text-sm flex-1">{range.label}</span>
                       <span className="text-xs text-muted-foreground">({range.count})</span>
-                    </label>
                   ))}
                 </div>
-              </div>
             </div>
-          </div>
         </div>
       )}
 
@@ -334,7 +307,6 @@ export function EnhancedSearch({ initialResults, basePath = '/search' }: Enhance
           <div className="flex justify-center items-center py-20">
             <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
             <span className="ml-3 text-muted-foreground">Loading patterns...</span>
-          </div>
         ) : results.patterns.length === 0 ? (
           <div className="text-center py-12">
             <div className="text-muted-foreground text-lg mb-4">No patterns found</div>
@@ -367,7 +339,7 @@ export function EnhancedSearch({ initialResults, basePath = '/search' }: Enhance
             {/* Pagination */}
             {results.totalPages > 1 && (
               <div className="flex justify-center items-center gap-2">
-                <button className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700" variant="outline"
+                <button className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700"
                   onClick={() => handlePageChange(results.page - 1)}
                   disabled={results.page <= 1}
                   className="flex items-center gap-1"
@@ -395,7 +367,7 @@ export function EnhancedSearch({ initialResults, basePath = '/search' }: Enhance
                   {results.totalPages > 5 && results.page < results.totalPages - 2 && (
                     <>
                       <span className="px-2 text-muted-foreground">...</span>
-                      <button className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700" variant="outline"
+                      <button className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700"
                         onClick={() => handlePageChange(results.totalPages)}
                         className="w-10 h-10 p-0"
                       >
@@ -405,7 +377,7 @@ export function EnhancedSearch({ initialResults, basePath = '/search' }: Enhance
                   )}
                 </div>
 
-                <button className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700" variant="outline"
+                <button className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700"
                   onClick={() => handlePageChange(results.page + 1)}
                   disabled={results.page >= results.totalPages}
                   className="flex items-center gap-1"
@@ -413,7 +385,6 @@ export function EnhancedSearch({ initialResults, basePath = '/search' }: Enhance
                   Next
                   <ChevronRight className="h-4 w-4" />
                 </button>
-              </div>
             )}
 
             {/* Results Summary */}
@@ -425,6 +396,5 @@ export function EnhancedSearch({ initialResults, basePath = '/search' }: Enhance
           </>
         )}
       </div>
-    </div>
   );
 }

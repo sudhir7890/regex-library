@@ -25,37 +25,32 @@ export default async function SearchPage() {
       <div className="container mx-auto px-4 py-12 max-w-7xl">
         {/* Header */}
         <div className="text-center mb-12">
-          <H1 className="mb-6">
+          <h1 className="mb-6">
             {pageTitle}
-          </H1>
+          </h1>
           
-          <Lead className="mb-8 max-w-3xl mx-auto">
+          <p className="mb-8 max-w-3xl mx-auto">
             {pageDescription}
-          </Lead>
+          </p>
 
           {/* Search Stats */}
           <div className="flex justify-center gap-8 text-sm text-muted-foreground">
             <div>
               <span className="font-semibold text-foreground">{allPatterns.length.toLocaleString()}</span>
               <span className="ml-1">Total Patterns</span>
-            </div>
             <div>
               <span className="font-semibold text-foreground">{initialResults.total.toLocaleString()}</span>
               <span className="ml-1">Available</span>
-            </div>
           </div>
-        </div>
 
         {/* Search Interface */}
         <Suspense fallback={
           <div className="flex justify-center items-center py-20">
             <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
             <span className="ml-3 text-muted-foreground">Loading search interface...</span>
-          </div>
         }>
           <EnhancedSearch initialResults={initialResults} />
         </Suspense>
-      </div>
     </div>
   );
 }

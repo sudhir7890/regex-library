@@ -105,12 +105,6 @@ export default async function TagPage({ params }: TagPageProps) {
   const tagName = params.slug;
   const description = getTagDescription(tagName);
 
-  const breadcrumbItems = [
-    { label: 'Home', href: '/' },
-    { label: 'Tags', href: '/tags' },
-    { label: `#${tagName}` }
-  ];
-
   const relatedTags = [...new Set(
     tagPatterns
       .flatMap((pattern: any) => pattern.tags || [])
@@ -123,37 +117,41 @@ export default async function TagPage({ params }: TagPageProps) {
     <div className="min-h-screen bg-background">
       <div className="container mx-auto px-4 py-12 max-w-6xl">
         {/* Breadcrumbs */}
-        <div className="mb-8">
-          <Breadcrumb items={breadcrumbItems} />
-        </div>
+        <nav className="text-sm text-gray-600 mb-8">
+          <Link href="/" className="hover:text-blue-600">Home</Link>
+          <span className="mx-2">/</span>
+          <Link href="/tags" className="hover:text-blue-600">Tags</Link>
+          <span className="mx-2">/</span>
+          <span className="text-gray-900">#{tagName}</span>
+        </nav>
 
         {/* Header */}
         <div className="text-center mb-12">
-          <span className="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium bg-gray-100 text-gray-800" variant="outline" className="mb-4">
+          <span className="inline-flex items-center px-3 py-1 rounded-md text-sm font-medium bg-blue-600 text-white mb-4">
             {tagPatterns.length} patterns
           </span>
           
-          <H1 className="mb-6">
+          <h1 className="text-4xl font-bold mb-6 text-gray-900">
             #{tagName}
-          </H1>
+          </h1>
           
-          <Lead className="mb-8 max-w-2xl mx-auto">
+          <p className="text-lg text-gray-600 mb-8 max-w-2xl mx-auto">
             {description}
-          </Lead>
+          </p>
 
           {/* Tag Stats */}
           <div className="flex justify-center gap-8 mb-8">
             <div className="text-center">
-              <div className="text-2xl font-bold">{tagPatterns.length}</div>
-              <div className="text-sm text-muted-foreground">Patterns</div>
+              <div className="text-2xl font-bold text-blue-600">{tagPatterns.length}</div>
+              <div className="text-sm text-gray-500">Patterns</div>
             </div>
             <div className="text-center">
-              <div className="text-2xl font-bold">{categories.length}</div>
-              <div className="text-sm text-muted-foreground">Categories</div>
+              <div className="text-2xl font-bold text-blue-600">{categories.length}</div>
+              <div className="text-sm text-gray-500">Categories</div>
             </div>
             <div className="text-center">
-              <div className="text-2xl font-bold">{relatedTags.length}</div>
-              <div className="text-sm text-muted-foreground">Related Tags</div>
+              <div className="text-2xl font-bold text-blue-600">{relatedTags.length}</div>
+              <div className="text-sm text-gray-500">Related Tags</div>
             </div>
           </div>
         </div>
@@ -161,10 +159,10 @@ export default async function TagPage({ params }: TagPageProps) {
         {/* Related Tags */}
         {relatedTags.length > 0 && (
           <div className="mb-8 flex flex-wrap gap-3 justify-center">
-            <span className="text-sm font-medium text-muted-foreground">Related Tags:</span>
+            <span className="text-sm font-medium text-gray-500">Related Tags:</span>
             {relatedTags.slice(0, 8).map((tag: string, index: number) => (
               <Link key={index} href={`/tags/${tag}`}>
-                <span className="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium bg-gray-100 text-gray-800" variant="secondary" className="text-xs hover:bg-secondary/80 cursor-pointer">
+                <span className="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium bg-gray-100 text-gray-800 hover:bg-gray-200 cursor-pointer">
                   #{tag}
                 </span>
               </Link>
@@ -175,32 +173,34 @@ export default async function TagPage({ params }: TagPageProps) {
         {/* Patterns Grid */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
           {tagPatterns.map((pattern: any, index: number) => (
-            <PatternCard 
-              key={pattern.slug || index}
-              pattern={{
-                slug: pattern.slug || `pattern-${index}`,
-                title: pattern.title || 'Untitled Pattern',
-                description: pattern.description || 'No description available',
-                language: pattern.language || 'javascript',
-                difficulty: pattern.difficulty || 'intermediate',
-                accuracy: pattern.accuracy || 95,
-                tags: Array.isArray(pattern.tags) ? pattern.tags : []
-              }}
-            />
+            <Link key={index} href={`/${pattern.slug}`} className="block">
+              <div className="bg-white border border-gray-200 rounded-lg shadow-sm p-6 hover:shadow-md transition-shadow">
+                <h3 className="text-lg font-semibold mb-2 text-gray-900">{pattern.title}</h3>
+                <p className="text-gray-600 text-sm mb-3">{pattern.description}</p>
+                <div className="flex items-center justify-between">
+                  <span className="text-xs bg-blue-600 text-white px-2 py-1 rounded">
+                    {pattern.category || 'general'}
+                  </span>
+                  <span className="text-xs text-gray-500">
+                    {pattern.analytics?.views || 0} views
+                  </span>
+                </div>
+              </div>
+            </Link>
           ))}
         </div>
 
         {/* Related Categories */}
         {categories.length > 0 && (
-          <div className="border-t pt-12">
-            <h2 className="text-2xl font-bold mb-8 text-center">Related Categories</h2>
+          <div className="border-t border-gray-200 pt-12">
+            <h2 className="text-2xl font-bold mb-8 text-center text-gray-900">Related Categories</h2>
             
             <div className="flex flex-wrap gap-3 justify-center">
               {categories.map((category: string, index: number) => (
-                <Link
+                <Link 
                   key={index}
                   href={`/category/${category}`}
-                  className="px-4 py-2 bg-muted hover:bg-muted/80 rounded-lg transition-colors text-sm"
+                  className="px-4 py-2 bg-gray-100 hover:bg-gray-200 rounded-lg transition-colors text-sm text-gray-900"
                 >
                   {category.replace(/-/g, ' ')} →
                 </Link>

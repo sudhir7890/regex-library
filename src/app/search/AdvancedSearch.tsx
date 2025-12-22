@@ -212,13 +212,9 @@ export function AdvancedSearch() {
 
         <div className="flex items-center space-x-4">
           {hasActiveFilters && (
-            <button
-              onClick={clearFilters}
-              className="flex items-center space-x-2 px-3 py-1 text-sm text-gray-400 hover:text-white transition-colors"
-            >
+            <button className="flex items-center space-x-2 px-3 py-1 text-sm text-gray-400 hover:text-white transition-colors" onClick={clearFilters}>
               <X className="h-4 w-4" />
               <span>Clear Filters</span>
-            </button>
           )}
           
           <select
@@ -237,7 +233,6 @@ export function AdvancedSearch() {
               </React.Fragment>
             ))}
           </select>
-        </div>
       </div>
 
       {/* Advanced Filters */}
@@ -257,10 +252,8 @@ export function AdvancedSearch() {
                       className="rounded border-gray-600 bg-gray-700 text-blue-500 focus:ring-blue-500"
                     />
                     <span className="text-sm text-gray-300 capitalize">{language}</span>
-                  </label>
                 ))}
               </div>
-            </div>
 
             {/* Difficulties */}
             <div>
@@ -275,10 +268,8 @@ export function AdvancedSearch() {
                       className="rounded border-gray-600 bg-gray-700 text-blue-500 focus:ring-blue-500"
                     />
                     <span className="text-sm text-gray-300 capitalize">{difficulty}</span>
-                  </label>
                 ))}
               </div>
-            </div>
 
             {/* Categories */}
             <div>
@@ -293,10 +284,8 @@ export function AdvancedSearch() {
                       className="rounded border-gray-600 bg-gray-700 text-blue-500 focus:ring-blue-500"
                     />
                     <span className="text-sm text-gray-300 capitalize">{category}</span>
-                  </label>
                 ))}
               </div>
-            </div>
 
             {/* Accuracy */}
             <div>
@@ -313,9 +302,7 @@ export function AdvancedSearch() {
                 <span>0%</span>
                 <span>{filters.minAccuracy}%</span>
                 <span>100%</span>
-              </div>
             </div>
-          </div>
         </div>
       )}
 
@@ -325,7 +312,6 @@ export function AdvancedSearch() {
           <p className="text-gray-300">
             {loading ? 'Loading...' : `Found ${filteredPatterns.length} patterns`}
           </p>
-        </div>
 
         {loading ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -334,7 +320,6 @@ export function AdvancedSearch() {
                 <div className="h-4 bg-gray-700 rounded mb-4"></div>
                 <div className="h-3 bg-gray-700 rounded mb-2"></div>
                 <div className="h-3 bg-gray-700 rounded w-2/3"></div>
-              </div>
             ))}
           </div>
         ) : filteredPatterns.length === 0 ? (
@@ -343,15 +328,13 @@ export function AdvancedSearch() {
             <p className="text-gray-500">
               Try adjusting your search criteria or clearing filters
             </p>
-          </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {filteredPatterns.map(pattern => (
-              <PatternCard key={pattern.slug} pattern={pattern} />
+              <div className="bg-white border border-gray-200 rounded-lg shadow-sm p-4">
             ))}
           </div>
         )}
       </div>
-    </div>
   );
 }

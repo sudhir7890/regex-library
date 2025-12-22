@@ -28,7 +28,6 @@ export default function NotFound() {
               Due to Cloudflare Pages' 20,000 file limit, we deploy a curated subset of our 38,531+ patterns. 
               This pattern exists but wasn't included in the current deployment batch.
             </p>
-          </div>
         </div>
 
         <div className="mb-12">
@@ -40,21 +39,16 @@ export default function NotFound() {
           <h2 className="text-2xl font-semibold mb-6 text-center">Try These Popular Patterns</h2>
           <div className="grid md:grid-cols-2 gap-4">
             {suggestedPatterns.map((pattern) => (
-              <Link
-                key={pattern.slug}
-                href={`/${pattern.slug}`}
-                className="block p-4 border border-border rounded-lg hover:border-primary/50 hover:shadow-md transition-all bg-card"
-              >
+              <Link className="block p-4 border border-border rounded-lg hover:border-primary/50 hover:shadow-md transition-all bg-card" key={pattern.slug}
+                href={`/${pattern.slug}`}>
                 <h3 className="font-medium text-primary hover:underline">
                   {pattern.title}
                 </h3>
                 <p className="text-sm text-muted-foreground mt-1">
                   /{pattern.slug}
                 </p>
-              </Link>
             ))}
           </div>
-        </div>
 
         <div className="text-center space-y-4">
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -62,21 +56,17 @@ export default function NotFound() {
               <Link href="/patterns">
                 Browse All Available Patterns
               </Link>
-            </button>
-            <button className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700" variant="outline" asChild>
+            <button className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700" asChild>
               <Link href="/categories">
                 Browse by Category
               </Link>
-            </button>
           </div>
           <div className="pt-4">
-            <button className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700" variant="ghost" asChild>
+            <button className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700" asChild>
               <Link href="/">
                 ← Back to Homepage
               </Link>
-            </button>
           </div>
-        </div>
 
         <div className="mt-16 p-6 bg-muted rounded-lg">
           <h3 className="font-semibold mb-3">Need this specific pattern?</h3>
@@ -85,15 +75,11 @@ export default function NotFound() {
             or you can check our GitHub repository for the pattern file.
           </p>
           <div className="flex flex-wrap gap-2">
-            <button className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700" size="sm" variant="outline" asChild>
+            <button className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700" size="sm" asChild>
               <Link href="/categories">Browse Categories</Link>
-            </button>
-            <button className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700" size="sm" variant="outline" asChild>
+            <button className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700" size="sm" asChild>
               <Link href="/guides">View Guides</Link>
-            </button>
           </div>
-        </div>
       </div>
-    </div>
   );
 }

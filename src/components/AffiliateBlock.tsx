@@ -25,7 +25,6 @@ export function AffiliateBlock({ program, url, className = '' }: AffiliateBlockP
             <Star className="w-4 h-4 text-blue-600" />
             <span className="text-sm font-medium text-blue-900">Recommended Tool</span>
             <span className="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium bg-white border border-gray-300 text-gray-700">Sponsored</span>
-          </div>
           <button
             onClick={() => setIsDismissed(true)}
             className="text-gray-500 hover:text-gray-700 p-1 -mt-1 -mr-1"
@@ -33,7 +32,6 @@ export function AffiliateBlock({ program, url, className = '' }: AffiliateBlockP
           >
             <X className="w-4 h-4" />
           </button>
-        </div>
       </div>
       
       <div className="px-6 pb-6 pt-0">
@@ -44,7 +42,6 @@ export function AffiliateBlock({ program, url, className = '' }: AffiliateBlockP
             <p className="text-sm text-blue-800 leading-relaxed">
               {program.description}
             </p>
-          </div>
 
           {/* Benefits */}
           {program.benefits && program.benefits.length > 0 && (
@@ -53,25 +50,19 @@ export function AffiliateBlock({ program, url, className = '' }: AffiliateBlockP
                 <div key={index} className="flex items-center gap-2 text-xs text-blue-800">
                   <Check className="w-3 h-3 text-blue-600 flex-shrink-0" />
                   <span>{benefit}</span>
-                </div>
               ))}
             </div>
           )}
 
           {/* CTA Button */}
           <div className="pt-2">
-            <a
-              href={url}
+            <a className="inline-flex items-center gap-2 bg-blue-600 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-blue-700 transition-colors w-full justify-center" href={url}
               target="_blank"
-              rel="noopener noreferrer sponsored"
-              className="inline-flex items-center gap-2 bg-blue-600 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-blue-700 transition-colors w-full justify-center"
-            >
+              rel="noopener noreferrer sponsored">
               <span>{program.cta}</span>
               <ExternalLink className="w-3 h-3" />
             </a>
-          </div>
         </div>
-      </div>
     </div>
   );
 }

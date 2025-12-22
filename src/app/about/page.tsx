@@ -11,19 +11,19 @@ export default function AboutPage() {
       <div className="container mx-auto px-4 py-12 max-w-4xl">
         {/* Header */}
         <div className="text-center mb-16">
-          <H1 className="mb-6">
+          <h1 className="mb-6">
             About RegexLibrary
-          </H1>
+          </h1>
           
-          <Lead className="mb-8 max-w-2xl mx-auto">
+          <p className="mb-8 max-w-2xl mx-auto">
             We provide developers with production-ready regex patterns that are 
             battle-tested, documented, and optimized for real-world applications.
-          </Lead>
+          </p>
         </div>
 
         {/* Mission Section */}
         <section className="mb-16">
-          <H2 className="mb-6">Our Mission</H2>
+          <h2 className="mb-6">Our Mission</h2>
           <div className="prose prose-lg max-w-none text-muted-foreground">
             <p className="mb-6">
               Regular expressions are powerful but can be complex and error-prone. RegexLibrary 
@@ -40,7 +40,7 @@ export default function AboutPage() {
 
         {/* Features Grid */}
         <section className="mb-16">
-          <H2 className="mb-8">What Makes Us Different</H2>
+          <h2 className="mb-8">What Makes Us Different</h2>
           
           <div className="grid md:grid-cols-2 gap-6">
             <div className="bg-white border border-gray-200 rounded-lg shadow-sm p-6">
@@ -113,7 +113,7 @@ export default function AboutPage() {
 
         {/* Stats Section */}
         <section className="mb-16">
-          <H2 className="mb-8">By The Numbers</H2>
+          <h2 className="mb-8">By The Numbers</h2>
           
           <div className="grid md:grid-cols-4 gap-6">
             <div className="bg-white border border-gray-200 rounded-lg shadow-sm p-6 text-center">
@@ -140,11 +140,11 @@ export default function AboutPage() {
 
         {/* Quality Process */}
         <section className="mb-16">
-          <H2 className="mb-8">Our Quality Process</H2>
+          <h2 className="mb-8">Our Quality Process</h2>
           
           <div className="space-y-6">
             <div className="flex gap-4">
-              <span className="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium bg-gray-100 text-gray-800" variant="outline" className="shrink-0 mt-1">1</span>
+              <span className="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium bg-gray-100 text-gray-800">1</span>
               <div>
                 <h3 className="font-semibold mb-2">Pattern Creation</h3>
                 <p className="text-muted-foreground text-sm">
@@ -154,7 +154,7 @@ export default function AboutPage() {
             </div>
             
             <div className="flex gap-4">
-              <span className="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium bg-gray-100 text-gray-800" variant="outline" className="shrink-0 mt-1">2</span>
+              <span className="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium bg-gray-100 text-gray-800">2</span>
               <div>
                 <h3 className="font-semibold mb-2">Extensive Testing</h3>
                 <p className="text-muted-foreground text-sm">
@@ -164,7 +164,7 @@ export default function AboutPage() {
             </div>
             
             <div className="flex gap-4">
-              <span className="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium bg-gray-100 text-gray-800" variant="outline" className="shrink-0 mt-1">3</span>
+              <span className="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium bg-gray-100 text-gray-800">3</span>
               <div>
                 <h3 className="font-semibold mb-2">Performance Analysis</h3>
                 <p className="text-muted-foreground text-sm">
@@ -174,7 +174,7 @@ export default function AboutPage() {
             </div>
             
             <div className="flex gap-4">
-              <span className="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium bg-gray-100 text-gray-800" variant="outline" className="shrink-0 mt-1">4</span>
+              <span className="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium bg-gray-100 text-gray-800">4</span>
               <div>
                 <h3 className="font-semibold mb-2">Community Review</h3>
                 <p className="text-muted-foreground text-sm">
@@ -197,13 +197,13 @@ export default function AboutPage() {
               
               <div className="flex flex-wrap justify-center gap-3 mb-6">
                 {['API Compass', 'Error Graph', 'CLI Vault', 'Config Vault', 'SQL Query Hub'].map((tool) => (
-                  <span className="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium bg-gray-100 text-gray-800" key={tool} variant="secondary" className="px-3 py-1">
+                  <span className="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium bg-gray-100 text-gray-800" key={tool} className="px-3 py-1">
                     {tool}
                   </span>
                 ))}
               </div>
               
-              <button className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700" variant="outline" asChild>
+              <button className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700" >
                 <Link href="/">
                   Explore More Tools →
                 </Link>
@@ -214,19 +214,19 @@ export default function AboutPage() {
 
         {/* Contact */}
         <section className="text-center">
-          <H2 className="mb-6">Get In Touch</H2>
+          <h2 className="mb-6">Get In Touch</h2>
           <p className="text-muted-foreground mb-8 max-w-2xl mx-auto">
             Have suggestions for new patterns or improvements? We'd love to hear from you.
             Join our community and help us build better tools for developers.
           </p>
           
           <div className="flex justify-center gap-4">
-            <button className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700" asChild>
+            <button className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700" >
               <Link href="/patterns">
                 Browse Patterns
               </Link>
             </button>
-            <button className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700" variant="outline" asChild>
+            <button className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700" >
               <Link href="/guides">
                 Read Guides
               </Link>

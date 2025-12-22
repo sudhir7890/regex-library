@@ -91,14 +91,14 @@ export default async function CategoriesPage() {
       <div className="container mx-auto px-4 py-12 max-w-6xl">
         {/* Header */}
         <div className="text-center mb-12">
-          <H1 className="mb-6">
+          <h1 className="mb-6">
             Pattern Categories
-          </H1>
+          </h1>
           
-          <Lead className="mb-8 max-w-2xl mx-auto">
+          <p className="mb-8 max-w-2xl mx-auto">
             Explore regex patterns organized by use case and domain. 
             Find exactly what you need for your specific requirements.
-          </Lead>
+          </p>
         </div>
 
         {/* Categories Grid */}

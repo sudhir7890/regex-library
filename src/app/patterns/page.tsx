@@ -45,40 +45,35 @@ export default async function PatternsPage() {
       <div className="container mx-auto px-4 py-12 max-w-6xl">
         {/* Header */}
         <div className="text-center mb-12">
-          <span className="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium bg-gray-100 text-gray-800" variant="outline" className="mb-4">
+          <span className="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium bg-gray-100 text-gray-800 mb-4">
             {patterns.length} Production-Ready Patterns
           </span>
           
-          <H1 className="mb-6">
+          <h1 className="mb-6">
             Complete Regex Pattern Library
-          </H1>
+          </h1>
           
-          <Lead className="mb-8 max-w-2xl mx-auto">
+          <p className="mb-8 max-w-2xl mx-auto">
             Browse our entire collection of battle-tested regex patterns. 
             Each pattern includes examples, test cases, and performance metrics.
-          </Lead>
+          </p>
 
           {/* Search Bar */}
           <div className="max-w-md mx-auto mb-8">
             <SearchInput placeholder="Search patterns, languages, or use cases..." />
           </div>
-        </div>
 
         {/* Filters */}
         <div className="mb-8 flex flex-wrap gap-4 justify-center">
           <div className="flex flex-wrap gap-2">
             <span className="text-sm font-medium text-muted-foreground">Categories:</span>
             {categories.map((category: string, index: number) => (
-              <Link
-                key={index}
-                href={`/category/${category}`}
-                className="px-3 py-1 text-sm bg-muted hover:bg-muted/80 rounded-md transition-colors"
-              >
+              <Link className="px-3 py-1 text-sm bg-muted hover:bg-muted/80 rounded-md transition-colors" key={index}
+                href={`/category/${category}`}>
                 {category}
               </Link>
             ))}
           </div>
-        </div>
 
         {/* Patterns Grid */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
@@ -120,7 +115,6 @@ export default async function PatternsPage() {
             <p className="text-sm text-muted-foreground">
               Use search above to find specific patterns, or browse by category
             </p>
-          </div>
         )}
 
         {/* Stats */}
@@ -129,18 +123,13 @@ export default async function PatternsPage() {
             <div>
               <div className="text-2xl font-bold">{patterns.length}</div>
               <div className="text-sm text-muted-foreground">Total Patterns</div>
-            </div>
             <div>
               <div className="text-2xl font-bold">{categories.length}</div>
               <div className="text-sm text-muted-foreground">Categories</div>
-            </div>
             <div>
               <div className="text-2xl font-bold">{languages.length}</div>
               <div className="text-sm text-muted-foreground">Languages</div>
-            </div>
           </div>
-        </div>
       </div>
-    </div>
   );
 }

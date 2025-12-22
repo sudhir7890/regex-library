@@ -66,6 +66,22 @@ function getCategoryStats(allPatterns: any[]) {
   };
 }
 
+function StatCard({ title, value, description, icon, trend }: any) {
+  return (
+    <div className="bg-white border border-gray-200 rounded-lg shadow-sm p-6 text-center">
+      <div className="text-3xl mb-3">{icon}</div>
+      <h3 className="text-2xl font-bold mb-1">{value}</h3>
+      <p className="text-sm text-gray-600 mb-2">{title}</p>
+      <div className="text-xs text-gray-500">{description}</div>
+      {trend && (
+        <div className={`text-xs mt-1 ${trend.isPositive ? 'text-green-600' : 'text-red-600'}`}>
+          {trend.isPositive ? '↑' : '↓'} {trend.value}%
+        </div>
+      )}
+    </div>
+  );
+}
+
 export default async function HomePage() {
   const allPatterns = getAllPatterns();
   const stats = getCategoryStats(allPatterns);
@@ -86,7 +102,7 @@ export default async function HomePage() {
       <div className="relative bg-gradient-to-b from-background via-background to-muted/20 border-b">
         <div className="container mx-auto px-4 py-16 max-w-6xl text-center">
           <div className="mb-6">
-            <span className="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium bg-gray-100 text-gray-800" variant="outline" className="mb-4">
+            <span className="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium bg-gray-100 text-gray-800 mb-4">
               🚀 Now with {(allPatterns.totalCount || allPatterns.length).toLocaleString()} production-ready patterns
             </span>
           </div>
@@ -95,25 +111,21 @@ export default async function HomePage() {
             Production-Ready Regex Patterns for Modern Developers
           </h1>
           
-          <Lead className="mb-8 max-w-2xl mx-auto">
+          <p className="mb-8 max-w-2xl mx-auto text-gray-600">
             Battle-tested regex patterns with comprehensive documentation, test cases, and performance metrics. 
             Stop reinventing the wheel and ship faster.
-          </Lead>
+          </p>
           
           {/* Search Bar */}
           <SearchBar />
           
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <button className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700" size="lg" asChild>
-              <Link href="#patterns">
-                Browse Patterns →
-              </Link>
-            </button>
-            <button className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700" variant="outline" size="lg" asChild>
-              <Link href="/guides">
-                Read Guides
-              </Link>
-            </button>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center mt-8">
+            <Link href="#patterns" className="px-6 py-3 bg-blue-600 text-white rounded-md hover:bg-blue-700">
+              Browse Patterns →
+            </Link>
+            <Link href="/guides" className="px-6 py-3 border border-gray-300 bg-white text-gray-700 rounded-md hover:bg-gray-50">
+              Read Guides
+            </Link>
           </div>
         </div>
       </div>
@@ -153,27 +165,29 @@ export default async function HomePage() {
           <div className="flex items-center justify-between mb-8">
             <div>
               <h2 className="text-3xl font-bold mb-2">Most Popular Patterns</h2>
-              <p className="text-muted-foreground">Battle-tested by thousands of developers</p>
+              <p className="text-gray-600">Battle-tested by thousands of developers</p>
             </div>
-            <button className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700" variant="outline" asChild>
-              <Link href="/patterns">View All →</Link>
-            </button>
+            <Link href="/patterns" className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700">
+              View All →
+            </Link>
           </div>
           
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {allPatterns.slice(0, 6).map((pattern: any, index: number) => (
-              <PatternCard 
-                key={pattern.slug || index}
-                pattern={{
-                  slug: pattern.slug || `pattern-${index}`,
-                  title: pattern.title || 'Untitled Pattern',
-                  description: pattern.description || 'No description available',
-                  language: pattern.language || 'javascript',
-                  difficulty: pattern.difficulty || 'intermediate',
-                  accuracy: pattern.accuracy || 95,
-                  tags: Array.isArray(pattern.tags) ? pattern.tags : []
-                }}
-              />
+              <Link key={index} href={`/${pattern.slug}`} className="block">
+                <div className="bg-white border border-gray-200 rounded-lg shadow-sm p-6 hover:shadow-md transition-shadow">
+                  <h3 className="text-lg font-semibold mb-2">{pattern.title}</h3>
+                  <p className="text-gray-600 text-sm mb-3">{pattern.description}</p>
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs bg-gray-100 text-gray-800 px-2 py-1 rounded">
+                      {pattern.category}
+                    </span>
+                    <span className="text-xs text-gray-500">
+                      {pattern.analytics?.views || 0} views
+                    </span>
+                  </div>
+                </div>
+              </Link>
             ))}
           </div>
         </section>
@@ -183,26 +197,22 @@ export default async function HomePage() {
           <div className="flex items-center justify-between mb-8">
             <div>
               <h2 className="text-3xl font-bold mb-2">Browse by Category</h2>
-              <p className="text-muted-foreground">Find patterns for your specific use case</p>
+              <p className="text-gray-600">Find patterns for your specific use case</p>
             </div>
           </div>
           
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
             {categories.map((category) => (
-              <Link
-                key={category}
-                href={`/category/${category}`}
-                className="group p-6 border border-border rounded-xl hover:border-primary/50 hover:shadow-lg transition-all duration-200 bg-card"
-              >
+              <Link key={category} href={`/category/${category}`} className="group p-6 border border-gray-200 rounded-xl hover:border-blue-500 hover:shadow-lg transition-all duration-200 bg-white">
                 <div className="flex items-center justify-between mb-2">
-                  <h3 className="font-semibold group-hover:text-primary transition-colors capitalize">
+                  <h3 className="font-semibold group-hover:text-blue-600 transition-colors capitalize">
                     {category.replace(/-/g, ' ')}
                   </h3>
-                  <span className="text-xs text-muted-foreground">
+                  <span className="text-xs text-gray-500">
                     →
                   </span>
                 </div>
-                <div className="text-sm text-muted-foreground">
+                <div className="text-sm text-gray-600">
                   {grouped[category].length} patterns
                 </div>
               </Link>
@@ -211,24 +221,24 @@ export default async function HomePage() {
         </section>
 
         {/* Developer Tools Network */}
-        <section className="text-center py-16 bg-gradient-to-r from-primary/5 via-primary/10 to-primary/5 rounded-2xl">
+        <section className="text-center py-16 bg-gradient-to-r from-blue-50 via-purple-50 to-blue-50 rounded-2xl">
           <h2 className="text-3xl font-bold mb-4">Part of DevTools Network</h2>
-          <Lead className="mb-8 max-w-2xl mx-auto">
+          <p className="mb-8 max-w-2xl mx-auto text-gray-600">
             RegexLibrary is part of a comprehensive suite of developer tools. 
             Explore our other specialized platforms for complete development coverage.
-          </Lead>
+          </p>
           
           <div className="flex flex-wrap justify-center gap-3 mb-8">
             {['API Compass', 'Error Graph', 'CLI Vault', 'Config Vault'].map((tool) => (
-              <span className="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium bg-gray-100 text-gray-800" key={tool} variant="secondary" className="px-4 py-2">
+              <span key={tool} className="inline-flex items-center px-4 py-2 rounded-md text-sm font-medium bg-gray-100 text-gray-800">
                 {tool}
               </span>
             ))}
           </div>
           
-          <button className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700" variant="outline" size="lg">
+          <Link href="/network" className="px-6 py-3 bg-blue-600 text-white rounded-md hover:bg-blue-700">
             Explore Network →
-          </button>
+          </Link>
         </section>
       </div>
     </div>
