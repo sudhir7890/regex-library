@@ -24,53 +24,9 @@ export function SearchDialog({ isOpen, onClose }: SearchDialogProps) {
   const [isLoading, setIsLoading] = useState(false);
   const [selectedIndex, setSelectedIndex] = useState(0);
 
-  // Sample search data - in real app this would come from API/search service
-  const searchData: SearchResult[] = [
-    {
-      type: 'pattern',
-      title: 'Email Validation Strict',
-      description: 'RFC 5322 compliant email validation pattern',
-      url: '/email-validation-strict',
-      tags: ['email', 'validation', 'rfc5322'],
-      category: 'validation'
-    },
-    {
-      type: 'pattern',
-      title: 'Credit Card Number',
-      description: 'Validate credit card numbers for all major providers',
-      url: '/credit-card',
-      tags: ['payment', 'validation', 'finance'],
-      category: 'validation'
-    },
-    {
-      type: 'pattern',
-      title: 'Phone Number US',
-      description: 'US phone number format validation',
-      url: '/phone-number-us',
-      tags: ['phone', 'validation', 'us'],
-      category: 'validation'
-    },
-    {
-      type: 'category',
-      title: 'Email Patterns',
-      description: 'All email-related validation patterns',
-      url: '/category/email',
-    },
-    {
-      type: 'category',
-      title: 'Security Patterns',
-      description: 'Security-focused validation patterns',
-      url: '/category/security',
-    },
-    {
-      type: 'guide',
-      title: 'Email Validation Complete Guide',
-      description: 'Everything about email validation with regex',
-      url: '/guides/email-validation-complete-guide',
-    }
-  ];
+  // Real search data will be fetched from API
 
-  // Search functionality
+  // Search functionality with real API
   useEffect(() => {
     if (!query.trim()) {
       setResults([]);
@@ -79,16 +35,57 @@ export function SearchDialog({ isOpen, onClose }: SearchDialogProps) {
 
     setIsLoading(true);
     
-    // Simulate API call delay
-    const timeoutId = setTimeout(() => {
-      const filtered = searchData.filter(item => {
-        const searchText = `${item.title} ${item.description} ${item.tags?.join(' ') || ''} ${item.category || ''}`.toLowerCase();
-        return searchText.includes(query.toLowerCase());
-      });
-      
-      setResults(filtered);
-      setIsLoading(false);
-      setSelectedIndex(0);
+    const timeoutId = setTimeout(async () => {
+      try {
+        const response = await fetch(`/api/search?q=${encodeURIComponent(query)}&limit=10`);
+        if (response.ok) {
+          const data = await response.json();
+          const apiResults: SearchResult[] = data.results?.map((item: any) => ({
+            type: 'pattern',
+            title: item.title || 'Untitled Pattern',
+            description: item.description || 'No description available',
+            url: `/${item.slug}`,
+            tags: item.tags || [],
+            category: item.category || 'general'
+          })) || [];
+          
+          // Add category and guide results
+          const categoryResults: SearchResult[] = [
+            {
+              type: 'category',
+              title: 'Email Patterns',
+              description: 'Email validation patterns',
+              url: '/category/email'
+            },
+            {
+              type: 'category', 
+              title: 'Security Patterns',
+              description: 'Security validation patterns',
+              url: '/category/security'
+            },
+            {
+              type: 'guide',
+              title: 'Email Validation Guide',
+              description: 'Complete email validation guide',
+              url: '/guides/email-validation-complete-guide'
+            }
+          ].filter(item => 
+            item.title.toLowerCase().includes(query.toLowerCase()) ||
+            item.description.toLowerCase().includes(query.toLowerCase())
+          );
+          
+          const combinedResults = [...apiResults, ...categoryResults];
+          setResults(combinedResults);
+          setSelectedIndex(0);
+        } else {
+          setResults([]);
+        }
+      } catch (error) {
+        console.error('Search error:', error);
+        setResults([]);
+      } finally {
+        setIsLoading(false);
+      }
     }, 300);
 
     return () => clearTimeout(timeoutId);
