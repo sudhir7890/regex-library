@@ -52,19 +52,19 @@ export function SearchDialog({ isOpen, onClose }: SearchDialogProps) {
           // Add category and guide results
           const categoryResults: SearchResult[] = [
             {
-              type: 'category',
+              type: 'category' as const,
               title: 'Email Patterns',
               description: 'Email validation patterns',
               url: '/category/email'
             },
             {
-              type: 'category', 
+              type: 'category' as const, 
               title: 'Security Patterns',
               description: 'Security validation patterns',
               url: '/category/security'
             },
             {
-              type: 'guide',
+              type: 'guide' as const,
               title: 'Email Validation Guide',
               description: 'Complete email validation guide',
               url: '/guides/email-validation-complete-guide'
