@@ -30,7 +30,7 @@
 
 ```bash
 # Clone the repository
-git clone https://github.com/YOURUSERNAME/regex-library.git
+git clone https://github.com/sudhir7890/regex-library.git
 cd regex-library
 
 # Install dependencies
