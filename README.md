@@ -30,20 +30,123 @@
 
 ```bash
 # Clone the repository
-git clone https://github.com/devtools-network/regex-library.git
-cd regex-library/apps/regex-library
+git clone https://github.com/YOURUSERNAME/regex-library.git
+cd regex-library
 
 # Install dependencies
 npm install
 
+# Copy environment variables
+cp .env.example .env.local
+# Edit .env.local with your values
+
 # Start development server
 npm run dev
+
+# Run tests
+npm test                # Unit tests
+npm run test:e2e        # E2E tests
 
 # Build for production
 npm run build
 
-# Deploy to Cloudflare Pages
-npm run deploy
+# Deploy to Vercel
+npm run deploy:vercel
+```
+
+## 🤖 Full Automation Setup (Ralph Wiggum Mode)
+
+This repository is configured with **complete automation** - just push code and everything else happens automatically:
+
+### ✅ What Happens Automatically
+
+1. **Pre-commit Hooks** (Husky + lint-staged)
+   - Code auto-formatted with Prettier
+   - Linting errors auto-fixed
+   - Type checking runs automatically
+
+2. **Continuous Integration** (GitHub Actions)
+   - Runs on every push and PR
+   - Unit tests (Vitest)
+   - E2E tests (Playwright - Chrome, Firefox, Safari)
+   - Type checking
+   - Build verification
+
+3. **Continuous Deployment** (GitHub Actions + Vercel)
+   - Auto-deploys to production on main branch
+   - Preview deployments for PRs
+   - No manual intervention needed
+
+4. **Security Scanning** (CodeQL + Dependabot)
+   - Weekly security scans
+   - Automatic dependency updates
+   - Vulnerability alerts
+
+5. **Error Tracking** (Sentry)
+   - All errors auto-reported
+   - Performance monitoring
+   - Session replay for debugging
+
+### 🔧 First-Time Setup
+
+1. **Fork/Clone this repository**
+
+2. **Install dependencies**
+   ```bash
+   npm install
+   ```
+
+3. **Configure environment variables**
+   ```bash
+   cp .env.example .env.local
+   ```
+
+   Required variables:
+   - `NEXT_PUBLIC_SENTRY_DSN` - Get from [Sentry.io](https://sentry.io)
+   - `SENTRY_ORG` - Your Sentry organization slug
+   - `SENTRY_PROJECT` - Your Sentry project name
+
+4. **Set up GitHub repository**
+   ```bash
+   # Authenticate with GitHub CLI
+   gh auth login
+
+   # Create repository and push
+   gh repo create regex-library --public --source=. --remote=origin --push
+   ```
+
+5. **Configure GitHub Secrets** (for CI/CD)
+
+   Go to: `Settings → Secrets and variables → Actions → New repository secret`
+
+   Add these secrets:
+   - `VERCEL_TOKEN` - From Vercel account settings
+   - `VERCEL_ORG_ID` - From `.vercel/project.json`
+   - `VERCEL_PROJECT_ID` - From `.vercel/project.json`
+
+6. **That's it!** Push code and watch automation work:
+   ```bash
+   git add .
+   git commit -m "Initial commit"
+   git push
+   ```
+
+### 📋 Available Testing Commands
+
+```bash
+npm test                # Run unit tests (Vitest)
+npm run test:watch      # Run tests in watch mode
+npm run test:coverage   # Generate coverage report
+npm run test:e2e        # Run E2E tests (Playwright)
+npm run test:e2e:ui     # Run E2E tests with UI
+```
+
+### 🔍 Code Quality Commands
+
+```bash
+npm run lint            # Run ESLint
+npm run type-check      # Run TypeScript compiler
+npm run docs            # Generate API documentation
 ```
 
 ## 🌍 Live Production Site

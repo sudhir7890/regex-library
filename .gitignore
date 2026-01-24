@@ -102,3 +102,15 @@ content/logs/
 
 # Wrangler
 .wrangler/
+
+# Testing
+playwright-report/
+test-results/
+.vitest/
+
+# Sentry
+.sentryclirc
+sentry.properties
+
+# Temporary npm cache
+.npm-temp-cache/

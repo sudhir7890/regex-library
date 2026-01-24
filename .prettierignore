@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build outputs
+.next/
+out/
+dist/
+build/
+
+# Generated files
+content/generated/
+*.generated.*
+
+# Cache
+.cache/
+.vercel/
+
+# Logs
+*.log
+logs/
+
+# Environment
+.env*.local
+
+# Package manager
+package-lock.json
+pnpm-lock.yaml
+yarn.lock
