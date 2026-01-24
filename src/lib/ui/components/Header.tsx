@@ -9,6 +9,7 @@ export function Header({ siteName, tagline }: { siteName: string; tagline: strin
   const [theme, setTheme] = useState<'light' | 'dark'>('dark'); // Default to dark mode
   const [mounted, setMounted] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     setMounted(true);
@@ -60,18 +61,18 @@ export function Header({ siteName, tagline }: { siteName: string; tagline: strin
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur-sm">
       <div className="container mx-auto px-4 h-14 flex items-center justify-between max-w-7xl">
-        <Link href="/" className="flex items-center gap-2 hover:opacity-80 transition">
+        <Link href="/" className="flex items-center gap-2 hover:opacity-80 transition cursor-pointer">
           <span className="font-bold text-xl">{siteName}</span>
         </Link>
 
         <nav className="hidden md:flex items-center gap-6">
-          <Link href="/patterns" className="text-sm font-medium hover:text-primary transition">
+          <Link href="/patterns" className="text-sm font-medium hover:text-primary transition cursor-pointer">
             Patterns
           </Link>
-          <Link href="/categories" className="text-sm font-medium hover:text-primary transition">
+          <Link href="/categories" className="text-sm font-medium hover:text-primary transition cursor-pointer">
             Categories
           </Link>
-          <Link href="/guides" className="text-sm font-medium hover:text-primary transition">
+          <Link href="/guides" className="text-sm font-medium hover:text-primary transition cursor-pointer">
             Guides
           </Link>
         </nav>
@@ -80,7 +81,7 @@ export function Header({ siteName, tagline }: { siteName: string; tagline: strin
           {/* Search Button */}
           <button
             onClick={() => setSearchOpen(true)}
-            className="hidden sm:flex items-center gap-2 px-3 py-1.5 text-sm bg-muted hover:bg-muted/80 rounded-lg transition-colors border"
+            className="hidden sm:flex items-center gap-2 px-3 py-1.5 text-sm bg-muted hover:bg-muted/80 rounded-lg transition-colors border cursor-pointer"
             aria-label="Search patterns"
           >
             <Search className="h-4 w-4" />
@@ -93,7 +94,7 @@ export function Header({ siteName, tagline }: { siteName: string; tagline: strin
           {/* Mobile Search */}
           <button
             onClick={() => setSearchOpen(true)}
-            className="sm:hidden p-2 rounded-lg hover:bg-muted transition"
+            className="sm:hidden p-2 rounded-lg hover:bg-muted transition cursor-pointer"
             aria-label="Search"
           >
             <Search className="h-5 w-5" />
@@ -101,16 +102,51 @@ export function Header({ siteName, tagline }: { siteName: string; tagline: strin
           
           <button
             onClick={toggleTheme}
-            className="p-2 rounded-lg hover:bg-muted transition"
+            className="p-2 rounded-lg hover:bg-muted transition cursor-pointer"
             aria-label="Toggle theme"
           >
             {theme === 'light' ? <Moon className="h-5 w-5" /> : <Sun className="h-5 w-5" />}
           </button>
-          <button className="md:hidden p-2 rounded-lg hover:bg-muted transition">
+          <button 
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            className="md:hidden p-2 rounded-lg hover:bg-muted transition cursor-pointer"
+            aria-label="Toggle mobile menu"
+          >
             <Menu className="h-5 w-5" />
           </button>
         </div>
       </div>
+      
+      {/* Mobile Navigation Menu */}
+      {mobileMenuOpen && (
+        <div className="md:hidden border-t border-border bg-background">
+          <nav className="container mx-auto px-4 py-4 max-w-7xl">
+            <div className="flex flex-col gap-4">
+              <Link 
+                href="/patterns" 
+                className="text-sm font-medium hover:text-primary transition cursor-pointer py-2"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                Patterns
+              </Link>
+              <Link 
+                href="/categories" 
+                className="text-sm font-medium hover:text-primary transition cursor-pointer py-2"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                Categories
+              </Link>
+              <Link 
+                href="/guides" 
+                className="text-sm font-medium hover:text-primary transition cursor-pointer py-2"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                Guides
+              </Link>
+            </div>
+          </nav>
+        </div>
+      )}
       
       {/* Search Dialog */}
       <SearchDialog isOpen={searchOpen} onClose={() => setSearchOpen(false)} />

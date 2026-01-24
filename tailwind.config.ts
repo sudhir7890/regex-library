@@ -4,7 +4,6 @@ const config: Config = {
   darkMode: 'class',
   content: [
     './src/**/*.{js,ts,jsx,tsx,mdx}',
-    '../../packages/ui/src/**/*.{js,ts,jsx,tsx}',
     // Emergency safelist to ensure core classes are never purged
   ],
   safelist: [
@@ -40,6 +39,7 @@ const config: Config = {
     'hover:bg-muted', 'hover:bg-secondary/80', 'hover:shadow-lg', 'hover:border-primary/50',
     'transition', 'transition-colors', 'transition-all', 'duration-200', 'duration-150',
     'focus-visible:outline-none', 'focus-visible:ring-2', 'focus-visible:ring-ring', 'focus-visible:ring-offset-2',
+    'cursor-pointer', 'cursor-default',
     // Responsive
     'sm:flex-row', 'sm:grid-cols-2', 'md:flex', 'md:hidden', 'hidden',
     // Shadow & Effects

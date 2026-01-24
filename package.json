@@ -1,11 +1,28 @@
 {
   "name": "regex-library",
   "version": "1.0.0",
+  "description": "48,000+ regex validation patterns with API access and compliance focus",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/YOURUSERNAME/regex-library.git"
+  },
+  "author": "Your Name",
+  "license": "MIT",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "lint": "next lint",
+    "type-check": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "test:e2e:ui": "playwright test --ui",
+    "test:coverage": "vitest run --coverage",
+    "docs": "typedoc",
+    "release": "standard-version",
+    "prepare": "husky install",
     "gen:patterns": "tsx scripts/generation-mode.ts generate",
     "gen:validate": "tsx scripts/generation-mode.ts validate",
     "gen:status": "tsx scripts/generation-mode.ts status",

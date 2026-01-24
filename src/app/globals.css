@@ -117,7 +117,7 @@
 }
 
 button, a, [role="button"] {
-  @apply transition-all duration-200;
+  @apply transition-all duration-200 cursor-pointer;
 }
 
 /* Code highlighting improvements */

@@ -124,10 +124,10 @@ export default function RootLayout({
               <div className="flex items-center justify-between h-10 text-sm">
                 <div className="flex items-center gap-6">
                   <span className="text-muted-foreground">DevTools Network:</span>
-                  <a href="https://regex-library.pages.dev" className="text-primary font-medium">Regex Library</a>
-                  <a href="https://cli-vault.pages.dev" className="hover:text-primary">CLI Vault</a>
-                  <a href="https://error-graph.pages.dev" className="hover:text-primary">Error Graph</a>
-                  <a href="https://api-compass.pages.dev" className="hover:text-primary">API Compass</a>
+                  <a href="https://regex-library.pages.dev" className="text-primary font-medium cursor-pointer">Regex Library</a>
+                  <a href="https://cli-vault.pages.dev" className="hover:text-primary cursor-pointer">CLI Vault</a>
+                  <a href="https://error-graph.pages.dev" className="hover:text-primary cursor-pointer">Error Graph</a>
+                  <a href="https://api-compass.pages.dev" className="hover:text-primary cursor-pointer">API Compass</a>
                   <span className="text-muted-foreground">+5 more</span>
                 </div>
                 <div className="flex items-center gap-4">
