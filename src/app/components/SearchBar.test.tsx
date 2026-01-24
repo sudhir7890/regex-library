@@ -1,10 +1,19 @@
-import { describe, it, expect, vi } from 'vitest';
+import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { SearchBar } from './SearchBar';
 
 // Mock fetch for API calls
 global.fetch = vi.fn();
+
+beforeEach(() => {
+  vi.clearAllMocks();
+  // Setup default fetch mock response
+  (global.fetch as any).mockResolvedValue({
+    ok: true,
+    json: async () => ({ results: [] }),
+  });
+});
 
 describe('SearchBar', () => {
   it('renders search input', () => {
