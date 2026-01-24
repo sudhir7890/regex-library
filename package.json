@@ -80,7 +80,7 @@
     "eslint": "^9.39.2",
     "happy-dom": "^20.3.7",
     "husky": "^9.1.7",
-    "jsdom": "^27.0.1",
+    "jsdom": "^27.4.0",
     "lint-staged": "^16.2.7",
     "postcss": "^8.4.49",
     "prettier": "^3.8.1",
